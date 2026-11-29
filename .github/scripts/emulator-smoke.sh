@@ -159,6 +159,15 @@ else
 fi
 sleep 5
 adb exec-out screencap -p > "$OUT/03-profile.png" 2>/dev/null
+# Тот же экран в тёмной теме: приложение по умолчанию следует системе.
+dark_shot() {
+  adb shell cmd uimode night yes > /dev/null 2>&1 || return 0
+  sleep 3
+  adb exec-out screencap -p > "$OUT/$1" 2>/dev/null
+  adb shell cmd uimode night no > /dev/null 2>&1 || true
+  sleep 2
+}
+dark_shot 03b-profile-dark.png
 
 # Разрешение на VPN выдаём сами: системный диалог на эмуляторе нажать некому.
 adb shell appops set "$PKG" ACTIVATE_VPN allow
@@ -174,6 +183,7 @@ adb shell ip addr > "$OUT/ip-addr.txt" 2>&1
 adb shell dumpsys connectivity > "$OUT/connectivity.txt" 2>&1
 sleep 3
 adb exec-out screencap -p > "$OUT/04-vpn.png" 2>/dev/null
+dark_shot 04b-vpn-dark.png
 if [ -n "$tun" ]; then
   summary "- VPN включён, туннель \`$tun\` поднят: ядро стартовало"
 else

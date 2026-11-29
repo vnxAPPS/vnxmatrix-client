@@ -1041,5 +1041,9 @@
   "releaseToTestDelay": "Suelta para medir la latencia",
   "fullSettingsUnlocked": "Todos los ajustes quedan abiertos hasta reiniciar la aplicación",
   "tapToConnect": "Toca para conectar",
-  "allServers": "Todos los servidores y grupos"
+  "allServers": "Todos los servidores y grupos",
+  "homeProtected": "PROTEGIDO",
+  "homeUnprotected": "SIN PROTECCIÓN",
+  "homeInMatrix": "Estás en la Matrix",
+  "homeMatrixAwaits": "La Matrix te espera"
 }

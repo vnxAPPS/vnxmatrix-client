@@ -1041,5 +1041,9 @@
   "releaseToTestDelay": "Отпустите, чтобы проверить задержку",
   "fullSettingsUnlocked": "Полные настройки открыты до перезапуска приложения",
   "tapToConnect": "Нажмите, чтобы подключиться",
-  "allServers": "Все серверы и группы"
+  "allServers": "Все серверы и группы",
+  "homeProtected": "ЗАЩИЩЕНО",
+  "homeUnprotected": "НЕ ЗАЩИЩЕНО",
+  "homeInMatrix": "Вы в Матрице",
+  "homeMatrixAwaits": "Матрица ждёт"
 }

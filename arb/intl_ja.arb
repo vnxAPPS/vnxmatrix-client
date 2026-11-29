@@ -1041,5 +1041,9 @@
   "releaseToTestDelay": "指を離すと遅延をテスト",
   "fullSettingsUnlocked": "アプリを再起動するまで、すべての設定が表示されます",
   "tapToConnect": "タップして接続",
-  "allServers": "すべてのサーバーとグループ"
+  "allServers": "すべてのサーバーとグループ",
+  "homeProtected": "保護中",
+  "homeUnprotected": "未保護",
+  "homeInMatrix": "マトリックスの中にいます",
+  "homeMatrixAwaits": "マトリックスが待っています"
 }

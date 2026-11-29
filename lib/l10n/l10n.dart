@@ -4011,6 +4011,41 @@ class AppLocalizations {
     );
   }
 
+  /// `PROTECTED`
+  String get homeProtected {
+    return Intl.message('PROTECTED', name: 'homeProtected', desc: '', args: []);
+  }
+
+  /// `NOT PROTECTED`
+  String get homeUnprotected {
+    return Intl.message(
+      'NOT PROTECTED',
+      name: 'homeUnprotected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You're in the Matrix`
+  String get homeInMatrix {
+    return Intl.message(
+      'You\'re in the Matrix',
+      name: 'homeInMatrix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The Matrix awaits`
+  String get homeMatrixAwaits {
+    return Intl.message(
+      'The Matrix awaits',
+      name: 'homeMatrixAwaits',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Disconnected`
   String get disconnected {
     return Intl.message(

@@ -24,6 +24,9 @@ class NeonConnectButton extends StatefulWidget {
 
   final NeonState state;
 
+  /// The glow while the connection is suspended.
+  static const amber = Color(0xFFFFC857);
+
   /// What the button does now, for screen readers and the tooltip.
   final String label;
   final VoidCallback? onPressed;
@@ -86,9 +89,11 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final colorScheme = theme.colorScheme;
+    final dark = theme.brightness == Brightness.dark;
     final neon = widget.state == NeonState.suspended
-        ? const Color(0xFFFFC857)
+        ? NeonConnectButton.amber
         : const Color(defaultPrimaryColor);
     return Tooltip(
       message: widget.label,
@@ -119,7 +124,16 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
                       breath: Curves.easeInOut.transform(_breath.value),
                       neon: neon,
                       dim: colorScheme.onSurfaceVariant,
-                      surface: colorScheme.surfaceContainerHigh,
+                      band: dark
+                          ? const Color(0xFF030806)
+                          : Color.lerp(
+                              colorScheme.surfaceContainerHighest,
+                              Colors.black,
+                              0.04,
+                            )!,
+                      disc: dark
+                          ? const Color(0xFF0D1915)
+                          : colorScheme.surfaceContainerHigh,
                       ring: colorScheme.outlineVariant,
                     ),
                   ),
@@ -134,14 +148,16 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
 }
 
 /// Paints the button. [power] runs 0 (off) to 1 (lit), [breath] 0 to 1 is
-/// the slow pulse of the lit tube.
+/// the slow pulse of the lit tube. Outside in: a halo, a dark band with a
+/// thin rim, the inner disc with its own rim, and the triangle.
 class NeonPainter extends CustomPainter {
   NeonPainter({
     required this.power,
     required this.breath,
     required this.neon,
     required this.dim,
-    required this.surface,
+    required this.band,
+    required this.disc,
     required this.ring,
   });
 
@@ -149,8 +165,12 @@ class NeonPainter extends CustomPainter {
   final double breath;
   final Color neon;
   final Color dim;
-  final Color surface;
+  final Color band;
+  final Color disc;
   final Color ring;
+
+  /// The inner disc's radius as a share of the outer one.
+  static const inner = 0.82;
 
   /// The triangle of the logo, centered on its centroid in a circle of [r].
   static Path triangle(Offset c, double r) {
@@ -168,57 +188,10 @@ class NeonPainter extends CustomPainter {
     final c = size.center(Offset.zero);
     // Room around the disc for the glow.
     final r = size.shortestSide / 2 * 0.86;
+    final ri = r * inner;
     final glow = power * (0.78 + 0.22 * breath);
+    final lit = power > 0.001;
 
-    // Halo around the disc.
-    if (power > 0.001) {
-      canvas.drawCircle(
-        c,
-        r * 1.04,
-        Paint()
-          ..color = neon.withValues(alpha: 0.32 * glow)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.12),
-      );
-    }
-
-    // The disc: a soft dome, lighter at the top.
-    canvas.drawCircle(
-      c,
-      r,
-      Paint()
-        ..shader = ui.Gradient.radial(c.translate(0, -r * 0.35), r * 1.3, [
-          Color.lerp(surface, Colors.white, 0.06)!,
-          Color.lerp(surface, Colors.black, 0.25)!,
-        ]),
-    );
-    // Light falling on the inside of the disc from the tube.
-    if (power > 0.001) {
-      canvas.drawCircle(
-        c,
-        r,
-        Paint()
-          ..shader = ui.Gradient.radial(c, r, [
-            neon.withValues(alpha: 0.16 * glow),
-            neon.withValues(alpha: 0),
-          ]),
-      );
-    }
-    // Rim.
-    canvas.drawCircle(
-      c,
-      r,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r * 0.025
-        ..color = Color.lerp(
-          ring.withValues(alpha: 0.6),
-          neon.withValues(alpha: 0.85),
-          power,
-        )!,
-    );
-
-    final tri = triangle(c, r);
-    final width = r * 0.1;
     Paint stroke(double w, Color color, [double blur = 0]) {
       final paint = Paint()
         ..style = PaintingStyle.stroke
@@ -230,8 +203,79 @@ class NeonPainter extends CustomPainter {
       return paint;
     }
 
+    // Halo around the button.
+    if (lit) {
+      canvas.drawCircle(
+        c,
+        r * 1.02,
+        Paint()
+          ..color = neon.withValues(alpha: 0.30 * glow)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.14),
+      );
+    }
+
+    // The outer band and its thin rim.
+    canvas.drawCircle(c, r, Paint()..color = band);
+    canvas.drawCircle(
+      c,
+      r,
+      stroke(
+        r * 0.012,
+        Color.lerp(
+          ring.withValues(alpha: 0.45),
+          neon.withValues(alpha: 0.45),
+          power,
+        )!,
+      ),
+    );
+
+    // The inner disc: a soft dome, lighter at the top.
+    canvas.drawCircle(
+      c,
+      ri,
+      Paint()
+        ..shader = ui.Gradient.radial(c.translate(0, -ri * 0.4), ri * 1.3, [
+          Color.lerp(disc, Colors.white, 0.05)!,
+          Color.lerp(disc, Colors.black, 0.3)!,
+        ]),
+    );
+    // Light falling on the disc from the tube.
+    if (lit) {
+      canvas.drawCircle(
+        c,
+        ri,
+        Paint()
+          ..shader = ui.Gradient.radial(c, ri, [
+            neon.withValues(alpha: 0.22 * glow),
+            neon.withValues(alpha: 0.04 * glow),
+          ]),
+      );
+    }
+    // The disc's rim glows with the tube.
+    if (lit) {
+      canvas.drawCircle(
+        c,
+        ri,
+        stroke(r * 0.05, neon.withValues(alpha: 0.35 * glow), r * 0.05),
+      );
+    }
+    canvas.drawCircle(
+      c,
+      ri,
+      stroke(
+        r * 0.018,
+        Color.lerp(
+          ring.withValues(alpha: 0.7),
+          neon.withValues(alpha: 0.95),
+          power,
+        )!,
+      ),
+    );
+
+    final tri = triangle(c, ri * 0.92);
+    final width = r * 0.085;
     // Neon: wide soft glow, a tighter one, the tube, its hot core.
-    if (power > 0.001) {
+    if (lit) {
       canvas.drawPath(
         tri,
         stroke(width * 2.6, neon.withValues(alpha: 0.35 * glow), r * 0.16),
@@ -245,7 +289,7 @@ class NeonPainter extends CustomPainter {
       tri,
       stroke(width, Color.lerp(dim.withValues(alpha: 0.38), neon, power)!),
     );
-    if (power > 0.001) {
+    if (lit) {
       canvas.drawPath(
         tri,
         stroke(
@@ -262,6 +306,7 @@ class NeonPainter extends CustomPainter {
       old.breath != breath ||
       old.neon != neon ||
       old.dim != dim ||
-      old.surface != surface ||
+      old.band != band ||
+      old.disc != disc ||
       old.ring != ring;
 }

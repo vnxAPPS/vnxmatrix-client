@@ -6,6 +6,7 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
 import 'package:fl_clash/views/home/home.dart';
+import 'package:fl_clash/views/home/matrix_rain.dart';
 import 'package:fl_clash/views/home/neon_button.dart';
 import 'package:fl_clash/views/navigation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,12 +28,13 @@ class _RecordingSetupAction extends SetupAction {
   }
 }
 
-Profile _profile(int id, String label) => Profile(
+Profile _profile(int id, String label, {SubscriptionInfo? info}) => Profile(
   id: id,
   type: ProfileType.url,
   url: 'https://sub.example.com/$id',
   label: label,
   autoUpdateDuration: Duration.zero,
+  subscriptionInfo: info,
 );
 
 Group _group(String name, List<String> proxies, {String? now}) => Group(
@@ -76,7 +78,11 @@ void main() {
     container.read(setupActionProvider.notifier);
   }
 
-  Future<void> pump(WidgetTester tester, Widget child) async {
+  Future<void> pump(
+    WidgetTester tester,
+    Widget child, {
+    ThemeMode themeMode = ThemeMode.light,
+  }) async {
     tester.view.physicalSize = const Size(400, 860);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.resetPhysicalSize);
@@ -84,7 +90,11 @@ void main() {
     await tester.pumpWidget(
       UncontrolledProviderScope(
         container: container,
-        child: TestApp(locale: const Locale('en'), child: child),
+        child: TestApp(
+          locale: const Locale('en'),
+          themeMode: themeMode,
+          child: child,
+        ),
       ),
     );
     await tester.pump();
@@ -149,9 +159,14 @@ void main() {
       );
       await pump(tester, const VnxHomeView());
 
+      expect(find.text('The Matrix awaits'), findsOneWidget);
+      expect(find.text('NOT PROTECTED'), findsOneWidget);
       expect(find.text('Tap to connect'), findsOneWidget);
-      expect(find.text('vnxMATRIX'), findsOneWidget);
+      // The name on top and the subscription of the same name.
+      expect(find.text('vnxMATRIX'), findsNWidgets(2));
       expect(find.text('Backup'), findsOneWidget);
+      // Disconnected, nothing on the screen keeps animating.
+      expect(tester.binding.transientCallbackCount, 0);
       // The current subscription is open; its servers are listed.
       expect(
         find.textContaining('Amsterdam', findRichText: true),
@@ -165,8 +180,48 @@ void main() {
       await tester.tap(find.byKey(const Key('neon-connect')));
       await tester.pump(const Duration(milliseconds: 800));
       expect(setup.requests, [true]);
-      expect(find.textContaining('Connected'), findsOneWidget);
+      expect(find.text("You're in the Matrix"), findsOneWidget);
+      expect(find.text('PROTECTED'), findsOneWidget);
+      expect(find.textContaining('connected · '), findsOneWidget);
+      // Connected, the rain lights up and falls.
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(
+        tester.widget<MatrixRain>(find.byType(MatrixRain)).power,
+        closeTo(1, 0.001),
+      );
       expect(tester.takeException(), isNull);
+    });
+
+    testWidgets('a subscription shows its traffic and days left', (
+      tester,
+    ) async {
+      final expire = DateTime.now().add(const Duration(days: 47, hours: 1));
+      setUp_(
+        profiles: [
+          _profile(
+            1,
+            'vnxMATRIX',
+            info: SubscriptionInfo(
+              download: 25 * 1024 * 1024 * 1024,
+              total: 100 * 1024 * 1024 * 1024,
+              expire: expire.millisecondsSinceEpoch ~/ 1000,
+            ),
+          ),
+        ],
+        groups: [
+          _group('Servers', ['🇩🇪 Frankfurt']),
+        ],
+      );
+      await pump(tester, const VnxHomeView(), themeMode: ThemeMode.dark);
+      expect(find.text('47 days'), findsOneWidget);
+      expect(find.textContaining('/ 100'), findsOneWidget);
+      // The server row names its protocol.
+      expect(find.text('SS'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+      // Подписка с датой окончания заводит фоновые таймеры приложения: даём
+      // им отработать до конца теста.
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 30));
     });
 
     testWidgets('tapping another subscription makes it current', (
@@ -201,6 +256,52 @@ void main() {
       // отработать до конца теста.
       await tester.pumpWidget(const SizedBox());
       await tester.pump(const Duration(seconds: 30));
+    });
+  });
+
+  group('MatrixRain', () {
+    Widget rain(double power, {bool still = false}) => MediaQuery(
+      data: MediaQueryData(disableAnimations: still),
+      child: Directionality(
+        textDirection: TextDirection.ltr,
+        child: SizedBox(
+          width: 300,
+          height: 400,
+          child: MatrixRain(
+            power: power,
+            color: const Color(0xFF3BE08C),
+            style: const TextStyle(),
+          ),
+        ),
+      ),
+    );
+
+    testWidgets('falls only while lit and when motion is allowed', (
+      tester,
+    ) async {
+      await tester.pumpWidget(rain(0));
+      expect(tester.binding.transientCallbackCount, 0);
+
+      await tester.pumpWidget(rain(1));
+      expect(tester.binding.transientCallbackCount, 1);
+      await tester.pump(const Duration(milliseconds: 400));
+
+      await tester.pumpWidget(rain(1, still: true));
+      expect(tester.binding.transientCallbackCount, 0);
+
+      await tester.pumpWidget(rain(0));
+      expect(tester.binding.transientCallbackCount, 0);
+      expect(tester.takeException(), isNull);
+    });
+
+    test('columns and glyphs are the same on every run', () {
+      expect(MatrixRainPainter.column(3), MatrixRainPainter.column(3));
+      expect(
+        MatrixRainPainter.glyphAt(4, 9, 120),
+        MatrixRainPainter.glyphAt(4, 9, 120),
+      );
+      final glyph = MatrixRainPainter.glyphAt(4, 9, 120);
+      expect(glyph, inInclusiveRange(0, MatrixRainPainter.glyphs.length - 1));
     });
   });
 

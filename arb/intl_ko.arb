@@ -1041,5 +1041,9 @@
   "releaseToTestDelay": "놓으면 지연을 테스트합니다",
   "fullSettingsUnlocked": "앱을 다시 시작할 때까지 전체 설정이 열립니다",
   "tapToConnect": "탭하여 연결",
-  "allServers": "모든 서버 및 그룹"
+  "allServers": "모든 서버 및 그룹",
+  "homeProtected": "보호됨",
+  "homeUnprotected": "보호되지 않음",
+  "homeInMatrix": "매트릭스 안에 있습니다",
+  "homeMatrixAwaits": "매트릭스가 기다립니다"
 }
