@@ -243,7 +243,9 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
                 child: Row(
                   children: [
                     AnimatedContainer(
-                      duration: const Duration(milliseconds: 250),
+                      duration: context.motionDuration(
+                        const Duration(milliseconds: 250),
+                      ),
                       width: 10,
                       height: 10,
                       decoration: BoxDecoration(
@@ -286,7 +288,9 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
                     ),
                     AnimatedRotation(
                       turns: open ? 0.5 : 0,
-                      duration: const Duration(milliseconds: 250),
+                      duration: context.motionDuration(
+                        const Duration(milliseconds: 250),
+                      ),
                       child: GlyphIcon(
                         AppGlyphs.chevronDown,
                         color: colorScheme.onSurfaceVariant,
@@ -387,7 +391,7 @@ class _ServerRow extends ConsumerWidget {
           proxyName: proxy.name,
         ),
         child: AnimatedContainer(
-          duration: const Duration(milliseconds: 200),
+          duration: context.motionDuration(const Duration(milliseconds: 200)),
           padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 11),
           decoration: ShapeDecoration(
             shape: AppShape.md,
@@ -417,7 +421,9 @@ class _ServerRow extends ConsumerWidget {
               const SizedBox(width: 8),
               AnimatedOpacity(
                 opacity: selected ? 1 : 0,
-                duration: const Duration(milliseconds: 200),
+                duration: context.motionDuration(
+                  const Duration(milliseconds: 200),
+                ),
                 child: const GlyphIcon(AppGlyphs.check, color: mint, size: 20),
               ),
             ],
