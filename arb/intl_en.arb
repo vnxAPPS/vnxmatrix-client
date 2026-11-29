@@ -1045,5 +1045,12 @@
   "homeProtected": "PROTECTED",
   "homeUnprotected": "NOT PROTECTED",
   "homeInMatrix": "You're in the Matrix",
-  "homeMatrixAwaits": "The Matrix awaits"
+  "homeTapToEnter": "Tap to enter",
+  "homeNotProtected": "connection is not protected",
+  "welcomeTagline": "FREEDOM. SECURITY. ANONYMITY.",
+  "welcomeTitle": "Welcome to the perfect Matrix",
+  "welcomeTitleAccent": "perfect Matrix",
+  "welcomeBody": "Our Telegram bot gives new users a free trial key right away.",
+  "welcomeTelegram": "Get a key in Telegram",
+  "welcomeHaveKey": "I have a key — QR or link"
 }

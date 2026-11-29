@@ -11,6 +11,10 @@ import 'package:material_ui/material_ui.dart';
 
 const appName = 'vnxMATRIX';
 
+/// Бот vnxMATRIX в Telegram: новым пользователям он сразу выдаёт пробный ключ
+/// (bots/gateway в vnxVPN_system, _auto_provision_trial).
+const gatewayBotUrl = 'https://t.me/vnxMATRIX_Gateway_bot';
+
 /// Токен приложения в User-Agent. Намеренно НЕ appName: панель подписки
 /// выбирает формат конфига по началу User-Agent (правило ^flclash → MIHOMO).
 /// С 'vnxMATRIX/v…' приложение получило бы base64 вместо YAML у всех клиентов.
@@ -20,6 +24,7 @@ final appSystemName = isPreDesktopApp ? '$appName Pre' : appName;
 const coreManifestName = 'manifest.json';
 const browserUa =
     'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36';
+
 /// Пространство имён каналов связи с нативной частью ('$packageName/service',
 /// '/core', '/app'…). Двойник Components.PACKAGE_NAME в android/common и
 /// обязан совпадать с ним, иначе каждый вызов падает с MissingPluginException

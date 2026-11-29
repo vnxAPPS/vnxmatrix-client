@@ -83,6 +83,15 @@ done
 
 sleep 20
 adb exec-out screencap -p > "$OUT/02-after.png" 2>/dev/null
+# Тот же экран в тёмной теме: приложение по умолчанию следует системе.
+dark_shot() {
+  adb shell cmd uimode night yes > /dev/null 2>&1 || return 0
+  sleep 3
+  adb exec-out screencap -p > "$OUT/$1" 2>/dev/null
+  adb shell cmd uimode night no > /dev/null 2>&1 || true
+  sleep 2
+}
+dark_shot 02b-welcome-dark.png
 
 # --- Ядро: профиль по ссылке, VPN, туннель ---------------------------------
 # На телефоне ломалось именно это: профиль скачан, а ядро не стартует
@@ -159,14 +168,6 @@ else
 fi
 sleep 5
 adb exec-out screencap -p > "$OUT/03-profile.png" 2>/dev/null
-# Тот же экран в тёмной теме: приложение по умолчанию следует системе.
-dark_shot() {
-  adb shell cmd uimode night yes > /dev/null 2>&1 || return 0
-  sleep 3
-  adb exec-out screencap -p > "$OUT/$1" 2>/dev/null
-  adb shell cmd uimode night no > /dev/null 2>&1 || true
-  sleep 2
-}
 dark_shot 03b-profile-dark.png
 
 # Разрешение на VPN выдаём сами: системный диалог на эмуляторе нажать некому.

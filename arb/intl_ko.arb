@@ -1045,5 +1045,12 @@
   "homeProtected": "보호됨",
   "homeUnprotected": "보호되지 않음",
   "homeInMatrix": "매트릭스 안에 있습니다",
-  "homeMatrixAwaits": "매트릭스가 기다립니다"
+  "homeTapToEnter": "탭하여 입장",
+  "homeNotProtected": "연결이 보호되지 않습니다",
+  "welcomeTagline": "자유. 보안. 익명성.",
+  "welcomeTitle": "완벽한 매트릭스에 오신 것을 환영합니다",
+  "welcomeTitleAccent": "완벽한 매트릭스",
+  "welcomeBody": "텔레그램 봇이 신규 사용자에게 무료 체험 키를 바로 발급합니다.",
+  "welcomeTelegram": "텔레그램에서 키 받기",
+  "welcomeHaveKey": "키가 있어요 — QR 또는 링크"
 }

@@ -4036,11 +4036,82 @@ class AppLocalizations {
     );
   }
 
-  /// `The Matrix awaits`
-  String get homeMatrixAwaits {
+  /// `Tap to enter`
+  String get homeTapToEnter {
     return Intl.message(
-      'The Matrix awaits',
-      name: 'homeMatrixAwaits',
+      'Tap to enter',
+      name: 'homeTapToEnter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `connection is not protected`
+  String get homeNotProtected {
+    return Intl.message(
+      'connection is not protected',
+      name: 'homeNotProtected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `FREEDOM. SECURITY. ANONYMITY.`
+  String get welcomeTagline {
+    return Intl.message(
+      'FREEDOM. SECURITY. ANONYMITY.',
+      name: 'welcomeTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to the perfect Matrix`
+  String get welcomeTitle {
+    return Intl.message(
+      'Welcome to the perfect Matrix',
+      name: 'welcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `perfect Matrix`
+  String get welcomeTitleAccent {
+    return Intl.message(
+      'perfect Matrix',
+      name: 'welcomeTitleAccent',
+      desc: '',
+      args: [],
+    );
+  }
+
+
+  /// `Our Telegram bot gives new users a free trial key right away.`
+  String get welcomeBody {
+    return Intl.message(
+      'Our Telegram bot gives new users a free trial key right away.',
+      name: 'welcomeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get a key in Telegram`
+  String get welcomeTelegram {
+    return Intl.message(
+      'Get a key in Telegram',
+      name: 'welcomeTelegram',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I have a key — QR or link`
+  String get welcomeHaveKey {
+    return Intl.message(
+      'I have a key — QR or link',
+      name: 'welcomeHaveKey',
       desc: '',
       args: [],
     );

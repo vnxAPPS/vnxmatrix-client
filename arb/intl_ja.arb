@@ -1045,5 +1045,12 @@
   "homeProtected": "保護中",
   "homeUnprotected": "未保護",
   "homeInMatrix": "マトリックスの中にいます",
-  "homeMatrixAwaits": "マトリックスが待っています"
+  "homeTapToEnter": "タップして入る",
+  "homeNotProtected": "接続は保護されていません",
+  "welcomeTagline": "自由。安全。匿名。",
+  "welcomeTitle": "完璧なマトリックスへようこそ",
+  "welcomeTitleAccent": "完璧なマトリックス",
+  "welcomeBody": "Telegramボットが新規ユーザーにすぐ無料のお試しキーを発行します。",
+  "welcomeTelegram": "Telegramでキーを取得",
+  "welcomeHaveKey": "キーを持っています — QRまたはリンク"
 }

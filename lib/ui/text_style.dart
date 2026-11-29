@@ -4,7 +4,8 @@ import 'color.dart';
 
 enum FontFamily {
   twEmoji('Twemoji'),
-  jetBrainsMono('JetBrainsMono');
+  jetBrainsMono('JetBrainsMono'),
+  manrope('Manrope');
 
   final String value;
 

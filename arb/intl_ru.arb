@@ -1045,5 +1045,12 @@
   "homeProtected": "ЗАЩИЩЕНО",
   "homeUnprotected": "НЕ ЗАЩИЩЕНО",
   "homeInMatrix": "Вы в Матрице",
-  "homeMatrixAwaits": "Матрица ждёт"
+  "homeTapToEnter": "Нажмите, чтобы войти",
+  "homeNotProtected": "соединение не защищено",
+  "welcomeTagline": "СВОБОДА. БЕЗОПАСНОСТЬ. АНОНИМНОСТЬ.",
+  "welcomeTitle": "Добро пожаловать в идеальную Матрицу",
+  "welcomeTitleAccent": "идеальную Матрицу",
+  "welcomeBody": "Бот в Telegram сразу выдаёт новым пользователям бесплатный пробный ключ.",
+  "welcomeTelegram": "Получить ключ в Telegram",
+  "welcomeHaveKey": "У меня есть ключ — QR или ссылка"
 }

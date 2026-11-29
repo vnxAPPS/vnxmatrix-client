@@ -1,18 +1,18 @@
-import 'dart:math' as math;
 import 'dart:ui' as ui;
 
-import 'package:fl_clash/common/common.dart';
+import 'package:fl_clash/ui/brand.dart';
 import 'package:fl_clash/ui/cursor.dart';
 import 'package:material_ui/material_ui.dart';
 
 /// What the connect button shows.
 enum NeonState { off, on, suspended }
 
-/// The vnxMATRIX connect button: the network's triangle inside a perfect
-/// circle. Off, the triangle is a faint outline; on, it lights up as a mint
-/// neon tube that slowly breathes; suspended, it glows amber. The glow fades
-/// in and out instead of switching, and stands still when the system asks for
-/// reduced motion.
+/// The vnxMATRIX connect button: the brand's portal mark in a round ring, as
+/// in the brand book. Off, the mark is dim silver; on, it turns to the neon
+/// mark and the ring glows and slowly breathes; suspended, the silver mark
+/// and the ring turn amber. The glow fades in and out instead of switching,
+/// and stands still when the system asks for reduced motion. The button is
+/// dark on any page, like the app icon.
 class NeonConnectButton extends StatefulWidget {
   const NeonConnectButton({
     super.key,
@@ -27,9 +27,15 @@ class NeonConnectButton extends StatefulWidget {
   /// The glow while the connection is suspended.
   static const amber = Color(0xFFFFC857);
 
+  /// The brand's portal mark, lit and dim.
+  static const neonMark = AssetImage('assets/images/brand_logo_neon.webp');
+  static const silverMark = AssetImage('assets/images/brand_logo_silver.webp');
+
   /// What the button does now, for screen readers and the tooltip.
   final String label;
   final VoidCallback? onPressed;
+
+  /// The whole box, glow included; the ring is a bit smaller.
   final double size;
 
   @override
@@ -89,12 +95,9 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    final colorScheme = theme.colorScheme;
-    final dark = theme.brightness == Brightness.dark;
-    final neon = widget.state == NeonState.suspended
-        ? NeonConnectButton.amber
-        : const Color(defaultPrimaryColor);
+    final suspended = widget.state == NeonState.suspended;
+    final accent = suspended ? NeonConnectButton.amber : BrandColors.neon;
+    final inner = widget.size * NeonPainter.ring * NeonPainter.inner;
     return Tooltip(
       message: widget.label,
       child: Semantics(
@@ -115,27 +118,80 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
               onTap: widget.onPressed,
               onHighlightChanged: (value) => setState(() => _pressed = value),
               child: RepaintBoundary(
-                child: AnimatedBuilder(
-                  animation: Listenable.merge([_power, _breath]),
-                  builder: (context, _) => CustomPaint(
-                    size: Size.square(widget.size),
-                    painter: NeonPainter(
-                      power: _power.value,
-                      breath: Curves.easeInOut.transform(_breath.value),
-                      neon: neon,
-                      dim: colorScheme.onSurfaceVariant,
-                      band: dark
-                          ? const Color(0xFF030806)
-                          : Color.lerp(
-                              colorScheme.surfaceContainerHighest,
-                              Colors.black,
-                              0.04,
-                            )!,
-                      disc: dark
-                          ? const Color(0xFF0D1915)
-                          : colorScheme.surfaceContainerHigh,
-                      ring: colorScheme.outlineVariant,
-                    ),
+                child: SizedBox.square(
+                  dimension: widget.size,
+                  child: AnimatedBuilder(
+                    animation: Listenable.merge([_power, _breath]),
+                    builder: (context, _) {
+                      final power = _power.value;
+                      final breath = Curves.easeInOut.transform(_breath.value);
+                      final glow = power * (0.78 + 0.22 * breath);
+                      final lit = suspended ? 0.0 : power;
+                      return Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          CustomPaint(
+                            size: Size.square(widget.size),
+                            painter: NeonPainter(
+                              power: power,
+                              breath: breath,
+                              accent: accent,
+                            ),
+                          ),
+                          // The dim silver mark, amber while suspended.
+                          if (lit < 1)
+                            Transform.translate(
+                              offset: Offset(0, -inner * 0.044),
+                              child: Opacity(
+                                opacity: suspended ? 0.85 : (1 - lit) * 0.38,
+                                child: Image(
+                                  key: const Key('neon-mark-silver'),
+                                  image: NeonConnectButton.silverMark,
+                                  width: inner * 0.76,
+                                  color: suspended ? accent : null,
+                                  colorBlendMode: BlendMode.modulate,
+                                  filterQuality: FilterQuality.medium,
+                                ),
+                              ),
+                            ),
+                          // The neon mark with its glow.
+                          if (lit > 0)
+                            Transform.translate(
+                              offset: Offset(0, -inner * 0.033),
+                              child: Opacity(
+                                opacity: lit,
+                                child: Stack(
+                                  alignment: Alignment.center,
+                                  children: [
+                                    Opacity(
+                                      opacity: 0.7 * glow,
+                                      child: ImageFiltered(
+                                        imageFilter: ui.ImageFilter.blur(
+                                          sigmaX: inner * 0.05,
+                                          sigmaY: inner * 0.05,
+                                          tileMode: TileMode.decal,
+                                        ),
+                                        child: Image(
+                                          image: NeonConnectButton.neonMark,
+                                          width: inner * 0.68,
+                                          color: accent,
+                                          colorBlendMode: BlendMode.srcIn,
+                                        ),
+                                      ),
+                                    ),
+                                    Image(
+                                      key: const Key('neon-mark-lit'),
+                                      image: NeonConnectButton.neonMark,
+                                      width: inner * 0.68,
+                                      filterQuality: FilterQuality.medium,
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                        ],
+                      );
+                    },
                   ),
                 ),
               ),
@@ -147,166 +203,118 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
   }
 }
 
-/// Paints the button. [power] runs 0 (off) to 1 (lit), [breath] 0 to 1 is
-/// the slow pulse of the lit tube. Outside in: a halo, a dark band with a
-/// thin rim, the inner disc with its own rim, and the triangle.
+/// Paints the ring and the disc of the button. [power] runs 0 (off) to 1
+/// (lit), [breath] 0 to 1 is the slow pulse of the lit ring. Outside in: the
+/// glow, a faint band, the ring's hairline, the dark gap, and the inner disc
+/// with its own hairline. Values follow the brand book's home screen.
 class NeonPainter extends CustomPainter {
   NeonPainter({
     required this.power,
     required this.breath,
-    required this.neon,
-    required this.dim,
-    required this.band,
-    required this.disc,
-    required this.ring,
+    required this.accent,
   });
 
   final double power;
   final double breath;
-  final Color neon;
-  final Color dim;
-  final Color band;
-  final Color disc;
-  final Color ring;
+  final Color accent;
 
-  /// The inner disc's radius as a share of the outer one.
-  static const inner = 0.82;
+  /// The ring's diameter as a share of the box; the rest is room for glow.
+  static const ring = 0.8;
 
-  /// The triangle of the logo, centered on its centroid in a circle of [r].
-  static Path triangle(Offset c, double r) {
-    final side = r * 1.18;
-    final h = side * math.sqrt(3) / 2;
-    return Path()
-      ..moveTo(c.dx, c.dy - h * 2 / 3)
-      ..lineTo(c.dx + side / 2, c.dy + h / 3)
-      ..lineTo(c.dx - side / 2, c.dy + h / 3)
-      ..close();
-  }
+  /// The inner disc's diameter as a share of the ring's.
+  static const inner = 0.858;
 
   @override
   void paint(Canvas canvas, Size size) {
     final c = size.center(Offset.zero);
-    // Room around the disc for the glow.
-    final r = size.shortestSide / 2 * 0.86;
+    final r = size.shortestSide / 2 * ring;
     final ri = r * inner;
     final glow = power * (0.78 + 0.22 * breath);
-    final lit = power > 0.001;
+    final hairline = (size.shortestSide * 0.005).clamp(1.0, 2.0);
+    const quiet = BrandColors.muted;
 
-    Paint stroke(double w, Color color, [double blur = 0]) {
-      final paint = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w
-        ..strokeJoin = StrokeJoin.round
-        ..strokeCap = StrokeCap.round
-        ..color = color;
-      if (blur > 0) paint.maskFilter = MaskFilter.blur(BlurStyle.normal, blur);
-      return paint;
-    }
+    Paint line(Color color) => Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = hairline
+      ..color = color;
 
-    // Halo around the button.
-    if (lit) {
+    // Glow around the ring.
+    if (power > 0.001) {
       canvas.drawCircle(
         c,
-        r * 1.02,
+        r,
         Paint()
-          ..color = neon.withValues(alpha: 0.30 * glow)
-          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.14),
+          ..color = accent.withValues(alpha: 0.35 * glow)
+          ..maskFilter = MaskFilter.blur(BlurStyle.normal, r * 0.2),
       );
     }
-
-    // The outer band and its thin rim.
-    canvas.drawCircle(c, r, Paint()..color = band);
+    // A faint band just outside the ring.
+    canvas.drawCircle(
+      c,
+      r * 1.1,
+      Paint()
+        ..color = Color.lerp(
+          quiet.withValues(alpha: 0.03),
+          accent.withValues(alpha: 0.05),
+          power,
+        )!,
+    );
+    // The ring: the page's black with a hairline.
+    canvas.drawCircle(c, r, Paint()..color = BrandColors.voidBlack);
     canvas.drawCircle(
       c,
       r,
-      stroke(
-        r * 0.012,
+      line(
         Color.lerp(
-          ring.withValues(alpha: 0.45),
-          neon.withValues(alpha: 0.45),
+          quiet.withValues(alpha: 0.22),
+          accent.withValues(alpha: 0.45),
           power,
         )!,
       ),
     );
 
-    // The inner disc: a soft dome, lighter at the top.
+    // The inner disc, dark; lit, a glow rises from its middle.
     canvas.drawCircle(
       c,
       ri,
       Paint()
-        ..shader = ui.Gradient.radial(c.translate(0, -ri * 0.4), ri * 1.3, [
-          Color.lerp(disc, Colors.white, 0.05)!,
-          Color.lerp(disc, Colors.black, 0.3)!,
-        ]),
+        ..shader = ui.Gradient.radial(
+          c.translate(0, -ri * 0.3),
+          ri * 1.64,
+          const [Color(0xFF0F1D19), Color(0xFF050B09)],
+          const [0, 0.75],
+        ),
     );
-    // Light falling on the disc from the tube.
-    if (lit) {
+    if (power > 0.001) {
       canvas.drawCircle(
         c,
         ri,
         Paint()
-          ..shader = ui.Gradient.radial(c, ri, [
-            neon.withValues(alpha: 0.22 * glow),
-            neon.withValues(alpha: 0.04 * glow),
-          ]),
-      );
-    }
-    // The disc's rim glows with the tube.
-    if (lit) {
-      canvas.drawCircle(
-        c,
-        ri,
-        stroke(r * 0.05, neon.withValues(alpha: 0.35 * glow), r * 0.05),
+          ..shader = ui.Gradient.radial(
+            c.translate(0, -ri * 0.16),
+            ri * 1.53,
+            [
+              accent.withValues(alpha: 0.22 * power * (0.85 + 0.15 * breath)),
+              const Color(0xFF06130F).withValues(alpha: power),
+            ],
+            const [0, 0.72],
+          ),
       );
     }
     canvas.drawCircle(
       c,
       ri,
-      stroke(
-        r * 0.018,
+      line(
         Color.lerp(
-          ring.withValues(alpha: 0.7),
-          neon.withValues(alpha: 0.95),
+          quiet.withValues(alpha: 0.18),
+          accent.withValues(alpha: 0.5),
           power,
         )!,
       ),
     );
-
-    final tri = triangle(c, ri * 0.92);
-    final width = r * 0.085;
-    // Neon: wide soft glow, a tighter one, the tube, its hot core.
-    if (lit) {
-      canvas.drawPath(
-        tri,
-        stroke(width * 2.6, neon.withValues(alpha: 0.35 * glow), r * 0.16),
-      );
-      canvas.drawPath(
-        tri,
-        stroke(width * 1.5, neon.withValues(alpha: 0.6 * glow), r * 0.05),
-      );
-    }
-    canvas.drawPath(
-      tri,
-      stroke(width, Color.lerp(dim.withValues(alpha: 0.38), neon, power)!),
-    );
-    if (lit) {
-      canvas.drawPath(
-        tri,
-        stroke(
-          width * 0.34,
-          Color.lerp(neon, Colors.white, 0.55)!.withValues(alpha: power),
-        ),
-      );
-    }
   }
 
   @override
   bool shouldRepaint(NeonPainter old) =>
-      old.power != power ||
-      old.breath != breath ||
-      old.neon != neon ||
-      old.dim != dim ||
-      old.band != band ||
-      old.disc != disc ||
-      old.ring != ring;
+      old.power != power || old.breath != breath || old.accent != accent;
 }

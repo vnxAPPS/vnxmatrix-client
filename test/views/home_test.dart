@@ -134,13 +134,27 @@ void main() {
       expect(taps, 1);
     });
 
-    test('the triangle sits on the centre of the circle', () {
-      const c = Offset(100, 100);
-      final bounds = NeonPainter.triangle(c, 80).getBounds();
-      // Centroid of an equilateral triangle: a third of the way up.
-      expect(bounds.center.dx, closeTo(c.dx, 0.001));
-      expect(bounds.top + bounds.height * 2 / 3, closeTo(c.dy, 0.001));
-      expect(bounds.width, lessThan(160));
+    testWidgets('off shows the silver mark, on the neon one', (tester) async {
+      Widget button(NeonState state) => TestApp(
+        child: Scaffold(
+          body: Center(
+            child: NeonConnectButton(
+              state: state,
+              label: 'Start',
+              onPressed: () {},
+            ),
+          ),
+        ),
+      );
+      await tester.pumpWidget(button(NeonState.off));
+      expect(find.byKey(const Key('neon-mark-silver')), findsOneWidget);
+      expect(find.byKey(const Key('neon-mark-lit')), findsNothing);
+
+      await tester.pumpWidget(button(NeonState.on));
+      await tester.pump(const Duration(milliseconds: 800));
+      expect(find.byKey(const Key('neon-mark-lit')), findsOneWidget);
+      expect(find.byKey(const Key('neon-mark-silver')), findsNothing);
+      expect(tester.takeException(), isNull);
     });
   });
 
@@ -159,20 +173,19 @@ void main() {
       );
       await pump(tester, const VnxHomeView());
 
-      expect(find.text('The Matrix awaits'), findsOneWidget);
+      expect(find.text('Tap to enter'), findsOneWidget);
       expect(find.text('NOT PROTECTED'), findsOneWidget);
-      expect(find.text('Tap to connect'), findsOneWidget);
-      // The name on top and the subscription of the same name.
-      expect(find.text('vnxMATRIX'), findsNWidgets(2));
+      expect(find.text('connection is not protected'), findsOneWidget);
+      expect(find.byKey(const Key('home-wordmark')), findsOneWidget);
       expect(find.text('Backup'), findsOneWidget);
+      // A flag at the start of a server's name becomes its country code.
+      expect(find.byKey(const Key('server-code-NL')), findsOneWidget);
+      expect(find.text('Amsterdam'), findsOneWidget);
       // Disconnected, nothing on the screen keeps animating.
       expect(tester.binding.transientCallbackCount, 0);
       // The current subscription is open; its servers are listed.
-      expect(
-        find.textContaining('Amsterdam', findRichText: true),
-        findsOneWidget,
-      );
-      expect(find.textContaining('Berlin', findRichText: true), findsOneWidget);
+      expect(find.byKey(const Key('server-code-DE')), findsOneWidget);
+      expect(find.text('Berlin'), findsOneWidget);
       // Only a gear and a plus on top.
       expect(find.byKey(const Key('home-settings')), findsOneWidget);
       expect(find.byKey(const Key('home-add')), findsOneWidget);
@@ -239,19 +252,22 @@ void main() {
       expect(container.read(currentProfileIdProvider), 2);
     });
 
-    testWidgets('without subscriptions the button waits for one', (
+    testWidgets('without subscriptions the home welcomes the person', (
       tester,
     ) async {
       setUp_();
-      await pump(tester, const VnxHomeView());
-      expect(find.text('Add a profile to get started'), findsOneWidget);
+      await pump(tester, const VnxHomeView(), themeMode: ThemeMode.dark);
       expect(
-        tester
-            .widget<NeonConnectButton>(find.byType(NeonConnectButton))
-            .onPressed,
-        isNull,
+        find.textContaining('perfect Matrix', findRichText: true),
+        findsOneWidget,
       );
+      expect(find.byKey(const Key('welcome-telegram')), findsOneWidget);
+      expect(find.byKey(const Key('welcome-have-key')), findsOneWidget);
+      // No button to press before there is something to connect with.
+      expect(find.byType(NeonConnectButton), findsNothing);
+      expect(find.byKey(const Key('home-settings')), findsOneWidget);
       expect(setup.requests, isEmpty);
+      expect(tester.takeException(), isNull);
       // Пустой список подписок запускает фоновые таймеры приложения: даём им
       // отработать до конца теста.
       await tester.pumpWidget(const SizedBox());

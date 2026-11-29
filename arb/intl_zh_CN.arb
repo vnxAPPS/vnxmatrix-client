@@ -1045,5 +1045,12 @@
   "homeProtected": "已保护",
   "homeUnprotected": "未保护",
   "homeInMatrix": "你已进入矩阵",
-  "homeMatrixAwaits": "矩阵在等你"
+  "homeTapToEnter": "点击进入",
+  "homeNotProtected": "连接未受保护",
+  "welcomeTagline": "自由。安全。匿名。",
+  "welcomeTitle": "欢迎来到完美矩阵",
+  "welcomeTitleAccent": "完美矩阵",
+  "welcomeBody": "我们的 Telegram 机器人会立即为新用户提供免费试用密钥。",
+  "welcomeTelegram": "在 Telegram 获取密钥",
+  "welcomeHaveKey": "我已有密钥 — 二维码或链接"
 }

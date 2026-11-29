@@ -15,359 +15,267 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'look.dart';
 import 'matrix_rain.dart';
 import 'neon_button.dart';
+import 'welcome.dart';
 
-const _mint = Color(defaultPrimaryColor);
-
-/// Colours of the home that are the network's own rather than the theme's:
-/// on a dark page the home is near black with a green cast, as on the
-/// screens the network is named after.
-class _HomeLook {
-  _HomeLook(BuildContext context)
-    : dark = Theme.of(context).brightness == Brightness.dark,
-      colorScheme = context.colorScheme;
-
-  final bool dark;
-  final ColorScheme colorScheme;
-
-  List<Color> get background => dark
-      ? const [Color(0xFF071310), Color(0xFF030706)]
-      : [
-          Color.lerp(SurfaceLevel.page.colorOf(colorScheme), _mint, 0.07)!,
-          SurfaceLevel.page.colorOf(colorScheme),
-        ];
-
-  Color get card => dark
-      ? const Color(0xFF0B1512).withValues(alpha: 0.92)
-      : SurfaceLevel.card.colorOf(colorScheme);
-
-  Color get edge => dark
-      ? Colors.white.withValues(alpha: 0.07)
-      : colorScheme.outlineVariant.withValues(alpha: 0.6);
-
-  Color get rain =>
-      dark ? _mint : Color.lerp(_mint, colorScheme.onSurface, 0.35)!;
-
-  double get rainOpacity => dark ? 1 : 0.55;
-}
-
-/// The vnxMATRIX home on a phone: what a person needs to get online and
-/// nothing more. The name and two small buttons on top, the network's
-/// triangle as one big round connect button over falling glyphs, and under
-/// it the subscriptions, each folding open to its servers. Everything else
-/// lives behind the gear.
+/// The vnxMATRIX home on a phone, after the brand book: the mark and the
+/// name with a plus and the settings on top, the portal mark as one big round
+/// connect button over falling glyphs, and under it the subscriptions, each
+/// folding open to its servers. Everything else lives behind the settings.
+/// Without a subscription the home welcomes the person instead.
 class VnxHomeView extends ConsumerWidget {
   const VnxHomeView({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final appLocalizations = context.appLocalizations;
-    final colorScheme = context.colorScheme;
-    final look = _HomeLook(context);
+    final look = HomeLook(context);
     final profiles = ref.watch(profilesStateProvider).profiles;
     final isStart = ref.watch(isStartProvider);
     final suspended = isStart && ref.watch(suspendProvider);
-    final runTime = ref.watch(runTimeProvider);
     final state = suspended
         ? NeonState.suspended
         : isStart
         ? NeonState.on
         : NeonState.off;
-    final accent = switch (state) {
-      NeonState.on => _mint,
-      NeonState.suspended => NeonConnectButton.amber,
-      NeonState.off => colorScheme.onSurfaceVariant,
-    };
-    final label = switch (state) {
-      NeonState.on => appLocalizations.stop,
-      NeonState.suspended => appLocalizations.suspended,
-      NeonState.off => appLocalizations.start,
-    };
-    final title = state == NeonState.off
-        ? appLocalizations.homeMatrixAwaits
-        : appLocalizations.homeInMatrix;
-    final connected = appLocalizations.connected.toLowerCase();
-    final status = switch (state) {
-      NeonState.suspended => appLocalizations.suspended,
-      NeonState.on when runTime == null => connected,
-      NeonState.on => '$connected · ${getTimeText(runTime)}',
-      NeonState.off when profiles.isEmpty => appLocalizations.nullProfileDesc,
-      NeonState.off => appLocalizations.tapToConnect,
-    };
+    final welcome = profiles.isEmpty;
 
     return Material(
-      type: MaterialType.transparency,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          gradient: LinearGradient(
-            begin: Alignment.topCenter,
-            end: Alignment.bottomCenter,
-            colors: look.background,
-          ),
-        ),
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final buttonSize = math.min(
-              260.0,
-              math.min(
-                constraints.maxWidth * 0.62,
-                constraints.maxHeight * 0.34,
+      color: look.page,
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final buttonSize = math.min(
+            280.0,
+            math.min(constraints.maxWidth * 0.66, constraints.maxHeight * 0.36),
+          );
+          return Stack(
+            children: [
+              Positioned(
+                left: 0,
+                right: 0,
+                top: 0,
+                height: constraints.maxHeight * (welcome ? 0.75 : 0.62),
+                child: TweenAnimationBuilder<double>(
+                  tween: Tween(end: state == NeonState.off ? 0 : 1),
+                  duration: context.motionDuration(
+                    const Duration(milliseconds: 700),
+                  ),
+                  builder: (context, power, _) => MatrixRain(
+                    power: power,
+                    color: state == NeonState.suspended
+                        ? NeonConnectButton.amber
+                        : look.rain(welcome ? 1 : power),
+                    opacity: look.rainOpacity,
+                    style: AppTextStyle.footnote.of(context).toJetBrainsMono,
+                  ),
+                ),
               ),
-            );
-            return Stack(
-              children: [
-                Positioned(
-                  left: 0,
-                  right: 0,
-                  top: 0,
-                  height: constraints.maxHeight * 0.6,
-                  child: TweenAnimationBuilder<double>(
-                    tween: Tween(end: state == NeonState.off ? 0 : 1),
-                    duration: context.motionDuration(
-                      const Duration(milliseconds: 700),
+              SafeArea(
+                bottom: false,
+                child: CustomScrollView(
+                  slivers: [
+                    SliverPadding(
+                      padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
+                      sliver: SliverToBoxAdapter(
+                        child: _TopBar(look: look, showName: !welcome),
+                      ),
                     ),
-                    builder: (context, power, _) => MatrixRain(
-                      power: power,
-                      color: state == NeonState.suspended
-                          ? NeonConnectButton.amber
-                          : look.rain,
-                      opacity: look.rainOpacity,
-                      style: AppTextStyle.footnote.of(context).toJetBrainsMono,
-                    ),
-                  ),
-                ),
-                SafeArea(
-                  bottom: false,
-                  child: CustomScrollView(
-                    slivers: [
+                    if (welcome)
                       SliverPadding(
-                        padding: const EdgeInsets.fromLTRB(16, 8, 12, 0),
+                        padding: EdgeInsets.fromLTRB(
+                          24,
+                          0,
+                          24,
+                          32 + context.bottomInset,
+                        ),
                         sliver: SliverToBoxAdapter(
-                          child: _TopBar(lit: state == NeonState.on),
-                        ),
-                      ),
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 14),
-                          child: Center(
-                            child: _StatusPill(
-                              key: const Key('home-pill'),
-                              color: accent,
-                              lit: state != NeonState.off,
-                              label: switch (state) {
-                                NeonState.on => appLocalizations.homeProtected,
-                                NeonState.suspended =>
-                                  appLocalizations.suspended.toUpperCase(),
-                                NeonState.off =>
-                                  appLocalizations.homeUnprotected,
-                              },
+                          child: VnxWelcome(
+                            minHeight: math.max(
+                              0,
+                              constraints.maxHeight -
+                                  MediaQuery.paddingOf(context).top -
+                                  52 -
+                                  32 -
+                                  context.bottomInset,
                             ),
                           ),
                         ),
-                      ),
+                      )
+                    else ...[
                       SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 8),
-                          child: Center(
-                            child: NeonConnectButton(
-                              state: state,
-                              label: label,
-                              size: buttonSize,
-                              onPressed: profiles.isEmpty
-                                  ? null
-                                  : () => ref
-                                        .read(commonActionProvider.notifier)
-                                        .toggleRunning(),
-                            ),
-                          ),
+                        child: _Connect(
+                          look: look,
+                          state: state,
+                          buttonSize: buttonSize,
                         ),
                       ),
-                      SliverToBoxAdapter(
-                        child: Text(
-                          title,
-                          key: const Key('home-title'),
-                          textAlign: TextAlign.center,
-                          style: AppTextStyle.title2
-                              .of(context, emphasized: true)
-                              .copyWith(color: colorScheme.onSurface),
+                      SliverPadding(
+                        padding: EdgeInsets.fromLTRB(
+                          20,
+                          24,
+                          20,
+                          24 + context.bottomInset,
                         ),
-                      ),
-                      SliverToBoxAdapter(
-                        child: Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            status,
-                            key: const Key('home-status'),
-                            textAlign: TextAlign.center,
-                            style: AppTextStyle.footnote
-                                .of(context)
-                                .toJetBrainsMono
-                                .toTabular
-                                .copyWith(color: accent),
-                          ),
-                        ),
-                      ),
-                      const SliverToBoxAdapter(child: SizedBox(height: 28)),
-                      if (profiles.isNotEmpty)
-                        SliverPadding(
-                          padding: EdgeInsets.fromLTRB(
-                            16,
-                            0,
-                            16,
-                            24 + context.bottomInset,
-                          ),
-                          sliver: SliverList.list(
-                            children: [
-                              for (final profile in profiles)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: _SubscriptionTile(
-                                    key: ValueKey(profile.id),
-                                    profile: profile,
-                                    look: look,
-                                  ),
+                        sliver: SliverList.list(
+                          children: [
+                            for (final profile in profiles)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 10),
+                                child: _SubscriptionTile(
+                                  key: ValueKey(profile.id),
+                                  profile: profile,
+                                  look: look,
                                 ),
-                            ],
-                          ),
+                              ),
+                          ],
                         ),
+                      ),
                     ],
-                  ),
+                  ],
                 ),
-              ],
-            );
-          },
-        ),
+              ),
+            ],
+          );
+        },
       ),
     );
   }
 }
 
-/// The name with a terminal cursor on the left, a plus and a gear on the
-/// right, each in a small square.
-class _TopBar extends StatelessWidget {
-  const _TopBar({required this.lit});
+/// The capsule, the button and the two lines under it.
+class _Connect extends ConsumerWidget {
+  const _Connect({
+    required this.look,
+    required this.state,
+    required this.buttonSize,
+  });
 
-  final bool lit;
+  final HomeLook look;
+  final NeonState state;
+  final double buttonSize;
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final appLocalizations = context.appLocalizations;
-    final colorScheme = context.colorScheme;
-    final textStyle = AppTextStyle.headline
-        .of(context)
-        .toJetBrainsMono
-        .copyWith(color: colorScheme.onSurface, letterSpacing: 1.2);
-    return Row(
+    final runTime = ref.watch(runTimeProvider);
+    final connected = appLocalizations.connected.toLowerCase();
+    final (pill, pillColor) = switch (state) {
+      NeonState.on => (appLocalizations.homeProtected, look.accent),
+      NeonState.suspended => (
+        appLocalizations.suspended.toUpperCase(),
+        NeonConnectButton.amber,
+      ),
+      NeonState.off => (appLocalizations.homeUnprotected, look.warning),
+    };
+    final title = switch (state) {
+      NeonState.off => appLocalizations.homeTapToEnter,
+      _ => appLocalizations.homeInMatrix,
+    };
+    final (status, statusColor) = switch (state) {
+      NeonState.suspended => (
+        appLocalizations.suspended,
+        NeonConnectButton.amber,
+      ),
+      NeonState.on when runTime == null => (connected, look.accent),
+      NeonState.on => ('$connected · ${getTimeText(runTime)}', look.accent),
+      NeonState.off => (appLocalizations.homeNotProtected, look.muted),
+    };
+    return Column(
       children: [
-        CustomPaint(
-          size: const Size.square(20),
-          painter: _LogoPainter(color: lit ? _mint : colorScheme.onSurface),
+        const SizedBox(height: 14),
+        _StatusPill(
+          key: const Key('home-pill'),
+          color: pillColor,
+          lit: state != NeonState.off,
+          label: pill,
         ),
-        const SizedBox(width: 10),
-        Text(appName, style: textStyle),
-        _Cursor(
-          active: lit,
-          style: textStyle.copyWith(color: _mint),
+        NeonConnectButton(
+          state: state,
+          label: switch (state) {
+            NeonState.on => appLocalizations.stop,
+            NeonState.suspended => appLocalizations.suspended,
+            NeonState.off => appLocalizations.start,
+          },
+          size: buttonSize,
+          onPressed: () =>
+              ref.read(commonActionProvider.notifier).toggleRunning(),
         ),
-        const Spacer(),
-        AddProfileMenu(
-          builder: (open) => _SquareButton(
-            key: const Key('home-add'),
-            tooltip: appLocalizations.addProfile,
-            glyph: AppGlyphs.add,
-            onPressed: open,
-          ),
+        Text(
+          title,
+          key: const Key('home-title'),
+          textAlign: TextAlign.center,
+          style: AppTextStyle.title3
+              .of(context)
+              .toBrandHeavy
+              .copyWith(color: look.text),
         ),
-        const SizedBox(width: 8),
-        _SquareButton(
-          key: const Key('home-settings'),
-          tooltip: appLocalizations.settings,
-          glyph: AppGlyphs.settings,
-          onPressed: () => BaseNavigator.push(context, const ToolsView()),
+        const SizedBox(height: 2),
+        Text(
+          status,
+          key: const Key('home-status'),
+          textAlign: TextAlign.center,
+          style: AppTextStyle.footnote
+              .of(context)
+              .toJetBrainsMono
+              .toTabular
+              .copyWith(color: statusColor),
         ),
       ],
     );
   }
 }
 
-class _LogoPainter extends CustomPainter {
-  const _LogoPainter({required this.color});
+/// The mark and the name on the left, a plus and the settings on the right,
+/// each in a small square.
+class _TopBar extends StatelessWidget {
+  const _TopBar({required this.look, required this.showName});
 
-  final Color color;
+  final HomeLook look;
 
-  @override
-  void paint(Canvas canvas, Size size) {
-    canvas.drawPath(
-      NeonPainter.triangle(
-        size.center(Offset(0, size.height * 0.08)),
-        size.shortestSide * 0.62,
-      ),
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = size.shortestSide * 0.1
-        ..strokeJoin = StrokeJoin.round
-        ..color = color,
-    );
-  }
-
-  @override
-  bool shouldRepaint(_LogoPainter old) => old.color != color;
-}
-
-/// A terminal cursor after the name: blinks while connected, stands still
-/// otherwise.
-class _Cursor extends StatefulWidget {
-  const _Cursor({required this.active, required this.style});
-
-  final bool active;
-  final TextStyle style;
-
-  @override
-  State<_Cursor> createState() => _CursorState();
-}
-
-class _CursorState extends State<_Cursor> with SingleTickerProviderStateMixin {
-  late final AnimationController _blink = AnimationController(
-    vsync: this,
-    duration: const Duration(milliseconds: 530),
-    value: 1,
-  );
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _sync();
-  }
-
-  @override
-  void didUpdateWidget(_Cursor oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _sync();
-  }
-
-  void _sync() {
-    final blink = widget.active && !context.disableAnimations;
-    if (blink && !_blink.isAnimating) {
-      _blink.repeat(reverse: true);
-    } else if (!blink && _blink.isAnimating) {
-      _blink
-        ..stop()
-        ..value = 1;
-    }
-  }
-
-  @override
-  void dispose() {
-    _blink.dispose();
-    super.dispose();
-  }
+  /// The welcome screen shows the name large; the bar leaves it out there.
+  final bool showName;
 
   @override
   Widget build(BuildContext context) {
-    return FadeTransition(
-      opacity: CurvedAnimation(parent: _blink, curve: Curves.easeInOutExpo),
-      child: Text('_', style: widget.style),
+    final appLocalizations = context.appLocalizations;
+    return SizedBox(
+      height: 44,
+      child: Row(
+        children: [
+          if (showName) ...[
+            const Image(
+              image: NeonConnectButton.neonMark,
+              width: 28,
+              filterQuality: FilterQuality.medium,
+            ),
+            const SizedBox(width: 8),
+            BrandWordmark(
+              key: const Key('home-wordmark'),
+              name: appName,
+              style: AppTextStyle.headline.of(context),
+            ),
+          ],
+          const Spacer(),
+          AddProfileMenu(
+            builder: (open) => _SquareButton(
+              key: const Key('home-add'),
+              look: look,
+              tooltip: appLocalizations.addProfile,
+              glyph: AppGlyphs.add,
+              onPressed: open,
+            ),
+          ),
+          const SizedBox(width: 8),
+          _SquareButton(
+            key: const Key('home-settings'),
+            look: look,
+            tooltip: appLocalizations.settings,
+            glyph: AppGlyphs.sliders,
+            onPressed: () => BaseNavigator.push(context, const ToolsView()),
+          ),
+        ],
+      ),
     );
   }
 }
@@ -375,30 +283,36 @@ class _CursorState extends State<_Cursor> with SingleTickerProviderStateMixin {
 class _SquareButton extends StatelessWidget {
   const _SquareButton({
     super.key,
+    required this.look,
     required this.tooltip,
     required this.glyph,
     required this.onPressed,
   });
 
+  final HomeLook look;
   final String tooltip;
   final Glyph glyph;
   final VoidCallback? onPressed;
 
   @override
   Widget build(BuildContext context) {
-    final look = _HomeLook(context);
     return IconButton(
       tooltip: tooltip,
       onPressed: onPressed,
       style: IconButton.styleFrom(
-        fixedSize: const Size.square(42),
-        minimumSize: const Size.square(42),
+        fixedSize: const Size.square(44),
+        minimumSize: const Size.square(44),
+        foregroundColor: look.icon,
         backgroundColor: look.dark
-            ? Colors.white.withValues(alpha: 0.04)
+            ? BrandColors.surface.withValues(alpha: 0.8)
             : look.card,
         shape: RoundedSuperellipseBorder(
-          borderRadius: AppRadius.md,
-          side: BorderSide(color: look.edge),
+          borderRadius: AppRadius.all(14),
+          side: BorderSide(
+            color: look.dark
+                ? BrandColors.neon.withValues(alpha: 0.2)
+                : look.edge,
+          ),
         ),
       ),
       icon: GlyphIcon(glyph, size: 20),
@@ -423,12 +337,12 @@ class _StatusPill extends StatelessWidget {
   Widget build(BuildContext context) {
     return AnimatedContainer(
       duration: context.motionDuration(const Duration(milliseconds: 300)),
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
       decoration: ShapeDecoration(
-        color: color.withValues(alpha: lit ? 0.1 : 0.06),
+        color: color.withValues(alpha: lit ? 0.1 : 0.08),
         shape: RoundedSuperellipseBorder(
           borderRadius: AppRadius.full,
-          side: BorderSide(color: color.withValues(alpha: lit ? 0.5 : 0.3)),
+          side: BorderSide(color: color.withValues(alpha: lit ? 0.35 : 0.3)),
         ),
       ),
       child: Row(
@@ -442,19 +356,63 @@ class _StatusPill extends StatelessWidget {
               color: color,
               boxShadow: [
                 if (lit)
-                  BoxShadow(color: color.withValues(alpha: 0.8), blurRadius: 6),
+                  BoxShadow(
+                    color: color.withValues(alpha: 0.9),
+                    blurRadius: 10,
+                  ),
               ],
             ),
           ),
           const SizedBox(width: 8),
           Text(
             label,
-            style: AppTextStyle.caption1
+            style: AppTextStyle.caption2
                 .of(context, emphasized: true)
                 .toJetBrainsMono
-                .copyWith(color: color, letterSpacing: 1.6),
+                .copyWith(color: color, letterSpacing: 2.2),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// A small square with a short label, such as a country code: the brand
+/// book's tag in front of a server or subscription.
+class _Tag extends StatelessWidget {
+  const _Tag({required this.look, required this.lit, required this.child});
+
+  final HomeLook look;
+  final bool lit;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedContainer(
+      duration: context.motionDuration(const Duration(milliseconds: 200)),
+      width: 36,
+      height: 36,
+      alignment: Alignment.center,
+      decoration: ShapeDecoration(
+        color: lit ? look.accent.withValues(alpha: 0.14) : null,
+        shape: RoundedSuperellipseBorder(
+          borderRadius: AppRadius.all(11),
+          side: BorderSide(
+            color: lit
+                ? Colors.transparent
+                : look.accent.withValues(alpha: 0.25),
+          ),
+        ),
+      ),
+      child: DefaultTextStyle.merge(
+        style: AppTextStyle.caption1
+            .of(context, emphasized: true)
+            .toJetBrainsMono
+            .copyWith(color: lit ? look.accent : look.icon),
+        child: IconTheme.merge(
+          data: IconThemeData(color: lit ? look.accent : look.icon, size: 18),
+          child: child,
+        ),
       ),
     );
   }
@@ -471,7 +429,7 @@ class _SubscriptionTile extends ConsumerStatefulWidget {
   });
 
   final Profile profile;
-  final _HomeLook look;
+  final HomeLook look;
 
   @override
   ConsumerState<_SubscriptionTile> createState() => _SubscriptionTileState();
@@ -519,22 +477,21 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
     final look = widget.look;
     final current = ref.watch(currentProfileIdProvider) == widget.profile.id;
     final open = current && _open;
     final usage = _info?.usage;
     final days = _daysLeft;
     final label = widget.profile.realLabel;
-    final mono = AppTextStyle.caption1.of(context).toJetBrainsMono.toTabular;
+    final mono = AppTextStyle.caption2.of(context).toJetBrainsMono.toTabular;
     return AnimatedContainer(
       duration: context.motionDuration(const Duration(milliseconds: 250)),
       decoration: ShapeDecoration(
         color: look.card,
         shape: RoundedSuperellipseBorder(
-          borderRadius: AppRadius.xl,
+          borderRadius: AppRadius.all(22),
           side: BorderSide(
-            color: current ? _mint.withValues(alpha: 0.4) : look.edge,
+            color: current ? look.accent.withValues(alpha: 0.35) : look.edge,
           ),
         ),
       ),
@@ -544,7 +501,7 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
             type: MaterialType.transparency,
             child: InkWell(
               key: Key('subscription-${widget.profile.id}'),
-              customBorder: AppShape.xl,
+              customBorder: AppShape.all(22),
               mouseCursor: clickableCursor,
               onTap: () => _tap(current),
               // Долгое нажатие — управление подписками: обновить,
@@ -552,41 +509,16 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
               onLongPress: () =>
                   BaseNavigator.push(context, const ProfilesView()),
               child: Padding(
-                padding: const EdgeInsets.all(12),
+                padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
                 child: Row(
                   children: [
-                    AnimatedContainer(
-                      duration: context.motionDuration(
-                        const Duration(milliseconds: 250),
-                      ),
-                      width: 38,
-                      height: 38,
-                      alignment: Alignment.center,
-                      decoration: ShapeDecoration(
-                        color: current
-                            ? _mint.withValues(alpha: 0.12)
-                            : colorScheme.onSurface.withValues(alpha: 0.05),
-                        shape: RoundedSuperellipseBorder(
-                          borderRadius: AppRadius.md,
-                          side: BorderSide(
-                            color: current
-                                ? _mint.withValues(alpha: 0.45)
-                                : look.edge,
-                          ),
-                        ),
-                      ),
+                    _Tag(
+                      look: look,
+                      lit: current,
                       child: EmojiText(
                         label.isEmpty
                             ? '·'
                             : label.characters.first.toUpperCase(),
-                        style: AppTextStyle.headline
-                            .of(context)
-                            .toJetBrainsMono
-                            .copyWith(
-                              color: current
-                                  ? _mint
-                                  : colorScheme.onSurfaceVariant,
-                            ),
                       ),
                     ),
                     const SizedBox(width: 12),
@@ -598,19 +530,17 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
                             label,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: AppTextStyle.body.of(
-                              context,
-                              emphasized: true,
-                            ),
+                            style: AppTextStyle.subheadline
+                                .of(context)
+                                .toBrandBold
+                                .copyWith(color: look.text),
                           ),
                           const SizedBox(height: 2),
                           Text(
                             _subtitle(context),
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
-                            style: mono.copyWith(
-                              color: colorScheme.onSurfaceVariant,
-                            ),
+                            style: mono.copyWith(color: look.muted),
                           ),
                         ],
                       ),
@@ -620,13 +550,16 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
                       Text(
                         context.appLocalizations.profileDaysFigure(days),
                         key: Key('subscription-days-${widget.profile.id}'),
-                        style: mono.copyWith(
-                          color: days <= 3
-                              ? NeonConnectButton.amber
-                              : current
-                              ? _mint
-                              : colorScheme.onSurfaceVariant,
-                        ),
+                        style: AppTextStyle.footnote
+                            .of(context, emphasized: true)
+                            .toJetBrainsMono
+                            .copyWith(
+                              color: days <= 3
+                                  ? NeonConnectButton.amber
+                                  : current
+                                  ? look.accent
+                                  : look.muted,
+                            ),
                       ),
                     ],
                     const SizedBox(width: 4),
@@ -637,7 +570,8 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
                       ),
                       child: GlyphIcon(
                         AppGlyphs.chevronDown,
-                        color: colorScheme.onSurfaceVariant,
+                        color: look.muted,
+                        size: 18,
                       ),
                     ),
                   ],
@@ -648,14 +582,14 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
           if (usage != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: _UsageBar(usage: usage, lit: current),
+              child: _UsageBar(usage: usage, lit: current, look: look),
             ),
           AnimatedSize(
             duration: context.motionDuration(const Duration(milliseconds: 250)),
             curve: Curves.easeInOutCubic,
             alignment: Alignment.topCenter,
             child: open
-                ? const _ServerList()
+                ? _ServerList(look: look)
                 : const SizedBox(width: double.infinity),
           ),
         ],
@@ -664,27 +598,27 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
   }
 }
 
-/// How much of the subscription's traffic is used: a thin mint line, amber
+/// How much of the subscription's traffic is used: a thin neon line, amber
 /// near the end.
 class _UsageBar extends StatelessWidget {
-  const _UsageBar({required this.usage, required this.lit});
+  const _UsageBar({required this.usage, required this.lit, required this.look});
 
   final double usage;
   final bool lit;
+  final HomeLook look;
 
   @override
   Widget build(BuildContext context) {
-    final colorScheme = context.colorScheme;
     final fill = usage >= 0.9
         ? NeonConnectButton.amber
         : lit
-        ? _mint
-        : colorScheme.onSurfaceVariant;
+        ? look.accent
+        : look.muted;
     return SizedBox(
-      height: 3,
+      height: 4,
       child: DecoratedBox(
         decoration: ShapeDecoration(
-          color: colorScheme.onSurface.withValues(alpha: 0.08),
+          color: look.text.withValues(alpha: 0.08),
           shape: AppShape.full,
         ),
         child: Align(
@@ -715,7 +649,9 @@ class _UsageBar extends StatelessWidget {
 /// The servers of the current subscription: its first selector group, which
 /// in a panel's subscription is the list of servers.
 class _ServerList extends ConsumerWidget {
-  const _ServerList();
+  const _ServerList({required this.look});
+
+  final HomeLook look;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -728,9 +664,7 @@ class _ServerList extends ConsumerWidget {
         padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         child: Text(
           '—',
-          style: AppTextStyle.body
-              .of(context)
-              .copyWith(color: context.colorScheme.onSurfaceVariant),
+          style: AppTextStyle.body.of(context).copyWith(color: look.muted),
         ),
       );
     }
@@ -741,6 +675,7 @@ class _ServerList extends ConsumerWidget {
         children: [
           for (final proxy in group.all)
             _ServerRow(
+              look: look,
               group: group,
               proxy: proxy,
               selected: proxy.name == selected,
@@ -749,6 +684,7 @@ class _ServerList extends ConsumerWidget {
             TextButton(
               key: const Key('home-all-servers'),
               onPressed: () => showProxiesSheet(context, groupName: group.name),
+              style: TextButton.styleFrom(foregroundColor: look.accent),
               child: Text(appLocalizations.allServers),
             ),
         ],
@@ -759,29 +695,47 @@ class _ServerList extends ConsumerWidget {
 
 class _ServerRow extends ConsumerWidget {
   const _ServerRow({
+    required this.look,
     required this.group,
     required this.proxy,
     required this.selected,
   });
 
+  final HomeLook look;
   final Group group;
   final Proxy proxy;
   final bool selected;
 
+  /// "DE" and "Frankfurt" for "🇩🇪 Frankfurt": a flag at the start of a
+  /// server's name becomes its country code.
+  static (String?, String) splitFlag(String name) {
+    final runes = name.runes.toList();
+    bool regional(int rune) => rune >= 0x1F1E6 && rune <= 0x1F1FF;
+    if (runes.length < 2 || !regional(runes[0]) || !regional(runes[1])) {
+      return (null, name);
+    }
+    final code = String.fromCharCodes([
+      runes[0] - 0x1F1E6 + 0x41,
+      runes[1] - 0x1F1E6 + 0x41,
+    ]);
+    final rest = String.fromCharCodes(runes.skip(2)).trim();
+    return (code, rest.isEmpty ? name : rest);
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final colorScheme = context.colorScheme;
     final delay = ref.watch(
       delayProvider(proxyName: proxy.name, testUrl: group.testUrl),
     );
-    final mono = AppTextStyle.caption1.of(context).toJetBrainsMono.toTabular;
+    final (code, name) = splitFlag(proxy.name);
+    final mono = AppTextStyle.caption2.of(context).toJetBrainsMono.toTabular;
     return Padding(
       padding: const EdgeInsets.only(bottom: 2),
       child: Material(
         type: MaterialType.transparency,
         child: InkWell(
           key: Key('server-${proxy.name}'),
-          customBorder: AppShape.md,
+          customBorder: AppShape.all(16),
           mouseCursor: clickableCursor,
           onTap: () => selectGroupProxy(
             ref,
@@ -791,39 +745,47 @@ class _ServerRow extends ConsumerWidget {
           ),
           child: AnimatedContainer(
             duration: context.motionDuration(const Duration(milliseconds: 200)),
-            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 9),
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 7),
             decoration: ShapeDecoration(
-              color: selected ? _mint.withValues(alpha: 0.09) : null,
+              color: selected ? look.accent.withValues(alpha: 0.06) : null,
               shape: RoundedSuperellipseBorder(
-                borderRadius: AppRadius.md,
+                borderRadius: AppRadius.all(16),
                 side: BorderSide(
                   color: selected
-                      ? _mint.withValues(alpha: 0.3)
+                      ? look.accent.withValues(alpha: 0.22)
                       : Colors.transparent,
                 ),
               ),
             ),
             child: Row(
               children: [
+                _Tag(
+                  look: look,
+                  lit: selected,
+                  child: code == null
+                      ? const GlyphIcon(AppGlyphs.globe)
+                      : Text(code, key: Key('server-code-$code')),
+                ),
+                const SizedBox(width: 12),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       EmojiText(
-                        proxy.name,
+                        name,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
-                        style: AppTextStyle.body.of(
-                          context,
-                          emphasized: selected,
-                        ),
+                        style: AppTextStyle.subheadline
+                            .of(context)
+                            .toBrandBold
+                            .copyWith(color: look.text),
                       ),
                       Text(
                         proxy.type.toUpperCase(),
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: mono.copyWith(
-                          color: colorScheme.onSurfaceVariant,
+                          color: look.muted,
                           letterSpacing: 0.8,
                         ),
                       ),
@@ -836,21 +798,17 @@ class _ServerRow extends ConsumerWidget {
                     delay > 0
                         ? '$delay ms'
                         : delayFailureText(delay, context.appLocalizations),
-                    style: mono.copyWith(color: colorScheme.delayColor(delay)),
+                    style: AppTextStyle.footnote
+                        .of(context, emphasized: true)
+                        .toJetBrainsMono
+                        .toTabular
+                        .copyWith(
+                          color: delay > 0 && delay < 300
+                              ? look.accent
+                              : context.colorScheme.delayColor(delay),
+                        ),
                   ),
                 ],
-                const SizedBox(width: 8),
-                AnimatedOpacity(
-                  opacity: selected ? 1 : 0,
-                  duration: context.motionDuration(
-                    const Duration(milliseconds: 200),
-                  ),
-                  child: const GlyphIcon(
-                    AppGlyphs.check,
-                    color: _mint,
-                    size: 20,
-                  ),
-                ),
               ],
             ),
           ),
