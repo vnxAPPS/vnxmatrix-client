@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter_test/flutter_test.dart';
@@ -67,10 +68,6 @@ void main() {
       'android/app/src/main/res/drawable/'
       'ic_launcher_foreground_tv.xml',
     ).readAsStringSync();
-    final scaleX = _androidDoubleAttribute(vector, 'group', 'scaleX');
-    final scaleY = _androidDoubleAttribute(vector, 'group', 'scaleY');
-    final translateX = _androidDoubleAttribute(vector, 'group', 'translateX');
-    final translateY = _androidDoubleAttribute(vector, 'group', 'translateY');
     final viewportWidth = _androidDoubleAttribute(
       vector,
       'vector',
@@ -81,22 +78,44 @@ void main() {
       'vector',
       'viewportHeight',
     );
+    // vnxMATRIX: the network's triangle as one stroked path, no transforms.
+    expect(vector, isNot(contains('<group')));
+    final points = [
+      for (final match in RegExp(
+        r'(-?\d+(?:\.\d+)?),(-?\d+(?:\.\d+)?)',
+      ).allMatches(_androidAttribute(vector, 'path', 'pathData')))
+        ui.Offset(double.parse(match[1]!), double.parse(match[2]!)),
+    ];
+    expect(points, hasLength(3));
+    final stroke = _androidDoubleAttribute(vector, 'path', 'strokeWidth') / 2;
 
-    // Conservative bounds of the current logo, including the curved caps.
-    const logoBounds = ui.Rect.fromLTRB(54, 33, 179, 206.5);
-    final transformedBounds = ui.Rect.fromLTRB(
-      (logoBounds.left * scaleX + translateX) / viewportWidth * 108,
-      (logoBounds.top * scaleY + translateY) / viewportHeight * 108,
-      (logoBounds.right * scaleX + translateX) / viewportWidth * 108,
-      (logoBounds.bottom * scaleY + translateY) / viewportHeight * 108,
+    ui.Offset toDp(ui.Offset point) => ui.Offset(
+      point.dx / viewportWidth * 108,
+      point.dy / viewportHeight * 108,
+    );
+    final xs = points.map((point) => point.dx);
+    final ys = points.map((point) => point.dy);
+    final bounds = ui.Rect.fromPoints(
+      toDp(
+        ui.Offset(xs.reduce(math.min) - stroke, ys.reduce(math.min) - stroke),
+      ),
+      toDp(
+        ui.Offset(xs.reduce(math.max) + stroke, ys.reduce(math.max) + stroke),
+      ),
+    );
+    final centroid = toDp(
+      points.reduce((a, b) => a + b) / points.length.toDouble(),
     );
     const safeZone = ui.Rect.fromLTWH(18, 18, 72, 72);
 
-    expect(transformedBounds.left, greaterThanOrEqualTo(safeZone.left));
-    expect(transformedBounds.top, greaterThanOrEqualTo(safeZone.top));
-    expect(transformedBounds.right, lessThanOrEqualTo(safeZone.right));
-    expect(transformedBounds.bottom, lessThanOrEqualTo(safeZone.bottom));
-    expect(transformedBounds.center.dx, closeTo(safeZone.center.dx, 0.05));
-    expect(transformedBounds.center.dy, closeTo(safeZone.center.dy, 0.05));
+    expect(bounds.left, greaterThanOrEqualTo(safeZone.left));
+    expect(bounds.top, greaterThanOrEqualTo(safeZone.top));
+    expect(bounds.right, lessThanOrEqualTo(safeZone.right));
+    expect(bounds.bottom, lessThanOrEqualTo(safeZone.bottom));
+    expect(bounds.center.dx, closeTo(safeZone.center.dx, 0.05));
+    // A triangle looks centred between the middle of its box and its
+    // centroid: the box alone would make it look high, the centroid low.
+    expect(bounds.center.dy, lessThanOrEqualTo(safeZone.center.dy));
+    expect(centroid.dy, greaterThanOrEqualTo(safeZone.center.dy));
   });
 }

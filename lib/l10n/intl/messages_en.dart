@@ -533,6 +533,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "TCP congestion control works only with the mips stack.",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("Connected"),
+    "allServers": MessageLookupByLibrary.simpleMessage("All servers and groups"),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("Tap to connect"),
     "connecting": MessageLookupByLibrary.simpleMessage("Connecting…"),
     "connection": MessageLookupByLibrary.simpleMessage("Connection"),
     "connectionStats": MessageLookupByLibrary.simpleMessage("Connection stats"),

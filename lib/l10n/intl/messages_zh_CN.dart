@@ -417,6 +417,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "TCP 拥塞控制仅在 mips 栈生效。",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("已连接"),
+    "allServers": MessageLookupByLibrary.simpleMessage("所有服务器和分组"),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("点按以连接"),
     "connecting": MessageLookupByLibrary.simpleMessage("连接中…"),
     "connection": MessageLookupByLibrary.simpleMessage("连接"),
     "connectionStats": MessageLookupByLibrary.simpleMessage("连接统计"),

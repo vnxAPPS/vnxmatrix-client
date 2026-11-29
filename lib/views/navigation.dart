@@ -1,8 +1,11 @@
 import 'package:fl_clash/common/app_ports.dart';
 import 'package:fl_clash/enum/enum.dart';
 import 'package:fl_clash/models/models.dart';
+import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/app_glyphs.dart';
+import 'package:fl_clash/views/home/home.dart';
 import 'package:fl_clash/views/views.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 class Navigation implements NavigationPort {
@@ -19,22 +22,22 @@ class Navigation implements NavigationPort {
         glyph: AppGlyphs.dashboard,
         label: PageLabel.dashboard,
         builder: (_) =>
-            const DashboardView(key: GlobalObjectKey(PageLabel.dashboard)),
+            const _HomeOrDashboard(key: GlobalObjectKey(PageLabel.dashboard)),
       ),
       NavigationItem(
         glyph: AppGlyphs.proxies,
         label: PageLabel.proxies,
         builder: (_) =>
             const ProxiesView(key: GlobalObjectKey(PageLabel.proxies)),
-        modes: hasProxies
-            ? [NavigationItemMode.mobile, NavigationItemMode.desktop]
-            : [],
+        // На телефоне серверы — на главном экране, вкладка не нужна.
+        modes: hasProxies ? [NavigationItemMode.desktop] : [],
       ),
       NavigationItem(
         glyph: AppGlyphs.profiles,
         label: PageLabel.profiles,
         builder: (_) =>
             const ProfilesView(key: GlobalObjectKey(PageLabel.profiles)),
+        modes: [NavigationItemMode.desktop],
       ),
       NavigationItem(
         glyph: AppGlyphs.connections,
@@ -72,7 +75,8 @@ class Navigation implements NavigationPort {
         glyph: AppGlyphs.settings,
         label: PageLabel.tools,
         builder: (_) => const ToolsView(key: GlobalObjectKey(PageLabel.tools)),
-        modes: [NavigationItemMode.desktop, NavigationItemMode.mobile],
+        // На телефоне настройки открываются шестерёнкой на главном экране.
+        modes: [NavigationItemMode.desktop],
       ),
     ];
   }
@@ -86,3 +90,16 @@ class Navigation implements NavigationPort {
 }
 
 final navigation = Navigation();
+
+/// Телефон получает минималистичный главный экран vnxMATRIX, широкие окна
+/// (планшет, компьютер, телевизор) — прежнюю панель с карточками.
+class _HomeOrDashboard extends ConsumerWidget {
+  const _HomeOrDashboard({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    return ref.watch(isMobileViewProvider)
+        ? const VnxHomeView()
+        : const DashboardView();
+  }
+}

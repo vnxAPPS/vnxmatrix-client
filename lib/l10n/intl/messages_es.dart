@@ -568,6 +568,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "El control de congestión TCP solo funciona con la pila mips.",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("Conectado"),
+    "allServers": MessageLookupByLibrary.simpleMessage("Todos los servidores y grupos"),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("Toca para conectar"),
     "connecting": MessageLookupByLibrary.simpleMessage("Conectando…"),
     "connection": MessageLookupByLibrary.simpleMessage("Conexión"),
     "connectionStats": MessageLookupByLibrary.simpleMessage(

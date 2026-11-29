@@ -448,6 +448,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "TCP 輻輳制御は mips スタックでのみ有効です。",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("接続済み"),
+    "allServers": MessageLookupByLibrary.simpleMessage("すべてのサーバーとグループ"),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("タップして接続"),
     "connecting": MessageLookupByLibrary.simpleMessage("接続中…"),
     "connection": MessageLookupByLibrary.simpleMessage("接続"),
     "connectionStats": MessageLookupByLibrary.simpleMessage("接続統計"),

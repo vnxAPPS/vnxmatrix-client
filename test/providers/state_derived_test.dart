@@ -460,14 +460,8 @@ void main() {
         .read(viewSizeProvider.notifier)
         .update((_) => Size(maxMobileWidth.toDouble(), 800));
     final mobile = container.read(currentNavigationItemsStateProvider).value;
-    expect(
-      mobile.map((item) => item.label),
-      containsAll([PageLabel.dashboard, PageLabel.profiles, PageLabel.tools]),
-    );
-    expect(
-      mobile.map((item) => item.label),
-      isNot(contains(PageLabel.connections)),
-    );
+    // vnxMATRIX: на телефоне всё на главном экране, нижнего меню нет.
+    expect(mobile.map((item) => item.label), [PageLabel.dashboard]);
 
     container
         .read(viewSizeProvider.notifier)
@@ -477,6 +471,10 @@ void main() {
         .toPage(PageLabel.connections);
     final desktop = container.read(navigationStateProvider);
     expect(desktop.viewMode, ViewMode.desktop);
+    expect(
+      desktop.navigationItems.map((item) => item.label),
+      containsAll([PageLabel.dashboard, PageLabel.profiles, PageLabel.tools]),
+    );
     expect(desktop.currentIndex, greaterThan(0));
     expect(
       desktop.navigationItems[desktop.currentIndex].label,

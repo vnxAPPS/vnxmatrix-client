@@ -552,6 +552,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "Управление перегрузкой TCP действует только со стеком mips.",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("Подключено"),
+    "allServers": MessageLookupByLibrary.simpleMessage("Все серверы и группы"),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("Нажмите, чтобы подключиться"),
     "connecting": MessageLookupByLibrary.simpleMessage("Подключение…"),
     "connection": MessageLookupByLibrary.simpleMessage("Соединение"),
     "connectionStats": MessageLookupByLibrary.simpleMessage(

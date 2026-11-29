@@ -66,6 +66,8 @@ class _HomeShell extends ConsumerWidget {
     final state = ref.watch(navigationStateProvider);
     final isMobile = state.viewMode == ViewMode.mobile;
     final navigationItems = state.navigationItems;
+    // Одна страница — меню не нужно: на телефоне vnxMATRIX всё на главном.
+    final hasBar = isMobile && navigationItems.length > 1;
     final floating = ref.watch(
       appSettingProvider.select((state) => state.floatingNavigationBar),
     );
@@ -80,7 +82,7 @@ class _HomeShell extends ConsumerWidget {
                   child: FocusTraversalGroup(
                     policy: PageTraversalPolicy(),
                     child: BottomInsetScope(
-                      inset: isMobile && floating
+                      inset: hasBar && floating
                           ? NavigationDock.insetOf(context)
                           : 0,
                       child: _BodyPadding(isMobile: isMobile, child: child),
@@ -92,7 +94,7 @@ class _HomeShell extends ConsumerWidget {
                   end: 0,
                   bottom: 0,
                   child: AnimatedVisibility.bottomNavigation(
-                    visible: isMobile && floating,
+                    visible: hasBar && floating,
                     child: _NavigationPadding(
                       child: NavigationDock(
                         destinations: [
@@ -114,7 +116,7 @@ class _HomeShell extends ConsumerWidget {
             ),
           ),
           AnimatedVisibility.bottomNavigation(
-            visible: isMobile && !floating,
+            visible: hasBar && !floating,
             child: _NavigationPadding(
               child: NavigationBar(
                 destinations: [

@@ -43,9 +43,13 @@ class FileLogger {
   File? _file;
   int _size = 0;
 
+  /// Логи до ребрендинга назывались FlClashX_…: их тоже считаем своими,
+  /// чтобы они уходили в архив и удалялись по сроку, а не лежали вечно.
   static final _dayPattern = RegExp(
-    r'^FlClashX_(\d{4}-\d{2}-\d{2})(?:_\d+)?\.log$',
+    '^(?:$_legacyName|${RegExp.escape(appName)})_'
+    r'(\d{4}-\d{2}-\d{2})(?:_\d+)?\.log$',
   );
+  static const _legacyName = 'FlClashX';
 
   static Future<String> _defaultDirectory() async =>
       join(await appPath.homeDirPath, logsDirectoryName);
@@ -115,6 +119,7 @@ class FileLogger {
   }
 
   static const _archivePrefix = '${appName}_logs_';
+  static const _archivePrefixes = [_archivePrefix, '${_legacyName}_logs_'];
 
   Future<String> _freshArchivePath(String directory, DateTime now) async {
     final time = [
@@ -138,7 +143,7 @@ class FileLogger {
     await for (final entity in folder.list(followLinks: false)) {
       final name = basename(entity.path);
       if (entity is! File ||
-          !name.startsWith(_archivePrefix) ||
+          !_archivePrefixes.any(name.startsWith) ||
           extension(name) != '.zip') {
         continue;
       }

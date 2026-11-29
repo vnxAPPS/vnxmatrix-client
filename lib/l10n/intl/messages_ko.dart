@@ -439,6 +439,8 @@ class MessageLookup extends MessageLookupByLibrary {
       "TCP 혼잡 제어는 mips 스택에서만 작동합니다.",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("연결됨"),
+    "allServers": MessageLookupByLibrary.simpleMessage("모든 서버 및 그룹"),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("탭하여 연결"),
     "connecting": MessageLookupByLibrary.simpleMessage("연결 중…"),
     "connection": MessageLookupByLibrary.simpleMessage("연결"),
     "connectionStats": MessageLookupByLibrary.simpleMessage("연결 통계"),

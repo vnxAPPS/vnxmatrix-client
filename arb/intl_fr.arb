@@ -1039,5 +1039,7 @@
   "subscriptionUpdated": "Abonnement mis à jour",
   "pullToTestDelay": "Tirez pour tester la latence",
   "releaseToTestDelay": "Relâchez pour tester la latence",
-  "fullSettingsUnlocked": "Tous les réglages sont ouverts jusqu'au redémarrage de l'application"
+  "fullSettingsUnlocked": "Tous les réglages sont ouverts jusqu'au redémarrage de l'application",
+  "tapToConnect": "Touchez pour vous connecter",
+  "allServers": "Tous les serveurs et groupes"
 }

@@ -1039,5 +1039,7 @@
   "subscriptionUpdated": "订阅已更新",
   "pullToTestDelay": "下拉以测试延迟",
   "releaseToTestDelay": "松开以测试延迟",
-  "fullSettingsUnlocked": "完整设置已开启，直到应用重启"
+  "fullSettingsUnlocked": "完整设置已开启，直到应用重启",
+  "tapToConnect": "点按以连接",
+  "allServers": "所有服务器和分组"
 }

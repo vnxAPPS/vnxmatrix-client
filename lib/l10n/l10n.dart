@@ -3991,6 +3991,26 @@ class AppLocalizations {
     return Intl.message('Connected', name: 'connected', desc: '', args: []);
   }
 
+  /// `Tap to connect`
+  String get tapToConnect {
+    return Intl.message(
+      'Tap to connect',
+      name: 'tapToConnect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All servers and groups`
+  String get allServers {
+    return Intl.message(
+      'All servers and groups',
+      name: 'allServers',
+      desc: '',
+      args: [],
+    );
+  }
+
   /// `Disconnected`
   String get disconnected {
     return Intl.message(
