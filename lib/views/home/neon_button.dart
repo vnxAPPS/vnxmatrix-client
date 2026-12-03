@@ -171,11 +171,16 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
                                           sigmaY: inner * 0.05,
                                           tileMode: TileMode.decal,
                                         ),
-                                        child: Image(
-                                          image: NeonConnectButton.neonMark,
-                                          width: inner * 0.68,
-                                          color: accent,
-                                          colorBlendMode: BlendMode.srcIn,
+                                        // Room for the blur: without it the
+                                        // glow is cut at the image's edge.
+                                        child: Padding(
+                                          padding: EdgeInsets.all(inner * 0.15),
+                                          child: Image(
+                                            image: NeonConnectButton.neonMark,
+                                            width: inner * 0.68,
+                                            color: accent,
+                                            colorBlendMode: BlendMode.srcIn,
+                                          ),
                                         ),
                                       ),
                                     ),

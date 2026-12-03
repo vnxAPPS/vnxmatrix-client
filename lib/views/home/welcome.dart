@@ -51,6 +51,9 @@ class VnxWelcome extends StatelessWidget {
       leading: 35,
       weight: FontWeight.w800,
     ).toBrand.copyWith(color: look.text, letterSpacing: -0.8);
+    // A short screen, such as a small phone: a smaller mark and tighter
+    // gaps, so the buttons fit without scrolling.
+    final compact = minHeight < 640;
     return ConstrainedBox(
       constraints: BoxConstraints(minHeight: minHeight),
       child: Column(
@@ -58,11 +61,11 @@ class VnxWelcome extends StatelessWidget {
         children: [
           Column(
             children: [
-              const SizedBox(height: 32),
-              const _GlowingMark(width: 140),
-              const SizedBox(height: 24),
+              SizedBox(height: compact ? 8 : 32),
+              _GlowingMark(width: compact ? 96 : 140),
+              SizedBox(height: compact ? 14 : 24),
               BrandWordmark(style: AppTextStyle.title1.of(context)),
-              const SizedBox(height: 40),
+              SizedBox(height: compact ? 24 : 40),
             ],
           ),
           Column(
@@ -78,16 +81,22 @@ class VnxWelcome extends StatelessWidget {
                     side: BorderSide(color: look.accent.withValues(alpha: 0.3)),
                   ),
                 ),
-                child: Text(
-                  appLocalizations.welcomeTagline,
-                  textAlign: TextAlign.center,
-                  style: AppTextStyle.caption2
-                      .of(context, emphasized: true)
-                      .toJetBrainsMono
-                      .copyWith(
-                        color: look.dark ? const Color(0xFFBFE9DA) : look.muted,
-                        letterSpacing: 2,
-                      ),
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Text(
+                    appLocalizations.welcomeTagline,
+                    maxLines: 1,
+                    textAlign: TextAlign.center,
+                    style: AppTextStyle.caption2
+                        .of(context, emphasized: true)
+                        .toJetBrainsMono
+                        .copyWith(
+                          color: look.dark
+                              ? const Color(0xFFBFE9DA)
+                              : look.muted,
+                          letterSpacing: 2,
+                        ),
+                  ),
                 ),
               ),
               const SizedBox(height: 14),
@@ -220,11 +229,14 @@ class _GlowingMark extends StatelessWidget {
               sigmaY: width * 0.1,
               tileMode: TileMode.decal,
             ),
-            child: Image(
-              image: NeonConnectButton.neonMark,
-              width: width,
-              color: BrandColors.matrix,
-              colorBlendMode: BlendMode.srcIn,
+            child: Padding(
+              padding: EdgeInsets.all(width * 0.3),
+              child: Image(
+                image: NeonConnectButton.neonMark,
+                width: width,
+                color: BrandColors.matrix,
+                colorBlendMode: BlendMode.srcIn,
+              ),
             ),
           ),
         ),
