@@ -31,6 +31,11 @@ class NeonConnectButton extends StatefulWidget {
   static const neonMark = AssetImage('assets/images/brand_logo_neon.webp');
   static const silverMark = AssetImage('assets/images/brand_logo_silver.webp');
 
+  /// The neon mark's glow, blurred ahead of time, and its width as a share
+  /// of the mark's: the glow image has room around the mark for the blur.
+  static const glowMark = AssetImage('assets/images/brand_logo_glow.webp');
+  static const glowScale = 1.4375;
+
   /// What the button does now, for screen readers and the tooltip.
   final String label;
   final VoidCallback? onPressed;
@@ -163,25 +168,17 @@ class _NeonConnectButtonState extends State<NeonConnectButton>
                                 child: Stack(
                                   alignment: Alignment.center,
                                   children: [
+                                    // The glow is drawn ahead of time:
+                                    // a live blur is cut to a box on
+                                    // some Android renderers.
                                     Opacity(
                                       opacity: 0.7 * glow,
-                                      child: ImageFiltered(
-                                        imageFilter: ui.ImageFilter.blur(
-                                          sigmaX: inner * 0.05,
-                                          sigmaY: inner * 0.05,
-                                          tileMode: TileMode.decal,
-                                        ),
-                                        // Room for the blur: without it the
-                                        // glow is cut at the image's edge.
-                                        child: Padding(
-                                          padding: EdgeInsets.all(inner * 0.15),
-                                          child: Image(
-                                            image: NeonConnectButton.neonMark,
-                                            width: inner * 0.68,
-                                            color: accent,
-                                            colorBlendMode: BlendMode.srcIn,
-                                          ),
-                                        ),
+                                      child: Image(
+                                        image: NeonConnectButton.glowMark,
+                                        width:
+                                            inner *
+                                            0.68 *
+                                            NeonConnectButton.glowScale,
                                       ),
                                     ),
                                     Image(

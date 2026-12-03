@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' as ui;
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
@@ -222,22 +221,10 @@ class _GlowingMark extends StatelessWidget {
       alignment: Alignment.center,
       children: [
         Opacity(
-          opacity: 0.45,
-          child: ImageFiltered(
-            imageFilter: ui.ImageFilter.blur(
-              sigmaX: width * 0.1,
-              sigmaY: width * 0.1,
-              tileMode: TileMode.decal,
-            ),
-            child: Padding(
-              padding: EdgeInsets.all(width * 0.3),
-              child: Image(
-                image: NeonConnectButton.neonMark,
-                width: width,
-                color: BrandColors.matrix,
-                colorBlendMode: BlendMode.srcIn,
-              ),
-            ),
+          opacity: 0.55,
+          child: Image(
+            image: NeonConnectButton.glowMark,
+            width: width * NeonConnectButton.glowScale,
           ),
         ),
         Image(
