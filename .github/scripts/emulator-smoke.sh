@@ -144,10 +144,25 @@ python3 "$(dirname "$0")/smoke-profile-server.py" "$PORT" "$OUT/http.log" &
 SRV=$!
 trap 'kill $SRV 2>/dev/null' EXIT
 adb reverse tcp:$PORT tcp:$PORT > /dev/null
-adb shell "am start -a android.intent.action.VIEW -d 'vnxmatrix://install-config?url=http%3A%2F%2F127.0.0.1%3A$PORT%2Fsub' $PKG" \
-  > "$OUT/link.txt" 2>&1
-
-for _ in $(seq 1 30); do [ -s "$OUT/http.log" ] && break; sleep 2; done
+# Ссылку — только когда сервер уже слушает: 27.12 приложение постучалось
+# через 15 мс после запуска сервера и получило отказ в соединении.
+# Проверка — голое TCP-соединение без запроса, в журнал оно не попадает.
+for _ in $(seq 1 20); do
+  python3 -c "import socket,sys; socket.create_connection(('127.0.0.1', $PORT), 1)" 2>/dev/null && break
+  sleep 0.5
+done
+send_link() {
+  adb shell "am start -a android.intent.action.VIEW -d 'vnxmatrix://install-config?url=http%3A%2F%2F127.0.0.1%3A$PORT%2Fsub' $PKG" \
+    >> "$OUT/link.txt" 2>&1
+}
+: > "$OUT/link.txt"
+send_link
+for _ in $(seq 1 15); do [ -s "$OUT/http.log" ] && break; sleep 2; done
+# Не дошло — ещё одна попытка, как человек нажал бы ссылку снова.
+if [ ! -s "$OUT/http.log" ]; then
+  send_link
+  for _ in $(seq 1 15); do [ -s "$OUT/http.log" ] && break; sleep 2; done
+fi
 summary ""
 summary "### Ядро"
 if [ -s "$OUT/http.log" ]; then
