@@ -145,3 +145,63 @@ class HomeRow extends StatelessWidget {
     );
   }
 }
+
+/// Opens [builder]'s content in a bottom sheet in the home's look. The
+/// sheet paints itself from the theme it is built in, so a theme switched
+/// while it is open (the system going dark at sunset) repaints it too;
+/// colours handed to [showModalBottomSheet] are fixed when it opens.
+Future<T?> showHomeSheet<T>({
+  required BuildContext context,
+  required WidgetBuilder builder,
+}) => showModalBottomSheet<T>(
+  context: context,
+  isScrollControlled: true,
+  useSafeArea: true,
+  backgroundColor: Colors.transparent,
+  elevation: 0,
+  builder: (_) => HomeSheet(child: Builder(builder: builder)),
+);
+
+/// The page colour with a hairline and a drag handle, rounded on top.
+class HomeSheet extends StatelessWidget {
+  const HomeSheet({super.key, required this.child});
+
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = HomeLook(context);
+    // A Material, not a painted box: rows and list tiles draw their ink on
+    // it.
+    return Material(
+      key: const Key('home-sheet'),
+      color: look.page,
+      shape: RoundedSuperellipseBorder(
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
+        side: BorderSide(color: look.edge),
+      ),
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Center(
+            child: Container(
+              key: const Key('home-sheet-handle'),
+              margin: const EdgeInsets.symmetric(vertical: 16),
+              width: 36,
+              height: 4,
+              decoration: ShapeDecoration(
+                color: look.muted.withValues(alpha: 0.45),
+                shape: RoundedSuperellipseBorder(
+                  borderRadius: AppRadius.all(2),
+                ),
+              ),
+            ),
+          ),
+          Flexible(child: child),
+        ],
+      ),
+    );
+  }
+}

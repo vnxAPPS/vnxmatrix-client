@@ -4,6 +4,7 @@ import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
+import 'package:fl_clash/ui/ui.dart';
 import 'package:fl_clash/views/home/add_key.dart';
 import 'package:fl_clash/views/home/welcome.dart';
 import 'package:flutter/services.dart';
@@ -87,6 +88,9 @@ void main() {
         container: container,
         child: TestApp(
           locale: Locale(locale),
+          // Both themes, or a dark mode would quietly stay light.
+          theme: ThemeData(brightness: Brightness.light),
+          darkTheme: ThemeData(brightness: Brightness.dark),
           themeMode: themeMode,
           child: Scaffold(body: Center(child: child)),
         ),
@@ -94,6 +98,13 @@ void main() {
     );
     await tester.pumpAndSettle();
   }
+
+  Widget opener() => Consumer(
+    builder: (context, ref, _) => FilledButton(
+      onPressed: () => showAddKeySheet(context, ref),
+      child: const Text('open'),
+    ),
+  );
 
   Future<void> openSheet(
     WidgetTester tester, {
@@ -103,12 +114,7 @@ void main() {
   }) async {
     await pump(
       tester,
-      Consumer(
-        builder: (context, ref, _) => FilledButton(
-          onPressed: () => showAddKeySheet(context, ref),
-          child: const Text('open'),
-        ),
-      ),
+      opener(),
       size: size,
       locale: locale,
       themeMode: themeMode,
@@ -215,6 +221,20 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.byType(AddKeySheet), findsNothing);
     expect(action.links, isEmpty);
+  });
+
+  testWidgets('a theme switched while the sheet is open repaints it', (
+    tester,
+  ) async {
+    setUp_();
+    await openSheet(tester, themeMode: ThemeMode.light);
+    Color? sheetColor() =>
+        tester.widget<Material>(find.byKey(const Key('home-sheet'))).color;
+    expect(sheetColor(), isNot(BrandColors.voidBlack));
+
+    await pump(tester, opener(), themeMode: ThemeMode.dark);
+    expect(find.byType(AddKeySheet), findsOneWidget);
+    expect(sheetColor(), BrandColors.voidBlack);
   });
 
   testWidgets('"I have a key" on the welcome opens the sheet', (tester) async {

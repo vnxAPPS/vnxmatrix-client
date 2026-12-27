@@ -64,6 +64,9 @@ void main() {
         container: container,
         child: TestApp(
           locale: Locale(locale),
+          // Both themes, or a dark mode would quietly stay light.
+          theme: ThemeData(brightness: Brightness.light),
+          darkTheme: ThemeData(brightness: Brightness.dark),
           themeMode: themeMode,
           child: child,
         ),

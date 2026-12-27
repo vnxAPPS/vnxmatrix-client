@@ -20,17 +20,8 @@ enum _Way { link, scan, file, phone, custom }
 /// or open a file. The sheet closes before the key is added, so the loading
 /// and any error show over the page it was opened from.
 Future<void> showAddKeySheet(BuildContext context, WidgetRef ref) async {
-  final look = HomeLook(context);
-  final choice = await showModalBottomSheet<(_Way, String?)>(
+  final choice = await showHomeSheet<(_Way, String?)>(
     context: context,
-    isScrollControlled: true,
-    useSafeArea: true,
-    showDragHandle: true,
-    backgroundColor: look.page,
-    shape: RoundedSuperellipseBorder(
-      borderRadius: const BorderRadius.vertical(top: Radius.circular(28)),
-      side: BorderSide(color: look.edge),
-    ),
     builder: (_) => const AddKeySheet(),
   );
   if (choice == null || !context.mounted) {

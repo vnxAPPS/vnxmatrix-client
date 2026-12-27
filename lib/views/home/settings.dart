@@ -358,44 +358,47 @@ class _LanguageRow extends ConsumerWidget {
           null,
           ...AppLocalizations.delegate.supportedLocales,
         ];
-        final picked = await showModalBottomSheet<(Locale?,)>(
+        final picked = await showHomeSheet<(Locale?,)>(
           context: context,
-          backgroundColor: look.dark ? BrandColors.surface : look.card,
-          showDragHandle: true,
-          isScrollControlled: true,
-          builder: (sheetContext) => SafeArea(
-            child: ConstrainedBox(
-              constraints: BoxConstraints(
-                maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.7,
-              ),
-              child: ListView(
-                shrinkWrap: true,
-                padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
-                children: [
-                  for (final locale in options)
-                    ListTile(
-                      key: Key('settings-language-${locale ?? 'default'}'),
-                      shape: AppShape.all(16),
-                      title: Text(
-                        name(locale),
-                        style: AppTextStyle.body
-                            .of(sheetContext)
-                            .toBrandMedium
-                            .copyWith(color: look.text),
+          builder: (sheetContext) {
+            // From the sheet's own theme, so a theme switched while it is
+            // open repaints the rows too.
+            final look = HomeLook(sheetContext);
+            return SafeArea(
+              top: false,
+              child: ConstrainedBox(
+                constraints: BoxConstraints(
+                  maxHeight: MediaQuery.sizeOf(sheetContext).height * 0.7,
+                ),
+                child: ListView(
+                  shrinkWrap: true,
+                  padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
+                  children: [
+                    for (final locale in options)
+                      ListTile(
+                        key: Key('settings-language-${locale ?? 'default'}'),
+                        shape: AppShape.all(16),
+                        title: Text(
+                          name(locale),
+                          style: AppTextStyle.body
+                              .of(sheetContext)
+                              .toBrandMedium
+                              .copyWith(color: look.text),
+                        ),
+                        trailing: locale == current
+                            ? GlyphIcon(
+                                AppGlyphs.check,
+                                size: 20,
+                                color: look.accent,
+                              )
+                            : null,
+                        onTap: () => Navigator.of(sheetContext).pop((locale,)),
                       ),
-                      trailing: locale == current
-                          ? GlyphIcon(
-                              AppGlyphs.check,
-                              size: 20,
-                              color: look.accent,
-                            )
-                          : null,
-                      onTap: () => Navigator.of(sheetContext).pop((locale,)),
-                    ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ),
+            );
+          },
         );
         if (picked == null) return;
         settings.update(
