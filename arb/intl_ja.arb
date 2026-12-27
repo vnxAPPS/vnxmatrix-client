@@ -1052,5 +1052,15 @@
   "welcomeTitleAccent": "完璧なマトリックス",
   "welcomeBody": "Telegramボットが新規ユーザーにすぐ無料のお試しキーを発行します。",
   "welcomeTelegram": "Telegramでキーを取得",
-  "welcomeHaveKey": "キーを持っています — QRまたはリンク"
+  "welcomeHaveKey": "キーを持っています — QRまたはリンク",
+  "settingsAppearance": "外観",
+  "settingsConnection": "接続",
+  "settingsAppsThroughVpn": "VPN を使うアプリ",
+  "settingsAppsThroughVpnDesc": "マトリックスを通すアプリを選びます",
+  "settingsKeyAndHelp": "キーとヘルプ",
+  "settingsTelegram": "Telegramでキーを更新・取得",
+  "settingsAboutSection": "アプリについて",
+  "settingsExperienced": "上級者向け",
+  "settingsExperiencedDesc": "ネットワーク、DNS、ルール、バックアップなど",
+  "settingsColorsAndFonts": "色とフォント"
 }

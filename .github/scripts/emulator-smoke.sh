@@ -225,6 +225,35 @@ if [ -n "$REAL" ]; then
 else
   summary "- настоящая подписка не задана (секрет SMOKE_SUB_URL): проверен только запуск ядра"
 fi
+# --- Настройки: шестерёнка на главной открывает наш экран ---------------
+# Не валит прогон: снимки для глаз владельца, а промах стенда по кнопке
+# (uiautomator иногда отдаёт пустой дамп) — не поломка приложения.
+summary ""
+summary "### Настройки"
+if tap_label 'Settings|Настройки'; then
+  sleep 3
+  adb exec-out screencap -p > "$OUT/06-settings.png" 2>/dev/null
+  dark_shot 06b-settings-dark.png
+  adb shell input swipe 160 520 160 120 400 > /dev/null 2>&1
+  sleep 1
+  # Подпись строки — заголовок и описание через перевод строки.
+  if tap_label '(For experienced users|Для опытных)[\s\S]*'; then
+    sleep 2
+    adb shell input swipe 160 520 160 120 400 > /dev/null 2>&1
+    sleep 1
+    adb exec-out screencap -p > "$OUT/06c-settings-more.png" 2>/dev/null
+    summary "- настройки открыты, раздел «Для опытных» раскрыт"
+  else
+    echo "::warning::В настройках не нашлась строка «Для опытных»."
+    summary "- настройки открыты, строка «Для опытных» не нашлась"
+  fi
+  adb shell input keyevent KEYCODE_BACK > /dev/null 2>&1
+  sleep 2
+else
+  echo "::warning::Стенд не нашёл шестерёнку настроек на главной."
+  summary "- шестерёнка настроек не нашлась"
+fi
+
 adb shell ps -A -o PID,NAME > "$OUT/ps.txt" 2>&1
 adb shell dumpsys activity services "$PKG" > "$OUT/services.txt" 2>&1
 adb logcat -d -v time > "$OUT/logcat.txt" 2>&1

@@ -3991,132 +3991,6 @@ class AppLocalizations {
     return Intl.message('Connected', name: 'connected', desc: '', args: []);
   }
 
-  /// `Tap to connect`
-  String get tapToConnect {
-    return Intl.message(
-      'Tap to connect',
-      name: 'tapToConnect',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `All servers and groups`
-  String get allServers {
-    return Intl.message(
-      'All servers and groups',
-      name: 'allServers',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `PROTECTED`
-  String get homeProtected {
-    return Intl.message('PROTECTED', name: 'homeProtected', desc: '', args: []);
-  }
-
-  /// `NOT PROTECTED`
-  String get homeUnprotected {
-    return Intl.message(
-      'NOT PROTECTED',
-      name: 'homeUnprotected',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `You're in the Matrix`
-  String get homeInMatrix {
-    return Intl.message(
-      'You\'re in the Matrix',
-      name: 'homeInMatrix',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Tap to enter`
-  String get homeTapToEnter {
-    return Intl.message(
-      'Tap to enter',
-      name: 'homeTapToEnter',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `connection is not protected`
-  String get homeNotProtected {
-    return Intl.message(
-      'connection is not protected',
-      name: 'homeNotProtected',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `FREEDOM. SECURITY. ANONYMITY.`
-  String get welcomeTagline {
-    return Intl.message(
-      'FREEDOM. SECURITY. ANONYMITY.',
-      name: 'welcomeTagline',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Welcome to the perfect Matrix`
-  String get welcomeTitle {
-    return Intl.message(
-      'Welcome to the perfect Matrix',
-      name: 'welcomeTitle',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `perfect Matrix`
-  String get welcomeTitleAccent {
-    return Intl.message(
-      'perfect Matrix',
-      name: 'welcomeTitleAccent',
-      desc: '',
-      args: [],
-    );
-  }
-
-
-  /// `Our Telegram bot gives new users a free trial key right away.`
-  String get welcomeBody {
-    return Intl.message(
-      'Our Telegram bot gives new users a free trial key right away.',
-      name: 'welcomeBody',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `Get a key in Telegram`
-  String get welcomeTelegram {
-    return Intl.message(
-      'Get a key in Telegram',
-      name: 'welcomeTelegram',
-      desc: '',
-      args: [],
-    );
-  }
-
-  /// `I have a key — QR or link`
-  String get welcomeHaveKey {
-    return Intl.message(
-      'I have a key — QR or link',
-      name: 'welcomeHaveKey',
-      desc: '',
-      args: [],
-    );
-  }
-
   /// `Disconnected`
   String get disconnected {
     return Intl.message(
@@ -8898,6 +8772,231 @@ class AppLocalizations {
     return Intl.message(
       'Full settings are open until the app restarts',
       name: 'fullSettingsUnlocked',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap to connect`
+  String get tapToConnect {
+    return Intl.message(
+      'Tap to connect',
+      name: 'tapToConnect',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All servers and groups`
+  String get allServers {
+    return Intl.message(
+      'All servers and groups',
+      name: 'allServers',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `PROTECTED`
+  String get homeProtected {
+    return Intl.message('PROTECTED', name: 'homeProtected', desc: '', args: []);
+  }
+
+  /// `NOT PROTECTED`
+  String get homeUnprotected {
+    return Intl.message(
+      'NOT PROTECTED',
+      name: 'homeUnprotected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `You're in the Matrix`
+  String get homeInMatrix {
+    return Intl.message(
+      'You\'re in the Matrix',
+      name: 'homeInMatrix',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Tap to enter`
+  String get homeTapToEnter {
+    return Intl.message(
+      'Tap to enter',
+      name: 'homeTapToEnter',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `connection is not protected`
+  String get homeNotProtected {
+    return Intl.message(
+      'connection is not protected',
+      name: 'homeNotProtected',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `FREEDOM. SECURITY. ANONYMITY.`
+  String get welcomeTagline {
+    return Intl.message(
+      'FREEDOM. SECURITY. ANONYMITY.',
+      name: 'welcomeTagline',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Welcome to the perfect Matrix`
+  String get welcomeTitle {
+    return Intl.message(
+      'Welcome to the perfect Matrix',
+      name: 'welcomeTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `perfect Matrix`
+  String get welcomeTitleAccent {
+    return Intl.message(
+      'perfect Matrix',
+      name: 'welcomeTitleAccent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Our Telegram bot gives new users a free trial key right away.`
+  String get welcomeBody {
+    return Intl.message(
+      'Our Telegram bot gives new users a free trial key right away.',
+      name: 'welcomeBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Get a key in Telegram`
+  String get welcomeTelegram {
+    return Intl.message(
+      'Get a key in Telegram',
+      name: 'welcomeTelegram',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `I have a key — QR or link`
+  String get welcomeHaveKey {
+    return Intl.message(
+      'I have a key — QR or link',
+      name: 'welcomeHaveKey',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Appearance`
+  String get settingsAppearance {
+    return Intl.message(
+      'Appearance',
+      name: 'settingsAppearance',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connection`
+  String get settingsConnection {
+    return Intl.message(
+      'Connection',
+      name: 'settingsConnection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Apps through the VPN`
+  String get settingsAppsThroughVpn {
+    return Intl.message(
+      'Apps through the VPN',
+      name: 'settingsAppsThroughVpn',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Choose which apps go through the Matrix`
+  String get settingsAppsThroughVpnDesc {
+    return Intl.message(
+      'Choose which apps go through the Matrix',
+      name: 'settingsAppsThroughVpnDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Key and help`
+  String get settingsKeyAndHelp {
+    return Intl.message(
+      'Key and help',
+      name: 'settingsKeyAndHelp',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Renew or get a key in Telegram`
+  String get settingsTelegram {
+    return Intl.message(
+      'Renew or get a key in Telegram',
+      name: 'settingsTelegram',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `About the app`
+  String get settingsAboutSection {
+    return Intl.message(
+      'About the app',
+      name: 'settingsAboutSection',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `For experienced users`
+  String get settingsExperienced {
+    return Intl.message(
+      'For experienced users',
+      name: 'settingsExperienced',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Network, DNS, rules, backup and more`
+  String get settingsExperiencedDesc {
+    return Intl.message(
+      'Network, DNS, rules, backup and more',
+      name: 'settingsExperiencedDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Colours and fonts`
+  String get settingsColorsAndFonts {
+    return Intl.message(
+      'Colours and fonts',
+      name: 'settingsColorsAndFonts',
       desc: '',
       args: [],
     );

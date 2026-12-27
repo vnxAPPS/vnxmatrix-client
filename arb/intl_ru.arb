@@ -1052,5 +1052,15 @@
   "welcomeTitleAccent": "идеальную Матрицу",
   "welcomeBody": "Бот в Telegram сразу выдаёт новым пользователям бесплатный пробный ключ.",
   "welcomeTelegram": "Получить ключ в Telegram",
-  "welcomeHaveKey": "У меня есть ключ — QR или ссылка"
+  "welcomeHaveKey": "У меня есть ключ — QR или ссылка",
+  "settingsAppearance": "Внешний вид",
+  "settingsConnection": "Подключение",
+  "settingsAppsThroughVpn": "Приложения через VPN",
+  "settingsAppsThroughVpnDesc": "Выберите, какие приложения идут через Матрицу",
+  "settingsKeyAndHelp": "Ключ и помощь",
+  "settingsTelegram": "Продлить или получить ключ в Telegram",
+  "settingsAboutSection": "О приложении",
+  "settingsExperienced": "Для опытных",
+  "settingsExperiencedDesc": "Сеть, DNS, правила, резервная копия и другое",
+  "settingsColorsAndFonts": "Цвета и шрифты"
 }

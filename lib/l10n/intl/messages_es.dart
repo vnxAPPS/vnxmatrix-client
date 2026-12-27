@@ -369,6 +369,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "allReferencedProxyProviders": MessageLookupByLibrary.simpleMessage(
       "Todos los proveedores de proxies referenciados",
     ),
+    "allServers": MessageLookupByLibrary.simpleMessage(
+      "Todos los servidores y grupos",
+    ),
     "allowBypass": MessageLookupByLibrary.simpleMessage(
       "Permitir que las apps eludan la VPN",
     ),
@@ -568,19 +571,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "El control de congestión TCP solo funciona con la pila mips.",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("Conectado"),
-    "allServers": MessageLookupByLibrary.simpleMessage("Todos los servidores y grupos"),
-    "homeProtected": MessageLookupByLibrary.simpleMessage("PROTEGIDO"),
-    "homeUnprotected": MessageLookupByLibrary.simpleMessage("SIN PROTECCIÓN"),
-    "homeInMatrix": MessageLookupByLibrary.simpleMessage("Estás en la Matrix"),
-    "homeTapToEnter": MessageLookupByLibrary.simpleMessage("Toca para entrar"),
-    "homeNotProtected": MessageLookupByLibrary.simpleMessage("la conexión no está protegida"),
-    "welcomeTagline": MessageLookupByLibrary.simpleMessage("LIBERTAD. SEGURIDAD. ANONIMATO."),
-    "welcomeTitle": MessageLookupByLibrary.simpleMessage("Bienvenido a la Matrix perfecta"),
-    "welcomeTitleAccent": MessageLookupByLibrary.simpleMessage("Matrix perfecta"),
-    "welcomeBody": MessageLookupByLibrary.simpleMessage("Nuestro bot de Telegram da al instante una clave de prueba gratuita a los nuevos usuarios."),
-    "welcomeTelegram": MessageLookupByLibrary.simpleMessage("Obtener una clave en Telegram"),
-    "welcomeHaveKey": MessageLookupByLibrary.simpleMessage("Tengo una clave: QR o enlace"),
-    "tapToConnect": MessageLookupByLibrary.simpleMessage("Toca para conectar"),
     "connecting": MessageLookupByLibrary.simpleMessage("Conectando…"),
     "connection": MessageLookupByLibrary.simpleMessage("Conexión"),
     "connectionStats": MessageLookupByLibrary.simpleMessage(
@@ -965,6 +955,13 @@ class MessageLookup extends MessageLookupByLibrary {
     "hideTimeoutProxiesDesc": MessageLookupByLibrary.simpleMessage(
       "Omite los proxies cuya última prueba de latencia superó el tiempo de espera",
     ),
+    "homeInMatrix": MessageLookupByLibrary.simpleMessage("Estás en la Matrix"),
+    "homeNotProtected": MessageLookupByLibrary.simpleMessage(
+      "la conexión no está protegida",
+    ),
+    "homeProtected": MessageLookupByLibrary.simpleMessage("PROTEGIDO"),
+    "homeTapToEnter": MessageLookupByLibrary.simpleMessage("Toca para entrar"),
+    "homeUnprotected": MessageLookupByLibrary.simpleMessage("SIN PROTECCIÓN"),
     "hopInterval": MessageLookupByLibrary.simpleMessage("Intervalo de salto"),
     "host": MessageLookupByLibrary.simpleMessage("Host"),
     "hostname": MessageLookupByLibrary.simpleMessage("Nombre de host"),
@@ -1941,7 +1938,31 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingEntries": MessageLookupByLibrary.simpleMessage("ajustes"),
     "settings": MessageLookupByLibrary.simpleMessage("Ajustes"),
+    "settingsAboutSection": MessageLookupByLibrary.simpleMessage(
+      "Sobre la app",
+    ),
+    "settingsAppearance": MessageLookupByLibrary.simpleMessage("Apariencia"),
+    "settingsAppsThroughVpn": MessageLookupByLibrary.simpleMessage(
+      "Apps a través de la VPN",
+    ),
+    "settingsAppsThroughVpnDesc": MessageLookupByLibrary.simpleMessage(
+      "Elige qué apps pasan por la Matrix",
+    ),
+    "settingsColorsAndFonts": MessageLookupByLibrary.simpleMessage(
+      "Colores y fuentes",
+    ),
+    "settingsConnection": MessageLookupByLibrary.simpleMessage("Conexión"),
     "settingsCount": m87,
+    "settingsExperienced": MessageLookupByLibrary.simpleMessage(
+      "Para usuarios avanzados",
+    ),
+    "settingsExperiencedDesc": MessageLookupByLibrary.simpleMessage(
+      "Red, DNS, reglas, copia de seguridad y más",
+    ),
+    "settingsKeyAndHelp": MessageLookupByLibrary.simpleMessage("Clave y ayuda"),
+    "settingsTelegram": MessageLookupByLibrary.simpleMessage(
+      "Renovar u obtener una clave en Telegram",
+    ),
     "shareLinkUnreadable": m88,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
       "No se pudo leer ningún proxy de los enlaces",
@@ -2079,6 +2100,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage(
       "Toca para autorizar",
     ),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("Toca para conectar"),
     "target": MessageLookupByLibrary.simpleMessage("Destino"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP concurrente"),
     "testInterval": MessageLookupByLibrary.simpleMessage("Intervalo de prueba"),
@@ -2256,6 +2278,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "Configuración de WebDAV",
     ),
     "website": MessageLookupByLibrary.simpleMessage("Sitio web"),
+    "welcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Nuestro bot de Telegram da al instante una clave de prueba gratuita a los nuevos usuarios.",
+    ),
+    "welcomeHaveKey": MessageLookupByLibrary.simpleMessage(
+      "Tengo una clave: QR o enlace",
+    ),
+    "welcomeTagline": MessageLookupByLibrary.simpleMessage(
+      "LIBERTAD. SEGURIDAD. ANONIMATO.",
+    ),
+    "welcomeTelegram": MessageLookupByLibrary.simpleMessage(
+      "Obtener una clave en Telegram",
+    ),
+    "welcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Bienvenido a la Matrix perfecta",
+    ),
+    "welcomeTitleAccent": MessageLookupByLibrary.simpleMessage(
+      "Matrix perfecta",
+    ),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("Modo lista blanca"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage(
       "Escribir en el sistema",

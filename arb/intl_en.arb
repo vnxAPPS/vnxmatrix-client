@@ -1052,5 +1052,15 @@
   "welcomeTitleAccent": "perfect Matrix",
   "welcomeBody": "Our Telegram bot gives new users a free trial key right away.",
   "welcomeTelegram": "Get a key in Telegram",
-  "welcomeHaveKey": "I have a key — QR or link"
+  "welcomeHaveKey": "I have a key — QR or link",
+  "settingsAppearance": "Appearance",
+  "settingsConnection": "Connection",
+  "settingsAppsThroughVpn": "Apps through the VPN",
+  "settingsAppsThroughVpnDesc": "Choose which apps go through the Matrix",
+  "settingsKeyAndHelp": "Key and help",
+  "settingsTelegram": "Renew or get a key in Telegram",
+  "settingsAboutSection": "About the app",
+  "settingsExperienced": "For experienced users",
+  "settingsExperiencedDesc": "Network, DNS, rules, backup and more",
+  "settingsColorsAndFonts": "Colours and fonts"
 }

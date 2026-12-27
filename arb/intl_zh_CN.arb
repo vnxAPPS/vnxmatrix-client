@@ -1052,5 +1052,15 @@
   "welcomeTitleAccent": "完美矩阵",
   "welcomeBody": "我们的 Telegram 机器人会立即为新用户提供免费试用密钥。",
   "welcomeTelegram": "在 Telegram 获取密钥",
-  "welcomeHaveKey": "我已有密钥 — 二维码或链接"
+  "welcomeHaveKey": "我已有密钥 — 二维码或链接",
+  "settingsAppearance": "外观",
+  "settingsConnection": "连接",
+  "settingsAppsThroughVpn": "通过 VPN 的应用",
+  "settingsAppsThroughVpnDesc": "选择哪些应用经过矩阵",
+  "settingsKeyAndHelp": "密钥与帮助",
+  "settingsTelegram": "在 Telegram 续期或获取密钥",
+  "settingsAboutSection": "关于应用",
+  "settingsExperienced": "高级用户",
+  "settingsExperiencedDesc": "网络、DNS、规则、备份等",
+  "settingsColorsAndFonts": "颜色与字体"
 }

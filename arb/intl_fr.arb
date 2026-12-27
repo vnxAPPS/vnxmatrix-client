@@ -1052,5 +1052,15 @@
   "welcomeTitleAccent": "Matrice parfaite",
   "welcomeBody": "Notre bot Telegram donne tout de suite une clé d'essai gratuite aux nouveaux utilisateurs.",
   "welcomeTelegram": "Obtenir une clé sur Telegram",
-  "welcomeHaveKey": "J'ai une clé — QR ou lien"
+  "welcomeHaveKey": "J'ai une clé — QR ou lien",
+  "settingsAppearance": "Apparence",
+  "settingsConnection": "Connexion",
+  "settingsAppsThroughVpn": "Applications via le VPN",
+  "settingsAppsThroughVpnDesc": "Choisissez les applications qui passent par la Matrice",
+  "settingsKeyAndHelp": "Clé et aide",
+  "settingsTelegram": "Renouveler ou obtenir une clé sur Telegram",
+  "settingsAboutSection": "À propos de l’application",
+  "settingsExperienced": "Pour utilisateurs avancés",
+  "settingsExperiencedDesc": "Réseau, DNS, règles, sauvegarde et plus",
+  "settingsColorsAndFonts": "Couleurs et polices"
 }

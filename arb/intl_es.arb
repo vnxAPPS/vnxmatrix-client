@@ -1052,5 +1052,15 @@
   "welcomeTitleAccent": "Matrix perfecta",
   "welcomeBody": "Nuestro bot de Telegram da al instante una clave de prueba gratuita a los nuevos usuarios.",
   "welcomeTelegram": "Obtener una clave en Telegram",
-  "welcomeHaveKey": "Tengo una clave: QR o enlace"
+  "welcomeHaveKey": "Tengo una clave: QR o enlace",
+  "settingsAppearance": "Apariencia",
+  "settingsConnection": "Conexión",
+  "settingsAppsThroughVpn": "Apps a través de la VPN",
+  "settingsAppsThroughVpnDesc": "Elige qué apps pasan por la Matrix",
+  "settingsKeyAndHelp": "Clave y ayuda",
+  "settingsTelegram": "Renovar u obtener una clave en Telegram",
+  "settingsAboutSection": "Sobre la app",
+  "settingsExperienced": "Para usuarios avanzados",
+  "settingsExperiencedDesc": "Red, DNS, reglas, copia de seguridad y más",
+  "settingsColorsAndFonts": "Colores y fuentes"
 }

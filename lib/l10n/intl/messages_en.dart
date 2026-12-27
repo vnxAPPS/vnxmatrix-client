@@ -354,6 +354,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "allReferencedProxyProviders": MessageLookupByLibrary.simpleMessage(
       "All referenced proxy providers",
     ),
+    "allServers": MessageLookupByLibrary.simpleMessage(
+      "All servers and groups",
+    ),
     "allowBypass": MessageLookupByLibrary.simpleMessage(
       "Allow apps to bypass VPN",
     ),
@@ -533,19 +536,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "TCP congestion control works only with the mips stack.",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("Connected"),
-    "allServers": MessageLookupByLibrary.simpleMessage("All servers and groups"),
-    "homeProtected": MessageLookupByLibrary.simpleMessage("PROTECTED"),
-    "homeUnprotected": MessageLookupByLibrary.simpleMessage("NOT PROTECTED"),
-    "homeInMatrix": MessageLookupByLibrary.simpleMessage("You're in the Matrix"),
-    "homeTapToEnter": MessageLookupByLibrary.simpleMessage("Tap to enter"),
-    "homeNotProtected": MessageLookupByLibrary.simpleMessage("connection is not protected"),
-    "welcomeTagline": MessageLookupByLibrary.simpleMessage("FREEDOM. SECURITY. ANONYMITY."),
-    "welcomeTitle": MessageLookupByLibrary.simpleMessage("Welcome to the perfect Matrix"),
-    "welcomeTitleAccent": MessageLookupByLibrary.simpleMessage("perfect Matrix"),
-    "welcomeBody": MessageLookupByLibrary.simpleMessage("Our Telegram bot gives new users a free trial key right away."),
-    "welcomeTelegram": MessageLookupByLibrary.simpleMessage("Get a key in Telegram"),
-    "welcomeHaveKey": MessageLookupByLibrary.simpleMessage("I have a key — QR or link"),
-    "tapToConnect": MessageLookupByLibrary.simpleMessage("Tap to connect"),
     "connecting": MessageLookupByLibrary.simpleMessage("Connecting…"),
     "connection": MessageLookupByLibrary.simpleMessage("Connection"),
     "connectionStats": MessageLookupByLibrary.simpleMessage("Connection stats"),
@@ -908,6 +898,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "hideTimeoutProxiesDesc": MessageLookupByLibrary.simpleMessage(
       "Leave out proxies whose last delay test timed out",
     ),
+    "homeInMatrix": MessageLookupByLibrary.simpleMessage(
+      "You\'re in the Matrix",
+    ),
+    "homeNotProtected": MessageLookupByLibrary.simpleMessage(
+      "connection is not protected",
+    ),
+    "homeProtected": MessageLookupByLibrary.simpleMessage("PROTECTED"),
+    "homeTapToEnter": MessageLookupByLibrary.simpleMessage("Tap to enter"),
+    "homeUnprotected": MessageLookupByLibrary.simpleMessage("NOT PROTECTED"),
     "hopInterval": MessageLookupByLibrary.simpleMessage("Hop interval"),
     "host": MessageLookupByLibrary.simpleMessage("Host"),
     "hostname": MessageLookupByLibrary.simpleMessage("Hostname"),
@@ -1800,7 +1799,31 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingEntries": MessageLookupByLibrary.simpleMessage("settings"),
     "settings": MessageLookupByLibrary.simpleMessage("Settings"),
+    "settingsAboutSection": MessageLookupByLibrary.simpleMessage(
+      "About the app",
+    ),
+    "settingsAppearance": MessageLookupByLibrary.simpleMessage("Appearance"),
+    "settingsAppsThroughVpn": MessageLookupByLibrary.simpleMessage(
+      "Apps through the VPN",
+    ),
+    "settingsAppsThroughVpnDesc": MessageLookupByLibrary.simpleMessage(
+      "Choose which apps go through the Matrix",
+    ),
+    "settingsColorsAndFonts": MessageLookupByLibrary.simpleMessage(
+      "Colours and fonts",
+    ),
+    "settingsConnection": MessageLookupByLibrary.simpleMessage("Connection"),
     "settingsCount": m87,
+    "settingsExperienced": MessageLookupByLibrary.simpleMessage(
+      "For experienced users",
+    ),
+    "settingsExperiencedDesc": MessageLookupByLibrary.simpleMessage(
+      "Network, DNS, rules, backup and more",
+    ),
+    "settingsKeyAndHelp": MessageLookupByLibrary.simpleMessage("Key and help"),
+    "settingsTelegram": MessageLookupByLibrary.simpleMessage(
+      "Renew or get a key in Telegram",
+    ),
     "shareLinkUnreadable": m88,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
       "No proxy could be read from the links",
@@ -1930,6 +1953,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Tap the icon to retry",
     ),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage("Tap to authorize"),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage("Tap to connect"),
     "target": MessageLookupByLibrary.simpleMessage("Target"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage("TCP concurrent"),
     "testInterval": MessageLookupByLibrary.simpleMessage("Test interval"),
@@ -2103,6 +2127,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "WebDAV configuration",
     ),
     "website": MessageLookupByLibrary.simpleMessage("Website"),
+    "welcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Our Telegram bot gives new users a free trial key right away.",
+    ),
+    "welcomeHaveKey": MessageLookupByLibrary.simpleMessage(
+      "I have a key — QR or link",
+    ),
+    "welcomeTagline": MessageLookupByLibrary.simpleMessage(
+      "FREEDOM. SECURITY. ANONYMITY.",
+    ),
+    "welcomeTelegram": MessageLookupByLibrary.simpleMessage(
+      "Get a key in Telegram",
+    ),
+    "welcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Welcome to the perfect Matrix",
+    ),
+    "welcomeTitleAccent": MessageLookupByLibrary.simpleMessage(
+      "perfect Matrix",
+    ),
     "whitelistMode": MessageLookupByLibrary.simpleMessage("Whitelist mode"),
     "writeToSystem": MessageLookupByLibrary.simpleMessage("Write to system"),
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(

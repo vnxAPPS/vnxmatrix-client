@@ -10,7 +10,6 @@ import 'package:fl_clash/views/dashboard/widgets/proxy_groups.dart'
 import 'package:fl_clash/views/profiles/add.dart';
 import 'package:fl_clash/views/profiles/profiles.dart';
 import 'package:fl_clash/views/proxies/card.dart' show selectGroupProxy;
-import 'package:fl_clash/views/tools.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
@@ -18,6 +17,7 @@ import 'package:material_ui/material_ui.dart';
 import 'look.dart';
 import 'matrix_rain.dart';
 import 'neon_button.dart';
+import 'settings.dart';
 import 'welcome.dart';
 
 /// The vnxMATRIX home on a phone, after the brand book: the mark and the
@@ -272,7 +272,8 @@ class _TopBar extends StatelessWidget {
             look: look,
             tooltip: appLocalizations.settings,
             glyph: AppGlyphs.sliders,
-            onPressed: () => BaseNavigator.push(context, const ToolsView()),
+            onPressed: () =>
+                BaseNavigator.push(context, const VnxSettingsView()),
           ),
         ],
       ),

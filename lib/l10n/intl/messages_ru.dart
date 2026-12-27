@@ -361,6 +361,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "allReferencedProxyProviders": MessageLookupByLibrary.simpleMessage(
       "Все используемые провайдеры прокси",
     ),
+    "allServers": MessageLookupByLibrary.simpleMessage("Все серверы и группы"),
     "allowBypass": MessageLookupByLibrary.simpleMessage(
       "Разрешить приложениям обходить VPN",
     ),
@@ -552,19 +553,6 @@ class MessageLookup extends MessageLookupByLibrary {
       "Управление перегрузкой TCP действует только со стеком mips.",
     ),
     "connected": MessageLookupByLibrary.simpleMessage("Подключено"),
-    "allServers": MessageLookupByLibrary.simpleMessage("Все серверы и группы"),
-    "homeProtected": MessageLookupByLibrary.simpleMessage("ЗАЩИЩЕНО"),
-    "homeUnprotected": MessageLookupByLibrary.simpleMessage("НЕ ЗАЩИЩЕНО"),
-    "homeInMatrix": MessageLookupByLibrary.simpleMessage("Вы в Матрице"),
-    "homeTapToEnter": MessageLookupByLibrary.simpleMessage("Нажмите, чтобы войти"),
-    "homeNotProtected": MessageLookupByLibrary.simpleMessage("соединение не защищено"),
-    "welcomeTagline": MessageLookupByLibrary.simpleMessage("СВОБОДА. БЕЗОПАСНОСТЬ. АНОНИМНОСТЬ."),
-    "welcomeTitle": MessageLookupByLibrary.simpleMessage("Добро пожаловать в идеальную Матрицу"),
-    "welcomeTitleAccent": MessageLookupByLibrary.simpleMessage("идеальную Матрицу"),
-    "welcomeBody": MessageLookupByLibrary.simpleMessage("Бот в Telegram сразу выдаёт новым пользователям бесплатный пробный ключ."),
-    "welcomeTelegram": MessageLookupByLibrary.simpleMessage("Получить ключ в Telegram"),
-    "welcomeHaveKey": MessageLookupByLibrary.simpleMessage("У меня есть ключ — QR или ссылка"),
-    "tapToConnect": MessageLookupByLibrary.simpleMessage("Нажмите, чтобы подключиться"),
     "connecting": MessageLookupByLibrary.simpleMessage("Подключение…"),
     "connection": MessageLookupByLibrary.simpleMessage("Соединение"),
     "connectionStats": MessageLookupByLibrary.simpleMessage(
@@ -943,6 +931,15 @@ class MessageLookup extends MessageLookupByLibrary {
     "hideTimeoutProxiesDesc": MessageLookupByLibrary.simpleMessage(
       "Не показывать прокси, у которых последний тест задержки завершился таймаутом",
     ),
+    "homeInMatrix": MessageLookupByLibrary.simpleMessage("Вы в Матрице"),
+    "homeNotProtected": MessageLookupByLibrary.simpleMessage(
+      "соединение не защищено",
+    ),
+    "homeProtected": MessageLookupByLibrary.simpleMessage("ЗАЩИЩЕНО"),
+    "homeTapToEnter": MessageLookupByLibrary.simpleMessage(
+      "Нажмите, чтобы войти",
+    ),
+    "homeUnprotected": MessageLookupByLibrary.simpleMessage("НЕ ЗАЩИЩЕНО"),
     "hopInterval": MessageLookupByLibrary.simpleMessage("Интервал перескока"),
     "host": MessageLookupByLibrary.simpleMessage("Хост"),
     "hostname": MessageLookupByLibrary.simpleMessage("Имя хоста"),
@@ -1883,7 +1880,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "settingEntries": MessageLookupByLibrary.simpleMessage("параметры"),
     "settings": MessageLookupByLibrary.simpleMessage("Настройки"),
+    "settingsAboutSection": MessageLookupByLibrary.simpleMessage(
+      "О приложении",
+    ),
+    "settingsAppearance": MessageLookupByLibrary.simpleMessage("Внешний вид"),
+    "settingsAppsThroughVpn": MessageLookupByLibrary.simpleMessage(
+      "Приложения через VPN",
+    ),
+    "settingsAppsThroughVpnDesc": MessageLookupByLibrary.simpleMessage(
+      "Выберите, какие приложения идут через Матрицу",
+    ),
+    "settingsColorsAndFonts": MessageLookupByLibrary.simpleMessage(
+      "Цвета и шрифты",
+    ),
+    "settingsConnection": MessageLookupByLibrary.simpleMessage("Подключение"),
     "settingsCount": m87,
+    "settingsExperienced": MessageLookupByLibrary.simpleMessage("Для опытных"),
+    "settingsExperiencedDesc": MessageLookupByLibrary.simpleMessage(
+      "Сеть, DNS, правила, резервная копия и другое",
+    ),
+    "settingsKeyAndHelp": MessageLookupByLibrary.simpleMessage("Ключ и помощь"),
+    "settingsTelegram": MessageLookupByLibrary.simpleMessage(
+      "Продлить или получить ключ в Telegram",
+    ),
     "shareLinkUnreadable": m88,
     "shareLinksInvalid": MessageLookupByLibrary.simpleMessage(
       "Не удалось прочитать прокси из ссылок",
@@ -2018,6 +2037,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "tapToAuthorize": MessageLookupByLibrary.simpleMessage(
       "Нажмите, чтобы разрешить",
+    ),
+    "tapToConnect": MessageLookupByLibrary.simpleMessage(
+      "Нажмите, чтобы подключиться",
     ),
     "target": MessageLookupByLibrary.simpleMessage("Цель"),
     "tcpConcurrent": MessageLookupByLibrary.simpleMessage(
@@ -2204,6 +2226,24 @@ class MessageLookup extends MessageLookupByLibrary {
       "Настройка WebDAV",
     ),
     "website": MessageLookupByLibrary.simpleMessage("Сайт"),
+    "welcomeBody": MessageLookupByLibrary.simpleMessage(
+      "Бот в Telegram сразу выдаёт новым пользователям бесплатный пробный ключ.",
+    ),
+    "welcomeHaveKey": MessageLookupByLibrary.simpleMessage(
+      "У меня есть ключ — QR или ссылка",
+    ),
+    "welcomeTagline": MessageLookupByLibrary.simpleMessage(
+      "СВОБОДА. БЕЗОПАСНОСТЬ. АНОНИМНОСТЬ.",
+    ),
+    "welcomeTelegram": MessageLookupByLibrary.simpleMessage(
+      "Получить ключ в Telegram",
+    ),
+    "welcomeTitle": MessageLookupByLibrary.simpleMessage(
+      "Добро пожаловать в идеальную Матрицу",
+    ),
+    "welcomeTitleAccent": MessageLookupByLibrary.simpleMessage(
+      "идеальную Матрицу",
+    ),
     "whitelistMode": MessageLookupByLibrary.simpleMessage(
       "Режим белого списка",
     ),

@@ -1052,5 +1052,15 @@
   "welcomeTitleAccent": "완벽한 매트릭스",
   "welcomeBody": "텔레그램 봇이 신규 사용자에게 무료 체험 키를 바로 발급합니다.",
   "welcomeTelegram": "텔레그램에서 키 받기",
-  "welcomeHaveKey": "키가 있어요 — QR 또는 링크"
+  "welcomeHaveKey": "키가 있어요 — QR 또는 링크",
+  "settingsAppearance": "외관",
+  "settingsConnection": "연결",
+  "settingsAppsThroughVpn": "VPN을 사용하는 앱",
+  "settingsAppsThroughVpnDesc": "매트릭스를 거칠 앱을 선택하세요",
+  "settingsKeyAndHelp": "키와 도움말",
+  "settingsTelegram": "텔레그램에서 키 연장 또는 받기",
+  "settingsAboutSection": "앱 정보",
+  "settingsExperienced": "숙련자용",
+  "settingsExperiencedDesc": "네트워크, DNS, 규칙, 백업 등",
+  "settingsColorsAndFonts": "색상과 글꼴"
 }
