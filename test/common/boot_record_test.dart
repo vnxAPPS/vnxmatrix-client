@@ -175,4 +175,13 @@ void main() {
       expect(decision.exitReason, isNull);
     });
   });
+
+  test('the process id survives a round trip and is absent in old records', () {
+    const record = BootRecord(stage: BootStage.starting, startedAt: 9, pid: 77);
+    expect(BootRecord.fromJson(record.toJson()), record);
+    expect(
+      BootRecord.fromJson({'stage': 'starting', 'startedAt': 9})?.pid,
+      isNull,
+    );
+  });
 }

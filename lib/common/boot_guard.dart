@@ -1,3 +1,4 @@
+import 'dart:io' as io;
 import 'dart:math';
 
 import 'package:fl_clash/common/boot_record.dart';
@@ -12,6 +13,7 @@ class BootGuard {
   final Future<void> Function(BootRecord record) _writeRecord;
   final Future<AppExitInfo?> Function() _readExitInfo;
   final int Function() _now;
+  final int Function() _pid;
 
   BootDecision _decision = const BootDecision();
 
@@ -21,13 +23,17 @@ class BootGuard {
     Future<void> Function(BootRecord record)? writeRecord,
     Future<AppExitInfo?> Function()? readExitInfo,
     int Function()? now,
+    int Function()? pid,
   }) : _supported = supported ?? system.isAndroid,
        _readRecord = readRecord ?? preferences.getBootRecord,
        _writeRecord = writeRecord ?? preferences.saveBootRecord,
        _readExitInfo = readExitInfo ?? system.lastExitInfo,
-       _now = now ?? _currentMilliseconds;
+       _now = now ?? _currentMilliseconds,
+       _pid = pid ?? _currentPid;
 
   static int _currentMilliseconds() => DateTime.now().millisecondsSinceEpoch;
+
+  static int _currentPid() => io.pid;
 
   BootDecision get decision => _decision;
 
@@ -37,7 +43,11 @@ class BootGuard {
     }
     final record = await _readRecord();
     final exitInfo = await _readExitInfo();
-    final decision = resolveBootDecision(record: record, exitInfo: exitInfo);
+    final decision = resolveBootDecision(
+      record: record,
+      exitInfo: exitInfo,
+      pid: _pid(),
+    );
     if (decision.isDegraded) {
       commonPrint.log(
         'Previous launch did not finish: $decision',
@@ -58,6 +68,7 @@ class BootGuard {
           record?.handledExitAt ?? 0,
           exitInfo?.timestamp ?? 0,
         ),
+        pid: _pid(),
       ),
     );
     _decision = decision;
@@ -80,6 +91,7 @@ class BootGuard {
         failureCount: _decision.isDegraded ? record.failureCount : 0,
         lastFailedProfileId: record.lastFailedProfileId,
         handledExitAt: record.handledExitAt,
+        pid: record.pid,
       ),
     );
   }

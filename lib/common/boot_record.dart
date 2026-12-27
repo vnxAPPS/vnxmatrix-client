@@ -102,6 +102,12 @@ class BootRecord {
   final int? lastFailedProfileId;
   final int handledExitAt;
 
+  /// The OS process that wrote the record. Android can make the activity
+  /// anew inside a live process (an overlay or a configuration change the
+  /// activity does not handle), and Flutter then runs the app again in a
+  /// fresh engine: the record it finds is its own process's, not a crash.
+  final int? pid;
+
   const BootRecord({
     this.stage,
     this.profileId,
@@ -109,6 +115,7 @@ class BootRecord {
     this.failureCount = 0,
     this.lastFailedProfileId,
     this.handledExitAt = 0,
+    this.pid,
   });
 
   static BootRecord? fromJson(Object? json) {
@@ -129,6 +136,7 @@ class BootRecord {
       handledExitAt: json['handledExitAt'] is int
           ? json['handledExitAt'] as int
           : 0,
+      pid: json['pid'] is int ? json['pid'] as int : null,
     );
   }
 
@@ -139,6 +147,7 @@ class BootRecord {
     'failureCount': failureCount,
     'lastFailedProfileId': lastFailedProfileId,
     'handledExitAt': handledExitAt,
+    'pid': pid,
   };
 
   @override
@@ -150,7 +159,8 @@ class BootRecord {
           other.startedAt == startedAt &&
           other.failureCount == failureCount &&
           other.lastFailedProfileId == lastFailedProfileId &&
-          other.handledExitAt == handledExitAt;
+          other.handledExitAt == handledExitAt &&
+          other.pid == pid;
 
   @override
   int get hashCode => Object.hash(
@@ -160,6 +170,7 @@ class BootRecord {
     failureCount,
     lastFailedProfileId,
     handledExitAt,
+    pid,
   );
 
   @override
@@ -197,9 +208,21 @@ class BootDecision {
 BootDecision resolveBootDecision({
   required BootRecord? record,
   required AppExitInfo? exitInfo,
+  int? pid,
 }) {
   if (record == null || record.stage != BootStage.starting) {
     return const BootDecision();
+  }
+  if (pid != null && record.pid == pid) {
+    // Started over in the same process: nothing died. This launch stands
+    // where the one before it stood, degraded only if that one was.
+    return record.failureCount > 0
+        ? BootDecision(
+            recovery: BootRecovery.skipAutoSetup,
+            failureCount: record.failureCount,
+            failedProfileId: record.lastFailedProfileId,
+          )
+        : const BootDecision();
   }
   final matchesLastRun =
       exitInfo != null &&

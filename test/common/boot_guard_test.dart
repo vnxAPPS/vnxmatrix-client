@@ -19,6 +19,7 @@ BootGuard _guard(
   bool supported = true,
   AppExitInfo? exitInfo,
   int now = 5000,
+  int pid = 4242,
 }) {
   return BootGuard(
     supported: supported,
@@ -26,6 +27,7 @@ BootGuard _guard(
     writeRecord: store.write,
     readExitInfo: () async => exitInfo,
     now: () => now,
+    pid: () => pid,
   );
 }
 
@@ -102,6 +104,8 @@ void main() {
         timestamp: 4000,
       ),
       now: 6000,
+      // The next launch is another process.
+      pid: 5151,
     );
     final decision = await next.evaluate(profileId: 7);
 
@@ -185,5 +189,70 @@ void main() {
     expect(guard.decision.recovery, BootRecovery.none);
     expect(store.writes, 0);
     expect(store.record?.stage, BootStage.starting);
+  });
+
+  group('a launch started over in the same process', () {
+    test('is no crash: no recovery, no failure counted', () async {
+      final store = _RecordStore()
+        ..record = const BootRecord(
+          stage: BootStage.starting,
+          profileId: 7,
+          startedAt: 1000,
+          pid: 4242,
+        );
+      final guard = _guard(store);
+
+      final decision = await guard.evaluate(profileId: 7);
+
+      expect(decision.recovery, BootRecovery.none);
+      expect(store.record?.stage, BootStage.starting);
+      expect(store.record?.failureCount, 0);
+      expect(store.record?.pid, 4242);
+    });
+
+    test('stays as degraded as the launch it replaced', () async {
+      final store = _RecordStore()
+        ..record = const BootRecord(
+          stage: BootStage.starting,
+          startedAt: 1000,
+          failureCount: 1,
+          lastFailedProfileId: 7,
+          pid: 4242,
+        );
+      final guard = _guard(store);
+
+      final decision = await guard.evaluate(profileId: null);
+
+      expect(decision.recovery, BootRecovery.skipAutoSetup);
+      expect(decision.failureCount, 1);
+      expect(decision.failedProfileId, 7);
+      expect(store.record?.failureCount, 1);
+    });
+
+    test('another process finding the record still counts a crash', () async {
+      final store = _RecordStore()
+        ..record = const BootRecord(
+          stage: BootStage.starting,
+          profileId: 7,
+          startedAt: 1000,
+          pid: 4242,
+        );
+      final guard = _guard(store, pid: 5151);
+
+      final decision = await guard.evaluate(profileId: 7);
+
+      expect(decision.recovery, BootRecovery.skipAutoSetup);
+      expect(decision.failureCount, 1);
+      expect(store.record?.pid, 5151);
+    });
+
+    test('markRunning keeps the process of the record', () async {
+      final store = _RecordStore();
+      final guard = _guard(store);
+      await guard.evaluate(profileId: 7);
+      await guard.markRunning();
+      expect(store.record?.stage, BootStage.running);
+      expect(store.record?.pid, 4242);
+    });
   });
 }
