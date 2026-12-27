@@ -306,6 +306,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "addFromClipboard": MessageLookupByLibrary.simpleMessage(
       "Add from clipboard",
     ),
+    "addKeyBody": MessageLookupByLibrary.simpleMessage(
+      "Copy the key link in the bot and paste it here, or scan its QR code.",
+    ),
+    "addKeyCustomDesc": MessageLookupByLibrary.simpleMessage(
+      "Write the config yourself",
+    ),
+    "addKeyFile": MessageLookupByLibrary.simpleMessage("Open a file"),
+    "addKeyFileDesc": MessageLookupByLibrary.simpleMessage(
+      "A config saved on this device",
+    ),
+    "addKeyLinkHint": MessageLookupByLibrary.simpleMessage("or type the link"),
+    "addKeyNoKey": MessageLookupByLibrary.simpleMessage(
+      "No key yet? Get one in Telegram",
+    ),
+    "addKeyPaste": MessageLookupByLibrary.simpleMessage("Paste the key"),
+    "addKeyScan": MessageLookupByLibrary.simpleMessage("Scan a QR code"),
+    "addKeyScanDesc": MessageLookupByLibrary.simpleMessage(
+      "From another screen or a printout",
+    ),
+    "addKeyTitle": MessageLookupByLibrary.simpleMessage("Add a key"),
     "addNodes": MessageLookupByLibrary.simpleMessage("Add nodes"),
     "addOverrideEntry": MessageLookupByLibrary.simpleMessage(
       "Add override entry",

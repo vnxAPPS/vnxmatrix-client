@@ -318,6 +318,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "addFromClipboard": MessageLookupByLibrary.simpleMessage(
       "Ajouter depuis le presse-papiers",
     ),
+    "addKeyBody": MessageLookupByLibrary.simpleMessage(
+      "Copiez le lien de la clé dans le bot et collez-le ici, ou scannez son code QR.",
+    ),
+    "addKeyCustomDesc": MessageLookupByLibrary.simpleMessage(
+      "Écrire la configuration vous-même",
+    ),
+    "addKeyFile": MessageLookupByLibrary.simpleMessage("Ouvrir un fichier"),
+    "addKeyFileDesc": MessageLookupByLibrary.simpleMessage(
+      "Une configuration enregistrée sur cet appareil",
+    ),
+    "addKeyLinkHint": MessageLookupByLibrary.simpleMessage(
+      "ou saisissez le lien",
+    ),
+    "addKeyNoKey": MessageLookupByLibrary.simpleMessage(
+      "Pas encore de clé ? Obtenez-en une sur Telegram",
+    ),
+    "addKeyPaste": MessageLookupByLibrary.simpleMessage("Coller la clé"),
+    "addKeyScan": MessageLookupByLibrary.simpleMessage("Scanner un code QR"),
+    "addKeyScanDesc": MessageLookupByLibrary.simpleMessage(
+      "Depuis un autre écran ou une feuille",
+    ),
+    "addKeyTitle": MessageLookupByLibrary.simpleMessage("Ajouter une clé"),
     "addNodes": MessageLookupByLibrary.simpleMessage("Ajouter des nœuds"),
     "addOverrideEntry": MessageLookupByLibrary.simpleMessage(
       "Ajouter une entrée de remplacement",

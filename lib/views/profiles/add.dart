@@ -42,14 +42,12 @@ class _AddProfileLinkDialogState extends State<AddProfileLinkDialog> {
     super.dispose();
   }
 
-  bool _isLink(String text) => text.isUrl || text.isShareLink;
-
   void _submit() {
     final link = _controller.text.trim();
     if (link.isEmpty) {
       return;
     }
-    if (!_isLink(link)) {
+    if (!isProfileLink(link)) {
       setState(() => _error = context.appLocalizations.invalidLinkTip);
       return;
     }
@@ -61,7 +59,7 @@ class _AddProfileLinkDialogState extends State<AddProfileLinkDialog> {
     if (!mounted) {
       return;
     }
-    if (text == null || !_isLink(text)) {
+    if (text == null || !isProfileLink(text)) {
       setState(() => _error = context.appLocalizations.invalidLinkTip);
       return;
     }
@@ -115,75 +113,84 @@ class _AddProfileLinkDialogState extends State<AddProfileLinkDialog> {
   }
 }
 
+/// Whether [text] is something a profile can be added from: a subscription
+/// link or a proxy share link.
+bool isProfileLink(String text) => text.isUrl || text.isShareLink;
+
+/// Scans a QR code (on a computer, reads one from a picture) and adds the
+/// link in it.
+Future<void> addProfileByScan(BuildContext context, WidgetRef ref) async {
+  final profilesAction = ref.read(profilesActionProvider.notifier);
+  if (system.isDesktop) {
+    unawaited(profilesAction.addProfileFormQrCode());
+    return;
+  }
+  final url = await BaseNavigator.push(context, const ScanPage());
+  if (url == null) {
+    return;
+  }
+  if (context.mounted) {
+    await whenRouteUncovered(context);
+  }
+  WidgetsBinding.instance.addPostFrameCallback((_) {
+    unawaited(profilesAction.addProfileFromLink(url));
+  });
+}
+
+/// Picks a config file and adds it.
+void addProfileByFile(WidgetRef ref) {
+  unawaited(ref.read(profilesActionProvider.notifier).addProfileFormFile());
+}
+
+/// On a TV: shows an address a phone on the same network sends the link to.
+Future<void> addProfileFromPhone(WidgetRef ref) async {
+  final profilesAction = ref.read(profilesActionProvider.notifier);
+  if (!(await app?.requestLocalNetworkPermission() ?? true)) {
+    final appLocalizations = currentAppLocalizations;
+    final res = await dialogs.showMessage(
+      message: TextSpan(text: appLocalizations.sendFromPhonePermissionDenied),
+      confirmText: appLocalizations.settings,
+    );
+    if (res == true) {
+      await app?.openAppSettings();
+    }
+    return;
+  }
+  final link = await dialogs.showCommonDialog<String>(
+    child: const _SendFromPhoneDialog(),
+  );
+  if (link == null) {
+    return;
+  }
+  final appLocalizations = currentAppLocalizations;
+  final confirmed = await dialogs.showMessage(
+    title: appLocalizations.sendFromPhoneConfirmTitle,
+    message: TextSpan(text: link),
+    confirmText: appLocalizations.import,
+  );
+  if (confirmed == true) {
+    unawaited(profilesAction.addProfileFromLink(link));
+  }
+}
+
+/// Makes an empty custom profile and opens it for editing.
+void addCustomProfileAndEdit(BuildContext context, WidgetRef ref) {
+  final profileId = ref
+      .read(profilesActionProvider.notifier)
+      .addCustomProfile(context.appLocalizations.unnamed);
+  unawaited(
+    BaseNavigator.push(
+      context,
+      CustomProfileView(profileId: profileId, isNew: true),
+    ),
+  );
+}
+
 /// The ways to add a profile, in a menu out of the control [builder] makes.
 class AddProfileMenu extends ConsumerWidget {
   const AddProfileMenu({super.key, required this.builder});
 
   final Widget Function(PopupOpen open) builder;
-
-  Future<void> _handleAddProfileFormFile(WidgetRef ref) async {
-    unawaited(ref.read(profilesActionProvider.notifier).addProfileFormFile());
-  }
-
-  Future<void> _toScan(BuildContext context, WidgetRef ref) async {
-    final profilesAction = ref.read(profilesActionProvider.notifier);
-    if (system.isDesktop) {
-      unawaited(profilesAction.addProfileFormQrCode());
-      return;
-    }
-    final url = await BaseNavigator.push(context, const ScanPage());
-    if (url == null) {
-      return;
-    }
-    if (context.mounted) {
-      await whenRouteUncovered(context);
-    }
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      unawaited(profilesAction.addProfileFromLink(url));
-    });
-  }
-
-  Future<void> _toSendFromPhone(WidgetRef ref) async {
-    final profilesAction = ref.read(profilesActionProvider.notifier);
-    if (!(await app?.requestLocalNetworkPermission() ?? true)) {
-      final appLocalizations = currentAppLocalizations;
-      final res = await dialogs.showMessage(
-        message: TextSpan(text: appLocalizations.sendFromPhonePermissionDenied),
-        confirmText: appLocalizations.settings,
-      );
-      if (res == true) {
-        await app?.openAppSettings();
-      }
-      return;
-    }
-    final link = await dialogs.showCommonDialog<String>(
-      child: const _SendFromPhoneDialog(),
-    );
-    if (link == null) {
-      return;
-    }
-    final appLocalizations = currentAppLocalizations;
-    final confirmed = await dialogs.showMessage(
-      title: appLocalizations.sendFromPhoneConfirmTitle,
-      message: TextSpan(text: link),
-      confirmText: appLocalizations.import,
-    );
-    if (confirmed == true) {
-      unawaited(profilesAction.addProfileFromLink(link));
-    }
-  }
-
-  void _toAddCustom(BuildContext context, WidgetRef ref) {
-    final profileId = ref
-        .read(profilesActionProvider.notifier)
-        .addCustomProfile(context.appLocalizations.unnamed);
-    unawaited(
-      BaseNavigator.push(
-        context,
-        CustomProfileView(profileId: profileId, isNew: true),
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -195,12 +202,12 @@ class AddProfileMenu extends ConsumerWidget {
           CommonPopupMenuItem(
             glyph: AppGlyphs.qrCode,
             label: appLocalizations.qrcode,
-            onPressed: () => _toScan(context, ref),
+            onPressed: () => addProfileByScan(context, ref),
           ),
           CommonPopupMenuItem(
             glyph: AppGlyphs.importFile,
             label: appLocalizations.file,
-            onPressed: () => _handleAddProfileFormFile(ref),
+            onPressed: () => addProfileByFile(ref),
           ),
           CommonPopupMenuItem(
             glyph: AppGlyphs.cloudDownload,
@@ -211,14 +218,14 @@ class AddProfileMenu extends ConsumerWidget {
             CommonPopupMenuItem(
               glyph: AppGlyphs.devices,
               label: appLocalizations.sendFromPhone,
-              onPressed: () => _toSendFromPhone(ref),
+              onPressed: () => addProfileFromPhone(ref),
             ),
           if (!ref.watch(simpleModeProvider))
             CommonPopupMenuItem(
               section: const CommonPopupMenuSection(),
               glyph: AppGlyphs.customize,
               label: appLocalizations.customProfile,
-              onPressed: () => _toAddCustom(context, ref),
+              onPressed: () => addCustomProfileAndEdit(context, ref),
             ),
         ],
       ),

@@ -1062,5 +1062,15 @@
   "settingsAboutSection": "À propos de l’application",
   "settingsExperienced": "Pour utilisateurs avancés",
   "settingsExperiencedDesc": "Réseau, DNS, règles, sauvegarde et plus",
-  "settingsColorsAndFonts": "Couleurs et polices"
+  "settingsColorsAndFonts": "Couleurs et polices",
+  "addKeyTitle": "Ajouter une clé",
+  "addKeyBody": "Copiez le lien de la clé dans le bot et collez-le ici, ou scannez son code QR.",
+  "addKeyPaste": "Coller la clé",
+  "addKeyLinkHint": "ou saisissez le lien",
+  "addKeyScan": "Scanner un code QR",
+  "addKeyScanDesc": "Depuis un autre écran ou une feuille",
+  "addKeyFile": "Ouvrir un fichier",
+  "addKeyFileDesc": "Une configuration enregistrée sur cet appareil",
+  "addKeyCustomDesc": "Écrire la configuration vous-même",
+  "addKeyNoKey": "Pas encore de clé ? Obtenez-en une sur Telegram"
 }

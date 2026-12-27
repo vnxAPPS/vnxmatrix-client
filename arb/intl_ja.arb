@@ -1062,5 +1062,15 @@
   "settingsAboutSection": "アプリについて",
   "settingsExperienced": "上級者向け",
   "settingsExperiencedDesc": "ネットワーク、DNS、ルール、バックアップなど",
-  "settingsColorsAndFonts": "色とフォント"
+  "settingsColorsAndFonts": "色とフォント",
+  "addKeyTitle": "キーを追加",
+  "addKeyBody": "ボットでキーのリンクをコピーしてここに貼り付けるか、QR コードを読み取ってください。",
+  "addKeyPaste": "キーを貼り付け",
+  "addKeyLinkHint": "またはリンクを入力",
+  "addKeyScan": "QR コードを読み取る",
+  "addKeyScanDesc": "別の画面や紙から",
+  "addKeyFile": "ファイルを開く",
+  "addKeyFileDesc": "この端末に保存した設定",
+  "addKeyCustomDesc": "設定を自分で書く",
+  "addKeyNoKey": "キーをお持ちでない方は Telegram で取得"
 }

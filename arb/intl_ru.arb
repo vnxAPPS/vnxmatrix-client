@@ -1062,5 +1062,15 @@
   "settingsAboutSection": "О приложении",
   "settingsExperienced": "Для опытных",
   "settingsExperiencedDesc": "Сеть, DNS, правила, резервная копия и другое",
-  "settingsColorsAndFonts": "Цвета и шрифты"
+  "settingsColorsAndFonts": "Цвета и шрифты",
+  "addKeyTitle": "Добавить ключ",
+  "addKeyBody": "Скопируйте ссылку на ключ в боте и вставьте её сюда или отсканируйте QR-код.",
+  "addKeyPaste": "Вставить ключ",
+  "addKeyLinkHint": "или введите ссылку",
+  "addKeyScan": "Сканировать QR-код",
+  "addKeyScanDesc": "С другого экрана или с бумаги",
+  "addKeyFile": "Открыть файл",
+  "addKeyFileDesc": "Конфигурация, сохранённая на устройстве",
+  "addKeyCustomDesc": "Написать конфигурацию самому",
+  "addKeyNoKey": "Ещё нет ключа? Получите в Telegram"
 }

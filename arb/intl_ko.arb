@@ -1062,5 +1062,15 @@
   "settingsAboutSection": "앱 정보",
   "settingsExperienced": "숙련자용",
   "settingsExperiencedDesc": "네트워크, DNS, 규칙, 백업 등",
-  "settingsColorsAndFonts": "색상과 글꼴"
+  "settingsColorsAndFonts": "색상과 글꼴",
+  "addKeyTitle": "키 추가",
+  "addKeyBody": "봇에서 키 링크를 복사해 여기에 붙여 넣거나 QR 코드를 스캔하세요.",
+  "addKeyPaste": "키 붙여넣기",
+  "addKeyLinkHint": "또는 링크 입력",
+  "addKeyScan": "QR 코드 스캔",
+  "addKeyScanDesc": "다른 화면이나 종이에서",
+  "addKeyFile": "파일 열기",
+  "addKeyFileDesc": "이 기기에 저장된 구성",
+  "addKeyCustomDesc": "구성을 직접 작성",
+  "addKeyNoKey": "아직 키가 없나요? 텔레그램에서 받기"
 }

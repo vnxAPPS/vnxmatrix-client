@@ -254,6 +254,21 @@ else
   summary "- шестерёнка настроек не нашлась"
 fi
 
+# --- Меню ключа: плюс на главной ------------------------------------------
+summary ""
+summary "### Меню ключа"
+if tap_label 'Add a key|Добавить ключ'; then
+  sleep 3
+  adb exec-out screencap -p > "$OUT/07-add-key.png" 2>/dev/null
+  dark_shot 07b-add-key-dark.png
+  summary "- меню «Добавить ключ» открыто"
+  adb shell input keyevent KEYCODE_BACK > /dev/null 2>&1
+  sleep 2
+else
+  echo "::warning::Стенд не нашёл плюс «Добавить ключ» на главной."
+  summary "- плюс «Добавить ключ» не нашёлся"
+fi
+
 adb shell ps -A -o PID,NAME > "$OUT/ps.txt" 2>&1
 adb shell dumpsys activity services "$PKG" > "$OUT/services.txt" 2>&1
 adb logcat -d -v time > "$OUT/logcat.txt" 2>&1

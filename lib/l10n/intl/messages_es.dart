@@ -313,6 +313,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "addFromClipboard": MessageLookupByLibrary.simpleMessage(
       "Añadir desde el portapapeles",
     ),
+    "addKeyBody": MessageLookupByLibrary.simpleMessage(
+      "Copia el enlace de la clave en el bot y pégalo aquí, o escanea su código QR.",
+    ),
+    "addKeyCustomDesc": MessageLookupByLibrary.simpleMessage(
+      "Escribir la configuración tú mismo",
+    ),
+    "addKeyFile": MessageLookupByLibrary.simpleMessage("Abrir un archivo"),
+    "addKeyFileDesc": MessageLookupByLibrary.simpleMessage(
+      "Una configuración guardada en este dispositivo",
+    ),
+    "addKeyLinkHint": MessageLookupByLibrary.simpleMessage(
+      "o escribe el enlace",
+    ),
+    "addKeyNoKey": MessageLookupByLibrary.simpleMessage(
+      "¿Aún no tienes clave? Consíguela en Telegram",
+    ),
+    "addKeyPaste": MessageLookupByLibrary.simpleMessage("Pegar la clave"),
+    "addKeyScan": MessageLookupByLibrary.simpleMessage("Escanear un código QR"),
+    "addKeyScanDesc": MessageLookupByLibrary.simpleMessage(
+      "Desde otra pantalla o un papel",
+    ),
+    "addKeyTitle": MessageLookupByLibrary.simpleMessage("Añadir una clave"),
     "addNodes": MessageLookupByLibrary.simpleMessage("Añadir nodos"),
     "addOverrideEntry": MessageLookupByLibrary.simpleMessage(
       "Añadir entrada de sobrescritura",

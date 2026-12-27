@@ -20,6 +20,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import 'look.dart';
+import 'rows.dart';
 
 /// The phone's settings, opened by the gear on the home, in the home's own
 /// look: what a person needs on top (language, theme, apps through the VPN,
@@ -50,7 +51,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
     );
     return [
       for (final item in tools) ...[
-        _Row(
+        HomeRow(
           key: Key('settings-tool-${item.label.name}'),
           look: look,
           glyph: item.glyph,
@@ -58,7 +59,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
           onTap: () => _open(item.builder(context)),
         ),
         if (item.label == PageLabel.resources && controller.isNotEmpty)
-          _Row(
+          HomeRow(
             look: look,
             glyph: AppGlyphs.zashboard,
             title: 'Zashboard',
@@ -69,7 +70,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
             ),
           ),
       ],
-      _Row(
+      HomeRow(
         key: const Key('settings-general'),
         look: look,
         glyph: AppGlyphs.settings,
@@ -77,7 +78,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
         onTap: () => _open(const GeneralView()),
       ),
       if (!simple) ...[
-        _Row(
+        HomeRow(
           key: const Key('settings-advanced'),
           look: look,
           glyph: AppGlyphs.code,
@@ -85,14 +86,14 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
           subtitle: appLocalizations.advancedConfigDesc,
           onTap: () => _open(const AdvancedConfigView()),
         ),
-        _Row(
+        HomeRow(
           key: const Key('settings-resources'),
           look: look,
           glyph: AppGlyphs.customize,
           title: appLocalizations.customProfileResources,
           onTap: () => _open(const CustomResourcesView()),
         ),
-        _Row(
+        HomeRow(
           key: const Key('settings-backup'),
           look: look,
           glyph: AppGlyphs.cloudSync,
@@ -100,7 +101,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
           onTap: () => _open(const BackupAndRestore()),
         ),
       ],
-      _Row(
+      HomeRow(
         key: const Key('settings-theme-more'),
         look: look,
         glyph: AppGlyphs.palette,
@@ -108,7 +109,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
         onTap: () => _open(const ThemeView()),
       ),
       if (developerMode && !simple)
-        _Row(
+        HomeRow(
           look: look,
           glyph: AppGlyphs.cpu,
           title: appLocalizations.developerMode,
@@ -145,7 +146,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
                 look: look,
                 title: appLocalizations.settingsConnection,
                 children: [
-                  _Row(
+                  HomeRow(
                     key: const Key('settings-access'),
                     look: look,
                     glyph: AppGlyphs.appsList,
@@ -159,7 +160,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
               look: look,
               title: appLocalizations.settingsKeyAndHelp,
               children: [
-                _Row(
+                HomeRow(
                   key: const Key('settings-telegram'),
                   look: look,
                   glyph: AppGlyphs.send,
@@ -179,7 +180,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
               look: look,
               title: appLocalizations.settingsAboutSection,
               children: [
-                _Row(
+                HomeRow(
                   key: const Key('settings-about'),
                   look: look,
                   glyph: AppGlyphs.info,
@@ -187,7 +188,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
                   onTap: () => _open(const AboutView()),
                 ),
                 if (!simple)
-                  _Row(
+                  HomeRow(
                     key: const Key('settings-disclaimer'),
                     look: look,
                     glyph: AppGlyphs.gavel,
@@ -196,10 +197,10 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
                   ),
               ],
             ),
-            _Card(
+            HomeCard(
               look: look,
               children: [
-                _Row(
+                HomeRow(
                   key: const Key('settings-experienced'),
                   look: look,
                   glyph: AppGlyphs.wrench,
@@ -324,151 +325,9 @@ class _Section extends StatelessWidget {
                 .copyWith(color: look.muted, letterSpacing: 1.4),
           ),
         ),
-        _Card(look: look, children: children),
+        HomeCard(look: look, children: children),
         const SizedBox(height: 20),
       ],
-    );
-  }
-}
-
-/// A surface card with a hairline, as the subscription card on the home.
-class _Card extends StatelessWidget {
-  const _Card({required this.look, required this.children});
-
-  final HomeLook look;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return DecoratedBox(
-      decoration: ShapeDecoration(
-        color: look.card,
-        shape: RoundedSuperellipseBorder(
-          borderRadius: AppRadius.all(22),
-          side: BorderSide(color: look.edge),
-        ),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(6),
-        child: Column(children: children),
-      ),
-    );
-  }
-}
-
-/// The glyph in a small square with a green hairline, as a server's code.
-class _GlyphTag extends StatelessWidget {
-  const _GlyphTag({required this.look, required this.glyph});
-
-  final HomeLook look;
-  final Glyph glyph;
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 36,
-      height: 36,
-      alignment: Alignment.center,
-      decoration: ShapeDecoration(
-        shape: RoundedSuperellipseBorder(
-          borderRadius: AppRadius.all(11),
-          side: BorderSide(color: look.accent.withValues(alpha: 0.25)),
-        ),
-      ),
-      child: GlyphIcon(glyph, size: 18, color: look.icon),
-    );
-  }
-}
-
-class _Row extends StatelessWidget {
-  const _Row({
-    super.key,
-    required this.look,
-    required this.glyph,
-    required this.title,
-    this.subtitle,
-    this.value,
-    this.trailing,
-    this.external = false,
-    required this.onTap,
-  });
-
-  final HomeLook look;
-  final Glyph glyph;
-  final String title;
-  final String? subtitle;
-
-  /// The current choice, on the right.
-  final String? value;
-  final Widget? trailing;
-
-  /// Opens outside the app: an arrow out instead of a chevron.
-  final bool external;
-  final VoidCallback? onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      type: MaterialType.transparency,
-      child: InkWell(
-        customBorder: AppShape.all(16),
-        mouseCursor: clickableCursor,
-        onTap: onTap,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-          child: Row(
-            children: [
-              _GlyphTag(look: look, glyph: glyph),
-              const SizedBox(width: 12),
-              Expanded(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      title,
-                      style: AppTextStyle.subheadline
-                          .of(context)
-                          .toBrandBold
-                          .copyWith(color: look.text),
-                    ),
-                    if (subtitle != null)
-                      Text(
-                        subtitle!,
-                        style: AppTextStyle.footnote
-                            .of(context)
-                            .toBrandMedium
-                            .copyWith(color: look.muted),
-                      ),
-                  ],
-                ),
-              ),
-              if (value != null) ...[
-                const SizedBox(width: 8),
-                Flexible(
-                  child: Text(
-                    value!,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: AppTextStyle.footnote
-                        .of(context, emphasized: true)
-                        .toBrand
-                        .copyWith(color: look.accent),
-                  ),
-                ),
-              ],
-              const SizedBox(width: 6),
-              trailing ??
-                  GlyphIcon(
-                    external
-                        ? AppGlyphs.openExternal
-                        : AppGlyphs.chevronForward,
-                    size: 18,
-                    color: look.muted,
-                  ),
-            ],
-          ),
-        ),
-      ),
     );
   }
 }
@@ -486,7 +345,7 @@ class _LanguageRow extends ConsumerWidget {
     );
     String name(Locale? locale) =>
         locale == null ? appLocalizations.defaultText : locale.label;
-    return _Row(
+    return HomeRow(
       key: const Key('settings-language'),
       look: look,
       glyph: AppGlyphs.language,
@@ -571,7 +430,7 @@ class _ThemeModeRow extends ConsumerWidget {
         children: [
           Row(
             children: [
-              _GlyphTag(look: look, glyph: AppGlyphs.sun),
+              HomeGlyphTag(look: look, glyph: AppGlyphs.sun),
               const SizedBox(width: 12),
               Text(
                 appLocalizations.theme,

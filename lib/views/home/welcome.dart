@@ -2,11 +2,12 @@ import 'dart:async';
 
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
-import 'package:fl_clash/views/profiles/add.dart';
 import 'package:fl_clash/widgets/widgets.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import 'add_key.dart';
 import 'look.dart';
 import 'neon_button.dart';
 
@@ -171,13 +172,13 @@ class VnxWelcome extends StatelessWidget {
                 ),
               ),
               const SizedBox(height: 10),
-              AddProfileMenu(
-                builder: (open) => SizedBox(
+              Consumer(
+                builder: (context, ref, _) => SizedBox(
                   width: double.infinity,
                   height: 54,
                   child: OutlinedButton.icon(
                     key: const Key('welcome-have-key'),
-                    onPressed: open,
+                    onPressed: () => unawaited(showAddKeySheet(context, ref)),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: look.accent,
                       backgroundColor: look.dark

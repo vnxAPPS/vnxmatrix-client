@@ -9001,6 +9001,96 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Add a key`
+  String get addKeyTitle {
+    return Intl.message('Add a key', name: 'addKeyTitle', desc: '', args: []);
+  }
+
+  /// `Copy the key link in the bot and paste it here, or scan its QR code.`
+  String get addKeyBody {
+    return Intl.message(
+      'Copy the key link in the bot and paste it here, or scan its QR code.',
+      name: 'addKeyBody',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Paste the key`
+  String get addKeyPaste {
+    return Intl.message(
+      'Paste the key',
+      name: 'addKeyPaste',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `or type the link`
+  String get addKeyLinkHint {
+    return Intl.message(
+      'or type the link',
+      name: 'addKeyLinkHint',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan a QR code`
+  String get addKeyScan {
+    return Intl.message(
+      'Scan a QR code',
+      name: 'addKeyScan',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `From another screen or a printout`
+  String get addKeyScanDesc {
+    return Intl.message(
+      'From another screen or a printout',
+      name: 'addKeyScanDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Open a file`
+  String get addKeyFile {
+    return Intl.message('Open a file', name: 'addKeyFile', desc: '', args: []);
+  }
+
+  /// `A config saved on this device`
+  String get addKeyFileDesc {
+    return Intl.message(
+      'A config saved on this device',
+      name: 'addKeyFileDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Write the config yourself`
+  String get addKeyCustomDesc {
+    return Intl.message(
+      'Write the config yourself',
+      name: 'addKeyCustomDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `No key yet? Get one in Telegram`
+  String get addKeyNoKey {
+    return Intl.message(
+      'No key yet? Get one in Telegram',
+      name: 'addKeyNoKey',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

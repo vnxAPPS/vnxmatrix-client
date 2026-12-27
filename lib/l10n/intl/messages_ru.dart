@@ -311,6 +311,28 @@ class MessageLookup extends MessageLookupByLibrary {
     "addFromClipboard": MessageLookupByLibrary.simpleMessage(
       "Добавить из буфера",
     ),
+    "addKeyBody": MessageLookupByLibrary.simpleMessage(
+      "Скопируйте ссылку на ключ в боте и вставьте её сюда или отсканируйте QR-код.",
+    ),
+    "addKeyCustomDesc": MessageLookupByLibrary.simpleMessage(
+      "Написать конфигурацию самому",
+    ),
+    "addKeyFile": MessageLookupByLibrary.simpleMessage("Открыть файл"),
+    "addKeyFileDesc": MessageLookupByLibrary.simpleMessage(
+      "Конфигурация, сохранённая на устройстве",
+    ),
+    "addKeyLinkHint": MessageLookupByLibrary.simpleMessage(
+      "или введите ссылку",
+    ),
+    "addKeyNoKey": MessageLookupByLibrary.simpleMessage(
+      "Ещё нет ключа? Получите в Telegram",
+    ),
+    "addKeyPaste": MessageLookupByLibrary.simpleMessage("Вставить ключ"),
+    "addKeyScan": MessageLookupByLibrary.simpleMessage("Сканировать QR-код"),
+    "addKeyScanDesc": MessageLookupByLibrary.simpleMessage(
+      "С другого экрана или с бумаги",
+    ),
+    "addKeyTitle": MessageLookupByLibrary.simpleMessage("Добавить ключ"),
     "addNodes": MessageLookupByLibrary.simpleMessage("Добавить узлы"),
     "addOverrideEntry": MessageLookupByLibrary.simpleMessage(
       "Добавить параметр",

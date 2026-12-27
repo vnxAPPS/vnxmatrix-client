@@ -1062,5 +1062,15 @@
   "settingsAboutSection": "关于应用",
   "settingsExperienced": "高级用户",
   "settingsExperiencedDesc": "网络、DNS、规则、备份等",
-  "settingsColorsAndFonts": "颜色与字体"
+  "settingsColorsAndFonts": "颜色与字体",
+  "addKeyTitle": "添加密钥",
+  "addKeyBody": "在机器人中复制密钥链接并粘贴到这里，或扫描它的二维码。",
+  "addKeyPaste": "粘贴密钥",
+  "addKeyLinkHint": "或输入链接",
+  "addKeyScan": "扫描二维码",
+  "addKeyScanDesc": "来自其他屏幕或纸张",
+  "addKeyFile": "打开文件",
+  "addKeyFileDesc": "保存在此设备上的配置",
+  "addKeyCustomDesc": "自己编写配置",
+  "addKeyNoKey": "还没有密钥？在 Telegram 获取"
 }

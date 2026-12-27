@@ -1062,5 +1062,15 @@
   "settingsAboutSection": "About the app",
   "settingsExperienced": "For experienced users",
   "settingsExperiencedDesc": "Network, DNS, rules, backup and more",
-  "settingsColorsAndFonts": "Colours and fonts"
+  "settingsColorsAndFonts": "Colours and fonts",
+  "addKeyTitle": "Add a key",
+  "addKeyBody": "Copy the key link in the bot and paste it here, or scan its QR code.",
+  "addKeyPaste": "Paste the key",
+  "addKeyLinkHint": "or type the link",
+  "addKeyScan": "Scan a QR code",
+  "addKeyScanDesc": "From another screen or a printout",
+  "addKeyFile": "Open a file",
+  "addKeyFileDesc": "A config saved on this device",
+  "addKeyCustomDesc": "Write the config yourself",
+  "addKeyNoKey": "No key yet? Get one in Telegram"
 }

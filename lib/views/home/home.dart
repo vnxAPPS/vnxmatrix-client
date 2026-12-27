@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:fl_clash/common/common.dart';
@@ -7,13 +8,13 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/dashboard/widgets/proxy_groups.dart'
     show showProxiesSheet;
-import 'package:fl_clash/views/profiles/add.dart';
 import 'package:fl_clash/views/profiles/profiles.dart';
 import 'package:fl_clash/views/proxies/card.dart' show selectGroupProxy;
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'add_key.dart';
 import 'look.dart';
 import 'matrix_rain.dart';
 import 'neon_button.dart';
@@ -257,13 +258,13 @@ class _TopBar extends StatelessWidget {
             ),
           ],
           const Spacer(),
-          AddProfileMenu(
-            builder: (open) => _SquareButton(
+          Consumer(
+            builder: (context, ref, _) => _SquareButton(
               key: const Key('home-add'),
               look: look,
-              tooltip: appLocalizations.addProfile,
+              tooltip: appLocalizations.addKeyTitle,
               glyph: AppGlyphs.add,
-              onPressed: open,
+              onPressed: () => unawaited(showAddKeySheet(context, ref)),
             ),
           ),
           const SizedBox(width: 8),
