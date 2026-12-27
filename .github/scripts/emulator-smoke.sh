@@ -40,6 +40,24 @@ if ! adb install -r -g "$APK" > "$OUT/install.txt" 2>&1; then
 fi
 summary "- установка: ок"
 
+# Эмулятор после загрузки ещё минуту-другую дозапускает систему: окно
+# приложения пересоздаётся, а «Pixel Launcher isn't responding» закрывает
+# экран, и стенд жмёт мимо (так упали два прогона подряд). Системные окна
+# «не отвечает» прячем — падения самого приложения стенд и так ищет в
+# logcat (FATAL EXCEPTION, ANR in …) — и ждём, пока главный экран
+# Android встанет и система затихнет.
+adb shell settings put global hide_error_dialogs 1 > /dev/null 2>&1 || true
+for _ in $(seq 1 30); do
+  adb shell dumpsys activity activities 2>/dev/null | grep -q 'ResumedActivity.*launcher' && break
+  sleep 2
+done
+for _ in $(seq 1 30); do
+  load=$(adb shell cat /proc/loadavg 2>/dev/null | cut -d' ' -f1)
+  python3 -c "import sys; sys.exit(0 if float(sys.argv[1] or 99) < 4 else 1)" "${load:-99}" 2>/dev/null && break
+  sleep 3
+done
+summary "- система затихла: нагрузка ${load:-?}"
+
 adb logcat -c
 adb shell am start -W -n "$PKG/com.follow.clashx.MainActivity" > "$OUT/start.txt" 2>&1
 sleep 15
@@ -50,28 +68,49 @@ adb exec-out screencap -p > "$OUT/01-start.png" 2>/dev/null
 # совпадение подписи: иначе стенд жмёт в абзац «By tapping “I agree”…»
 # вместо самой кнопки (так и было в первом прогоне).
 tap_label() {
-  adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || return 1
-  adb shell cat /sdcard/ui.xml > "$OUT/ui.xml" 2>/dev/null || return 1
-  local xy
-  xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
+  local xy try
+  for try in 1 2 3; do
+    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || return 1
+    adb shell cat /sdcard/ui.xml > "$OUT/ui.xml" 2>/dev/null || return 1
+    xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
 import re, sys
 xml, pattern = open(sys.argv[1], encoding="utf-8", errors="replace").read(), sys.argv[2]
 label = re.compile(rf"(?:{pattern})")
-for node in re.findall(r"<node [^>]*>", xml):
-    attrs = dict(re.findall(r'([\w-]+)="([^"]*)"', node))
+nodes = [dict(re.findall(r'([\w-]+)="([^"]*)"', n)) for n in re.findall(r"<node [^>]*>", xml)]
+def center(attrs):
+    x1, y1, x2, y2 = map(int, re.findall(r"\d+", attrs["bounds"]))
+    return f"{(x1 + x2) // 2} {(y1 + y2) // 2}"
+# Окно системы «… isn't responding» поверх приложения: сначала «Wait».
+if re.search(r"isn(?:'|&apos;)t responding|не отвечает", xml):
+    for attrs in nodes:
+        if attrs.get("text", "").strip() in ("Wait", "Подождать"):
+            print("ANR", center(attrs))
+            sys.exit()
+for attrs in nodes:
     if attrs.get("clickable") != "true" or attrs.get("enabled") == "false":
         continue
     names = [attrs.get("text", ""), attrs.get("content-desc", "")]
     if any(label.fullmatch(n.strip()) for n in names if n):
-        x1, y1, x2, y2 = map(int, re.findall(r"\d+", attrs["bounds"]))
-        print((x1 + x2) // 2, (y1 + y2) // 2)
+        print(center(attrs))
         break
 PY
 )
-  [ -n "$xy" ] || return 1
-  # shellcheck disable=SC2086
-  adb shell input tap $xy
-  return 0
+    case "$xy" in
+      ANR*)
+        # shellcheck disable=SC2086
+        adb shell input tap ${xy#ANR }
+        summary "- закрыто системное окно «не отвечает» (Wait)"
+        sleep 3
+        ;;
+      "") return 1 ;;
+      *)
+        # shellcheck disable=SC2086
+        adb shell input tap $xy
+        return 0
+        ;;
+    esac
+  done
+  return 1
 }
 
 for attempt in 1 2 3; do
