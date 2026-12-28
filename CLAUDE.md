@@ -100,7 +100,8 @@ GitHub для форка по умолчанию подставляет базо
 - `.github/workflows/android-release.yaml` — AAB для Play, APK для ручной
   раздачи и дымовой тест на эмуляторе с logcat и скриншотами в артефактах.
 - `.github/workflows/build.yaml` апстрима: у нас работают только его проверки
-  (тесты Dart, Go-ядро, Rust, Android unit, пробная сборка Windows/macOS/Linux)
+  (тесты Dart, Go-ядро, Rust, Android unit, пробная сборка Windows и Linux;
+  macOS — только у апстрима: машин macOS на GitHub не хватает)
   — на каждую отправку рабочих веток, на машинах GitHub вместо Blacksmith-машин
   апстрима. Задачи выпуска (`build`, `upload`, AUR, уведомления) остаются только
   у апстрима: они подписали бы APK нашим ключом и опубликовали релиз. При

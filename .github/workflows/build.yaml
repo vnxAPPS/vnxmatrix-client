@@ -129,20 +129,17 @@ jobs:
   desktop:
     name: Desktop ${{ matrix.platform }}
     if: (github.repository == 'flclashx/FlClashX' || github.repository == 'vnxAPPS/vnxmatrix-client') && (github.event_name == 'workflow_dispatch' || !github.event.repository.private) && !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
-    runs-on: ${{ github.repository == 'flclashx/FlClashX' && matrix.os || matrix.github-os }}
+    runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        include:
-          - platform: linux
-            os: blacksmith-4vcpu-ubuntu-2404
-            github-os: ubuntu-24.04
-          - platform: windows
-            os: blacksmith-4vcpu-windows-2025
-            github-os: windows-2025
-          - platform: macos
-            os: blacksmith-6vcpu-macos-26
-            github-os: macos-26
+        # vnxMATRIX: у нас — машины GitHub и без macOS: их машин macOS-26 на
+        # GitHub не хватает, задача отменялась, так и не начавшись, а версии
+        # для Mac у нас нет. У апстрима список прежний.
+        include: >-
+          ${{ fromJSON(github.repository == 'flclashx/FlClashX'
+          && '[{"platform":"linux","os":"blacksmith-4vcpu-ubuntu-2404"},{"platform":"windows","os":"blacksmith-4vcpu-windows-2025"},{"platform":"macos","os":"blacksmith-6vcpu-macos-26"}]'
+          || '[{"platform":"linux","os":"ubuntu-24.04"},{"platform":"windows","os":"windows-2025"}]') }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
