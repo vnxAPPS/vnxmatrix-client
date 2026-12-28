@@ -217,19 +217,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m90(days) => "サブスクリプションはあと ${days} 日で終了します";
 
-  static String m91(value) => "ピーク ${value}";
+  static String m91(used) => "${used} · 無制限";
 
-  static String m92(value) => "累計 ${value}";
+  static String m92(used, total) => "${used} / ${total}";
 
-  static String m93(transport) => "${transport} リクエストヘッダー";
+  static String m93(date) => "${date} まで";
 
-  static String m94(label) => "${label}はURLである必要があります";
+  static String m94(value) => "ピーク ${value}";
 
-  static String m95(appName) => "${appName} の VPN 接続が許可されませんでした";
+  static String m95(value) => "累計 ${value}";
 
-  static String m96(count) => "${count} 年前";
+  static String m96(transport) => "${transport} リクエストヘッダー";
 
-  static String m97(count) => "${count} 年前";
+  static String m97(label) => "${label}はURLである必要があります";
+
+  static String m98(appName) => "${appName} の VPN 接続が許可されませんでした";
+
+  static String m99(count) => "${count} 年前";
+
+  static String m100(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1657,6 +1663,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("スタイル"),
     "submit": MessageLookupByLibrary.simpleMessage("送信"),
+    "subscriptionDelete": MessageLookupByLibrary.simpleMessage("キーを削除"),
+    "subscriptionDetails": MessageLookupByLibrary.simpleMessage("サブスクリプションの詳細"),
+    "subscriptionEnded": MessageLookupByLibrary.simpleMessage("終了しました"),
+    "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
+      "Telegram で更新すると、キーがまた使えます",
+    ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage(
       "サブスクリプションは終了しました",
     ),
@@ -1667,9 +1679,27 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionExpiresToday": MessageLookupByLibrary.simpleMessage(
       "サブスクリプションは今日で終了します",
     ),
+    "subscriptionHelp": MessageLookupByLibrary.simpleMessage("ヘルプ"),
     "subscriptionInfo": MessageLookupByLibrary.simpleMessage("サブスクリプション情報"),
+    "subscriptionKey": MessageLookupByLibrary.simpleMessage("キー"),
+    "subscriptionLeft": MessageLookupByLibrary.simpleMessage("残り"),
+    "subscriptionQr": MessageLookupByLibrary.simpleMessage("QR コードを表示"),
+    "subscriptionQrDesc": MessageLookupByLibrary.simpleMessage("別のデバイスにキーを追加"),
+    "subscriptionQrTip": MessageLookupByLibrary.simpleMessage(
+      "別のデバイスの vnxMATRIX で読み取ってください。他人に見せないでください。読み取った人は誰でもあなたのキーを使えます。",
+    ),
+    "subscriptionRenew": MessageLookupByLibrary.simpleMessage("Telegram で更新"),
+    "subscriptionSync": MessageLookupByLibrary.simpleMessage("キーを更新"),
+    "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage("最新のサーバーと期限"),
+    "subscriptionSynced": MessageLookupByLibrary.simpleMessage("キーを更新しました"),
+    "subscriptionTrafficNoLimit": m91,
+    "subscriptionTrafficOf": m92,
+    "subscriptionUntil": m93,
     "subscriptionUpdated": MessageLookupByLibrary.simpleMessage(
       "サブスクリプションを更新しました",
+    ),
+    "subscriptionWebPage": MessageLookupByLibrary.simpleMessage(
+      "サブスクリプションのページ",
     ),
     "sudoPasswordTitle": MessageLookupByLibrary.simpleMessage("sudo のパスワードを入力"),
     "support": MessageLookupByLibrary.simpleMessage("サポート"),
@@ -1712,11 +1742,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "totalUpload": MessageLookupByLibrary.simpleMessage("アップロード量"),
     "tproxyPort": MessageLookupByLibrary.simpleMessage("TProxyポート"),
     "traffic": MessageLookupByLibrary.simpleMessage("通信量"),
-    "trafficPeak": m91,
-    "trafficTotal": m92,
+    "trafficPeak": m94,
+    "trafficTotal": m95,
     "trafficUsage": MessageLookupByLibrary.simpleMessage("トラフィック統計"),
     "transport": MessageLookupByLibrary.simpleMessage("トランスポート"),
-    "transportHeaders": m93,
+    "transportHeaders": m96,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN の権限を取得できなかったため、オフにしました。",
@@ -1811,7 +1841,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("アップロード"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("アップロード帯域幅"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m94,
+    "urlTip": m97,
     "useHosts": MessageLookupByLibrary.simpleMessage("Hostsを使用"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("システムのHostsを使用"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("使用済みトラフィック"),
@@ -1836,7 +1866,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN は VpnService でシステムの全トラフィックを自動的にルーティングします。",
     ),
-    "vpnPermissionNotGranted": m95,
+    "vpnPermissionNotGranted": m98,
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "このデバイスでは管理者によって VPN が制限されています",
     ),
@@ -1857,8 +1887,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "システムに書き込むを有効にするとシステムクロックも設定します。Android では無視されます。",
     ),
-    "yearsAgo": m96,
-    "yearsAgoShort": m97,
+    "yearsAgo": m99,
+    "yearsAgoShort": m100,
     "yes": MessageLookupByLibrary.simpleMessage("はい"),
     "zhCN": MessageLookupByLibrary.simpleMessage("簡体字中国語"),
   };

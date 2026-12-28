@@ -1,8 +1,11 @@
+import 'dart:math' as math;
+
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'look.dart';
+import 'neon_button.dart';
 
 /// A surface card with a hairline, as the subscription card on the home.
 class HomeCard extends StatelessWidget {
@@ -202,6 +205,234 @@ class HomeSheet extends StatelessWidget {
           Flexible(child: child),
         ],
       ),
+    );
+  }
+}
+
+/// Back in a small square, like the home's buttons, and the page's name.
+class HomeHeader extends StatelessWidget {
+  const HomeHeader({
+    super.key,
+    required this.look,
+    required this.title,
+    required this.backKey,
+  });
+
+  final HomeLook look;
+  final String title;
+
+  /// For tests and the emulator stand, which press back by it.
+  final Key backKey;
+
+  @override
+  Widget build(BuildContext context) {
+    return SizedBox(
+      height: 44,
+      child: Row(
+        children: [
+          IconButton(
+            key: backKey,
+            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
+            onPressed: () => Navigator.of(context).maybePop(),
+            style: IconButton.styleFrom(
+              fixedSize: const Size.square(44),
+              minimumSize: const Size.square(44),
+              foregroundColor: look.icon,
+              backgroundColor: look.dark
+                  ? BrandColors.surface.withValues(alpha: 0.8)
+                  : look.card,
+              shape: RoundedSuperellipseBorder(
+                borderRadius: AppRadius.all(14),
+                side: BorderSide(
+                  color: look.dark
+                      ? BrandColors.neon.withValues(alpha: 0.2)
+                      : look.edge,
+                ),
+              ),
+            ),
+            icon: GlyphIcon(
+              AppGlyphs.backFor(Theme.of(context).platform),
+              size: 20,
+            ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Text(
+              title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: AppTextStyle.title2
+                  .of(context)
+                  .toBrandHeavy
+                  .copyWith(color: look.text),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// A quiet caption in capitals over a card of rows.
+class HomeSection extends StatelessWidget {
+  const HomeSection({
+    super.key,
+    required this.look,
+    required this.title,
+    required this.children,
+  });
+
+  final HomeLook look;
+  final String title;
+  final List<Widget> children;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.only(left: 6, bottom: 8),
+          child: Text(
+            title.toUpperCase(),
+            style: AppTextStyle.caption1
+                .of(context, emphasized: true)
+                .toJetBrainsMono
+                .copyWith(color: look.muted, letterSpacing: 1.4),
+          ),
+        ),
+        HomeCard(look: look, children: children),
+        const SizedBox(height: 20),
+      ],
+    );
+  }
+}
+
+/// How much of the subscription's traffic is used: a thin neon line, amber
+/// near the end.
+class HomeUsageBar extends StatelessWidget {
+  const HomeUsageBar({
+    super.key,
+    required this.usage,
+    required this.lit,
+    required this.look,
+    this.height = 4,
+  });
+
+  final double usage;
+  final bool lit;
+  final HomeLook look;
+  final double height;
+
+  @override
+  Widget build(BuildContext context) {
+    final fill = usage >= 0.9
+        ? NeonConnectButton.amber
+        : lit
+        ? look.accent
+        : look.muted;
+    return SizedBox(
+      height: height,
+      child: DecoratedBox(
+        decoration: ShapeDecoration(
+          color: look.text.withValues(alpha: 0.08),
+          shape: AppShape.full,
+        ),
+        child: Align(
+          alignment: AlignmentDirectional.centerStart,
+          child: FractionallySizedBox(
+            widthFactor: math.max(usage, 0.02),
+            heightFactor: 1,
+            child: DecoratedBox(
+              decoration: ShapeDecoration(
+                color: fill,
+                shape: AppShape.full,
+                shadows: [
+                  if (lit)
+                    BoxShadow(
+                      color: fill.withValues(alpha: 0.6),
+                      blurRadius: 6,
+                    ),
+                ],
+              ),
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+/// The servers of the current subscription: its first selector group, which
+/// in a panel's subscription is the list of servers.
+
+/// A card that is one row until it is tapped, then folds open to [rows]:
+/// what most people never need stays out of the way.
+class HomeFoldedCard extends StatefulWidget {
+  const HomeFoldedCard({
+    super.key,
+    required this.look,
+    required this.rowKey,
+    required this.glyph,
+    required this.title,
+    this.subtitle,
+    required this.rows,
+  });
+
+  final HomeLook look;
+
+  /// The heading row's, which is what a tap or a test finds.
+  final Key rowKey;
+  final Glyph glyph;
+  final String title;
+  final String? subtitle;
+
+  /// Built only while open.
+  final List<Widget> Function() rows;
+
+  @override
+  State<HomeFoldedCard> createState() => _HomeFoldedCardState();
+}
+
+class _HomeFoldedCardState extends State<HomeFoldedCard> {
+  var _open = false;
+
+  @override
+  Widget build(BuildContext context) {
+    final look = widget.look;
+    return HomeCard(
+      look: look,
+      children: [
+        HomeRow(
+          key: widget.rowKey,
+          look: look,
+          glyph: widget.glyph,
+          title: widget.title,
+          subtitle: widget.subtitle,
+          trailing: AnimatedRotation(
+            turns: _open ? 0.5 : 0,
+            duration: context.motionDuration(const Duration(milliseconds: 200)),
+            child: GlyphIcon(
+              AppGlyphs.chevronDown,
+              size: 18,
+              color: look.muted,
+            ),
+          ),
+          onTap: () => setState(() => _open = !_open),
+        ),
+        AnimatedSize(
+          duration: context.motionDuration(const Duration(milliseconds: 220)),
+          alignment: Alignment.topCenter,
+          child: _open
+              ? Column(
+                  children: [
+                    Divider(height: 9, color: look.edge),
+                    ...widget.rows(),
+                  ],
+                )
+              : const SizedBox(width: double.infinity),
+        ),
+      ],
     );
   }
 }

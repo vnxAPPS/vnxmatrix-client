@@ -205,6 +205,56 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('DIRECT and REJECT are not offered as servers', (tester) async {
+      Group group({required String now}) => Group(
+        type: GroupType.Selector,
+        name: 'Servers',
+        hidden: false,
+        now: now,
+        all: const [
+          Proxy(name: 'DIRECT', type: 'Direct'),
+          Proxy(name: 'REJECT', type: 'Reject'),
+          Proxy(name: '🇫🇮 Helsinki', type: 'Vless'),
+        ],
+      );
+      setUp_(
+        profiles: [_profile(1, 'vnxMATRIX')],
+        groups: [group(now: '🇫🇮 Helsinki')],
+      );
+      await pump(tester, const VnxHomeView());
+      expect(find.text('Helsinki'), findsOneWidget);
+      expect(find.text('DIRECT'), findsNothing);
+      expect(find.text('REJECT'), findsNothing);
+
+      // Chosen, it stays in sight: that is why nothing is protected.
+      container.read(groupsProvider.notifier).value = indexGroupMembers([
+        group(now: 'DIRECT'),
+      ]);
+      await tester.pump();
+      expect(find.text('DIRECT'), findsWidgets);
+      expect(find.text('REJECT'), findsNothing);
+    });
+
+    testWidgets('the fold arrow is on the left of the name', (tester) async {
+      setUp_(
+        profiles: [_profile(1, 'vnxMATRIX')],
+        groups: [
+          _group('Servers', ['🇳🇱 Amsterdam'], now: '🇳🇱 Amsterdam'),
+        ],
+      );
+      await pump(tester, const VnxHomeView());
+      final arrow = find.byKey(const Key('subscription-fold-1'));
+      expect(
+        tester.getCenter(arrow).dx,
+        lessThan(tester.getCenter(find.text('vnxMATRIX').last).dx),
+      );
+      expect(tester.widget<AnimatedRotation>(arrow).turns, 0);
+      await tester.tap(find.byKey(const Key('subscription-1')));
+      await tester.pumpAndSettle();
+      expect(tester.widget<AnimatedRotation>(arrow).turns, -0.25);
+      expect(find.text('Amsterdam'), findsNothing);
+    });
+
     testWidgets('a subscription shows its traffic and days left', (
       tester,
     ) async {

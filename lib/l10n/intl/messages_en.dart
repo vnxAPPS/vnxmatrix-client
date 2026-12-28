@@ -250,21 +250,27 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m90(days) =>
       "Your subscription expires in ${Intl.plural(days, one: '1 day', other: '${days} days')}";
 
-  static String m91(value) => "Peak ${value}";
+  static String m91(used) => "${used} · no limit";
 
-  static String m92(value) => "Total ${value}";
+  static String m92(used, total) => "${used} of ${total}";
 
-  static String m93(transport) => "${transport} Headers";
+  static String m93(date) => "until ${date}";
 
-  static String m94(label) => "${label} must be a URL";
+  static String m94(value) => "Peak ${value}";
 
-  static String m95(appName) =>
+  static String m95(value) => "Total ${value}";
+
+  static String m96(transport) => "${transport} Headers";
+
+  static String m97(label) => "${label} must be a URL";
+
+  static String m98(appName) =>
       "You did not allow ${appName} to connect as a VPN";
 
-  static String m96(count) =>
+  static String m99(count) =>
       "${Intl.plural(count, one: '1 year ago', other: '${count} years ago')}";
 
-  static String m97(count) => "${Intl.plural(count, other: '${count}y ago')}";
+  static String m100(count) => "${Intl.plural(count, other: '${count}y ago')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1945,6 +1951,16 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("Style"),
     "submit": MessageLookupByLibrary.simpleMessage("Submit"),
+    "subscriptionDelete": MessageLookupByLibrary.simpleMessage(
+      "Delete the key",
+    ),
+    "subscriptionDetails": MessageLookupByLibrary.simpleMessage(
+      "Subscription details",
+    ),
+    "subscriptionEnded": MessageLookupByLibrary.simpleMessage("Ended"),
+    "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
+      "Renew it in Telegram and the key works again",
+    ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage(
       "Your subscription has expired",
     ),
@@ -1955,11 +1971,35 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionExpiresToday": MessageLookupByLibrary.simpleMessage(
       "Your subscription expires today",
     ),
+    "subscriptionHelp": MessageLookupByLibrary.simpleMessage("Help"),
     "subscriptionInfo": MessageLookupByLibrary.simpleMessage(
       "Subscription info",
     ),
+    "subscriptionKey": MessageLookupByLibrary.simpleMessage("Key"),
+    "subscriptionLeft": MessageLookupByLibrary.simpleMessage("Left"),
+    "subscriptionQr": MessageLookupByLibrary.simpleMessage("Show the QR code"),
+    "subscriptionQrDesc": MessageLookupByLibrary.simpleMessage(
+      "Add the key on another device",
+    ),
+    "subscriptionQrTip": MessageLookupByLibrary.simpleMessage(
+      "Scan it in vnxMATRIX on another device. Don\'t show it to strangers: anyone who scans it can use your key.",
+    ),
+    "subscriptionRenew": MessageLookupByLibrary.simpleMessage(
+      "Renew in Telegram",
+    ),
+    "subscriptionSync": MessageLookupByLibrary.simpleMessage("Refresh the key"),
+    "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage(
+      "Fresh servers and dates",
+    ),
+    "subscriptionSynced": MessageLookupByLibrary.simpleMessage("Key refreshed"),
+    "subscriptionTrafficNoLimit": m91,
+    "subscriptionTrafficOf": m92,
+    "subscriptionUntil": m93,
     "subscriptionUpdated": MessageLookupByLibrary.simpleMessage(
       "Subscription updated",
+    ),
+    "subscriptionWebPage": MessageLookupByLibrary.simpleMessage(
+      "Subscription page",
     ),
     "sudoPasswordTitle": MessageLookupByLibrary.simpleMessage(
       "Enter your password for sudo",
@@ -2006,11 +2046,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "totalUpload": MessageLookupByLibrary.simpleMessage("Uploaded"),
     "tproxyPort": MessageLookupByLibrary.simpleMessage("TProxy port"),
     "traffic": MessageLookupByLibrary.simpleMessage("Traffic"),
-    "trafficPeak": m91,
-    "trafficTotal": m92,
+    "trafficPeak": m94,
+    "trafficTotal": m95,
     "trafficUsage": MessageLookupByLibrary.simpleMessage("Traffic usage"),
     "transport": MessageLookupByLibrary.simpleMessage("Transport"),
-    "transportHeaders": m93,
+    "transportHeaders": m96,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN could not be authorized, so it was turned off.",
@@ -2119,7 +2159,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("Upload"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("Upload bandwidth"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m94,
+    "urlTip": m97,
     "useHosts": MessageLookupByLibrary.simpleMessage("Use hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("Use system hosts"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("Used traffic"),
@@ -2144,7 +2184,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN routes all system traffic through VpnService automatically.",
     ),
-    "vpnPermissionNotGranted": m95,
+    "vpnPermissionNotGranted": m98,
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "VPN is restricted on this device by its administrator",
     ),
@@ -2175,8 +2215,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "Write to system also sets the system clock; Android ignores it.",
     ),
-    "yearsAgo": m96,
-    "yearsAgoShort": m97,
+    "yearsAgo": m99,
+    "yearsAgoShort": m100,
     "yes": MessageLookupByLibrary.simpleMessage("Yes"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Simplified Chinese"),
   };

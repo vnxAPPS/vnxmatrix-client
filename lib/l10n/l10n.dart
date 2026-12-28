@@ -9101,6 +9101,166 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Subscription details`
+  String get subscriptionDetails {
+    return Intl.message(
+      'Subscription details',
+      name: 'subscriptionDetails',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Left`
+  String get subscriptionLeft {
+    return Intl.message('Left', name: 'subscriptionLeft', desc: '', args: []);
+  }
+
+  /// `until {date}`
+  String subscriptionUntil(Object date) {
+    return Intl.message(
+      'until $date',
+      name: 'subscriptionUntil',
+      desc: '',
+      args: [date],
+    );
+  }
+
+  /// `Ended`
+  String get subscriptionEnded {
+    return Intl.message('Ended', name: 'subscriptionEnded', desc: '', args: []);
+  }
+
+  /// `Renew it in Telegram and the key works again`
+  String get subscriptionEndedDesc {
+    return Intl.message(
+      'Renew it in Telegram and the key works again',
+      name: 'subscriptionEndedDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `{used} of {total}`
+  String subscriptionTrafficOf(Object used, Object total) {
+    return Intl.message(
+      '$used of $total',
+      name: 'subscriptionTrafficOf',
+      desc: '',
+      args: [used, total],
+    );
+  }
+
+  /// `{used} · no limit`
+  String subscriptionTrafficNoLimit(Object used) {
+    return Intl.message(
+      '$used · no limit',
+      name: 'subscriptionTrafficNoLimit',
+      desc: '',
+      args: [used],
+    );
+  }
+
+  /// `Renew in Telegram`
+  String get subscriptionRenew {
+    return Intl.message(
+      'Renew in Telegram',
+      name: 'subscriptionRenew',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Key`
+  String get subscriptionKey {
+    return Intl.message('Key', name: 'subscriptionKey', desc: '', args: []);
+  }
+
+  /// `Refresh the key`
+  String get subscriptionSync {
+    return Intl.message(
+      'Refresh the key',
+      name: 'subscriptionSync',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Fresh servers and dates`
+  String get subscriptionSyncDesc {
+    return Intl.message(
+      'Fresh servers and dates',
+      name: 'subscriptionSyncDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Key refreshed`
+  String get subscriptionSynced {
+    return Intl.message(
+      'Key refreshed',
+      name: 'subscriptionSynced',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Show the QR code`
+  String get subscriptionQr {
+    return Intl.message(
+      'Show the QR code',
+      name: 'subscriptionQr',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Add the key on another device`
+  String get subscriptionQrDesc {
+    return Intl.message(
+      'Add the key on another device',
+      name: 'subscriptionQrDesc',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Scan it in vnxMATRIX on another device. Don't show it to strangers: anyone who scans it can use your key.`
+  String get subscriptionQrTip {
+    return Intl.message(
+      'Scan it in vnxMATRIX on another device. Don\'t show it to strangers: anyone who scans it can use your key.',
+      name: 'subscriptionQrTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Help`
+  String get subscriptionHelp {
+    return Intl.message('Help', name: 'subscriptionHelp', desc: '', args: []);
+  }
+
+  /// `Subscription page`
+  String get subscriptionWebPage {
+    return Intl.message(
+      'Subscription page',
+      name: 'subscriptionWebPage',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Delete the key`
+  String get subscriptionDelete {
+    return Intl.message(
+      'Delete the key',
+      name: 'subscriptionDelete',
+      desc: '',
+      args: [],
+    );
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

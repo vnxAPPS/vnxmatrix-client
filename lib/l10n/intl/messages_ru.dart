@@ -250,21 +250,27 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m90(days) =>
       "Ваша подписка истекает через ${Intl.plural(days, one: '${days} день', few: '${days} дня', many: '${days} дней', other: '${days} дня')}";
 
-  static String m91(value) => "Пик ${value}";
+  static String m91(used) => "${used} · без ограничений";
 
-  static String m92(value) => "Всего ${value}";
+  static String m92(used, total) => "${used} из ${total}";
 
-  static String m93(transport) => "Заголовки ${transport}";
+  static String m93(date) => "до ${date}";
 
-  static String m94(label) => "Значение «${label}» должно быть URL";
+  static String m94(value) => "Пик ${value}";
 
-  static String m95(appName) =>
+  static String m95(value) => "Всего ${value}";
+
+  static String m96(transport) => "Заголовки ${transport}";
+
+  static String m97(label) => "Значение «${label}» должно быть URL";
+
+  static String m98(appName) =>
       "Вы не дали ${appName} разрешение на подключение VPN";
 
-  static String m96(count) =>
+  static String m99(count) =>
       "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
 
-  static String m97(count) =>
+  static String m100(count) =>
       "${Intl.plural(count, one: '${count} г. назад', few: '${count} г. назад', many: '${count} лет назад', other: '${count} г. назад')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -2030,6 +2036,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("Стиль"),
     "submit": MessageLookupByLibrary.simpleMessage("Применить"),
+    "subscriptionDelete": MessageLookupByLibrary.simpleMessage("Удалить ключ"),
+    "subscriptionDetails": MessageLookupByLibrary.simpleMessage("О подписке"),
+    "subscriptionEnded": MessageLookupByLibrary.simpleMessage("Закончилась"),
+    "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
+      "Продлите её в Telegram, и ключ снова заработает",
+    ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage(
       "Ваша подписка истекла",
     ),
@@ -2040,11 +2052,35 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionExpiresToday": MessageLookupByLibrary.simpleMessage(
       "Ваша подписка истекает сегодня",
     ),
+    "subscriptionHelp": MessageLookupByLibrary.simpleMessage("Помощь"),
     "subscriptionInfo": MessageLookupByLibrary.simpleMessage(
       "Информация о подписке",
     ),
+    "subscriptionKey": MessageLookupByLibrary.simpleMessage("Ключ"),
+    "subscriptionLeft": MessageLookupByLibrary.simpleMessage("Осталось"),
+    "subscriptionQr": MessageLookupByLibrary.simpleMessage("Показать QR-код"),
+    "subscriptionQrDesc": MessageLookupByLibrary.simpleMessage(
+      "Добавить ключ на другое устройство",
+    ),
+    "subscriptionQrTip": MessageLookupByLibrary.simpleMessage(
+      "Отсканируйте его в vnxMATRIX на другом устройстве. Не показывайте код посторонним: с ним ваш ключ заработает у кого угодно.",
+    ),
+    "subscriptionRenew": MessageLookupByLibrary.simpleMessage(
+      "Продлить в Telegram",
+    ),
+    "subscriptionSync": MessageLookupByLibrary.simpleMessage("Обновить ключ"),
+    "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage(
+      "Свежие серверы и срок",
+    ),
+    "subscriptionSynced": MessageLookupByLibrary.simpleMessage("Ключ обновлён"),
+    "subscriptionTrafficNoLimit": m91,
+    "subscriptionTrafficOf": m92,
+    "subscriptionUntil": m93,
     "subscriptionUpdated": MessageLookupByLibrary.simpleMessage(
       "Подписка обновлена",
+    ),
+    "subscriptionWebPage": MessageLookupByLibrary.simpleMessage(
+      "Страница подписки",
     ),
     "sudoPasswordTitle": MessageLookupByLibrary.simpleMessage(
       "Введите пароль для sudo",
@@ -2101,11 +2137,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "totalUpload": MessageLookupByLibrary.simpleMessage("Отдано"),
     "tproxyPort": MessageLookupByLibrary.simpleMessage("Порт TProxy"),
     "traffic": MessageLookupByLibrary.simpleMessage("Трафик"),
-    "trafficPeak": m91,
-    "trafficTotal": m92,
+    "trafficPeak": m94,
+    "trafficTotal": m95,
     "trafficUsage": MessageLookupByLibrary.simpleMessage("Статистика трафика"),
     "transport": MessageLookupByLibrary.simpleMessage("Транспорт"),
-    "transportHeaders": m93,
+    "transportHeaders": m96,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "Не удалось получить права для TUN, поэтому он выключен.",
@@ -2216,7 +2252,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("Отдача"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("Скорость отдачи"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m94,
+    "urlTip": m97,
     "useHosts": MessageLookupByLibrary.simpleMessage("Использовать hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage(
       "Использовать системный hosts",
@@ -2245,7 +2281,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN автоматически направляет весь системный трафик через VpnService.",
     ),
-    "vpnPermissionNotGranted": m95,
+    "vpnPermissionNotGranted": m98,
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "VPN на этом устройстве ограничен администратором",
     ),
@@ -2280,8 +2316,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "«Записывать в систему» также устанавливает системные часы; Android это игнорирует.",
     ),
-    "yearsAgo": m96,
-    "yearsAgoShort": m97,
+    "yearsAgo": m99,
+    "yearsAgoShort": m100,
     "yes": MessageLookupByLibrary.simpleMessage("Да"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Упрощённый китайский"),
   };
