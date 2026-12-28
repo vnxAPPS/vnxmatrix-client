@@ -8,7 +8,6 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/dashboard/widgets/proxy_groups.dart'
     show showProxiesSheet;
-import 'package:fl_clash/views/profiles/profiles.dart';
 import 'package:fl_clash/views/proxies/card.dart' show selectGroupProxy;
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -18,7 +17,9 @@ import 'add_key.dart';
 import 'look.dart';
 import 'matrix_rain.dart';
 import 'neon_button.dart';
+import 'rows.dart';
 import 'settings.dart';
+import 'subscription.dart';
 import 'welcome.dart';
 
 /// The vnxMATRIX home on a phone, after the brand book: the mark and the
@@ -468,6 +469,13 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
     return math.max(0, expire.difference(DateTime.now()).inDays);
   }
 
+  void _openDetails() => unawaited(
+    BaseNavigator.push(
+      context,
+      VnxSubscriptionView(profileId: widget.profile.id),
+    ),
+  );
+
   void _tap(bool current) {
     if (!current) {
       ref.read(currentProfileIdProvider.notifier).value = widget.profile.id;
@@ -506,10 +514,9 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
               customBorder: AppShape.all(22),
               mouseCursor: clickableCursor,
               onTap: () => _tap(current),
-              // Долгое нажатие — управление подписками: обновить,
-              // переименовать, удалить.
-              onLongPress: () =>
-                  BaseNavigator.push(context, const ProfilesView()),
+              // Долгое нажатие — сразу подробности: продлить, обновить,
+              // удалить.
+              onLongPress: _openDetails,
               child: Padding(
                 padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
                 child: Row(
@@ -584,14 +591,23 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
           if (usage != null)
             Padding(
               padding: const EdgeInsets.fromLTRB(16, 0, 16, 12),
-              child: _UsageBar(usage: usage, lit: current, look: look),
+              child: HomeUsageBar(usage: usage, lit: current, look: look),
             ),
           AnimatedSize(
             duration: context.motionDuration(const Duration(milliseconds: 250)),
             curve: Curves.easeInOutCubic,
             alignment: Alignment.topCenter,
             child: open
-                ? _ServerList(look: look)
+                ? Column(
+                    children: [
+                      _ServerList(look: look),
+                      _DetailsLink(
+                        key: Key('subscription-details-${widget.profile.id}'),
+                        look: look,
+                        onTap: _openDetails,
+                      ),
+                    ],
+                  )
                 : const SizedBox(width: double.infinity),
           ),
         ],
@@ -600,46 +616,53 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
   }
 }
 
-/// How much of the subscription's traffic is used: a thin neon line, amber
-/// near the end.
-class _UsageBar extends StatelessWidget {
-  const _UsageBar({required this.usage, required this.lit, required this.look});
+/// The way to the subscription's own page, under its servers.
+class _DetailsLink extends StatelessWidget {
+  const _DetailsLink({super.key, required this.look, required this.onTap});
 
-  final double usage;
-  final bool lit;
   final HomeLook look;
+  final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
-    final fill = usage >= 0.9
-        ? NeonConnectButton.amber
-        : lit
-        ? look.accent
-        : look.muted;
-    return SizedBox(
-      height: 4,
-      child: DecoratedBox(
-        decoration: ShapeDecoration(
-          color: look.text.withValues(alpha: 0.08),
-          shape: AppShape.full,
-        ),
-        child: Align(
-          alignment: AlignmentDirectional.centerStart,
-          child: FractionallySizedBox(
-            widthFactor: math.max(usage, 0.02),
-            heightFactor: 1,
-            child: DecoratedBox(
-              decoration: ShapeDecoration(
-                color: fill,
-                shape: AppShape.full,
-                shadows: [
-                  if (lit)
-                    BoxShadow(
-                      color: fill.withValues(alpha: 0.6),
-                      blurRadius: 6,
-                    ),
-                ],
+    return Padding(
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          customBorder: AppShape.all(14),
+          mouseCursor: clickableCursor,
+          onTap: onTap,
+          child: Container(
+            height: 44,
+            padding: const EdgeInsets.symmetric(horizontal: 10),
+            decoration: ShapeDecoration(
+              shape: RoundedSuperellipseBorder(
+                borderRadius: AppRadius.all(14),
+                side: BorderSide(color: look.edge),
               ),
+            ),
+            child: Row(
+              children: [
+                GlyphIcon(AppGlyphs.info, size: 18, color: look.accent),
+                const SizedBox(width: 10),
+                Expanded(
+                  child: Text(
+                    context.appLocalizations.subscriptionDetails,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: AppTextStyle.subheadline
+                        .of(context)
+                        .toBrandBold
+                        .copyWith(color: look.accent),
+                  ),
+                ),
+                GlyphIcon(
+                  AppGlyphs.chevronForward,
+                  size: 18,
+                  color: look.muted,
+                ),
+              ],
             ),
           ),
         ),
@@ -648,8 +671,6 @@ class _UsageBar extends StatelessWidget {
   }
 }
 
-/// The servers of the current subscription: its first selector group, which
-/// in a panel's subscription is the list of servers.
 class _ServerList extends ConsumerWidget {
   const _ServerList({required this.look});
 

@@ -214,19 +214,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m90(days) => "您的订阅将在 ${days} 天后到期";
 
-  static String m91(value) => "峰值 ${value}";
+  static String m91(used) => "${used} · 不限量";
 
-  static String m92(value) => "累计 ${value}";
+  static String m92(used, total) => "${used} / ${total}";
 
-  static String m93(transport) => "${transport} 请求头";
+  static String m93(date) => "至 ${date}";
 
-  static String m94(label) => "${label}必须为URL";
+  static String m94(value) => "峰值 ${value}";
 
-  static String m95(appName) => "你没有允许 ${appName} 建立 VPN 连接";
+  static String m95(value) => "累计 ${value}";
 
-  static String m96(count) => "${count} 年前";
+  static String m96(transport) => "${transport} 请求头";
 
-  static String m97(count) => "${count} 年前";
+  static String m97(label) => "${label}必须为URL";
+
+  static String m98(appName) => "你没有允许 ${appName} 建立 VPN 连接";
+
+  static String m99(count) => "${count} 年前";
+
+  static String m100(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1501,14 +1507,36 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("风格"),
     "submit": MessageLookupByLibrary.simpleMessage("提交"),
+    "subscriptionDelete": MessageLookupByLibrary.simpleMessage("删除密钥"),
+    "subscriptionDetails": MessageLookupByLibrary.simpleMessage("订阅详情"),
+    "subscriptionEnded": MessageLookupByLibrary.simpleMessage("已结束"),
+    "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
+      "在 Telegram 续订后，密钥即可重新使用",
+    ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage("您的订阅已到期"),
     "subscriptionExpiresInDays": m90,
     "subscriptionExpiresSoon": MessageLookupByLibrary.simpleMessage("订阅即将到期"),
     "subscriptionExpiresToday": MessageLookupByLibrary.simpleMessage(
       "您的订阅今天到期",
     ),
+    "subscriptionHelp": MessageLookupByLibrary.simpleMessage("帮助"),
     "subscriptionInfo": MessageLookupByLibrary.simpleMessage("订阅信息"),
+    "subscriptionKey": MessageLookupByLibrary.simpleMessage("密钥"),
+    "subscriptionLeft": MessageLookupByLibrary.simpleMessage("剩余"),
+    "subscriptionQr": MessageLookupByLibrary.simpleMessage("显示二维码"),
+    "subscriptionQrDesc": MessageLookupByLibrary.simpleMessage("在另一台设备上添加密钥"),
+    "subscriptionQrTip": MessageLookupByLibrary.simpleMessage(
+      "请在另一台设备的 vnxMATRIX 中扫描。不要给陌生人看：任何扫描它的人都能使用你的密钥。",
+    ),
+    "subscriptionRenew": MessageLookupByLibrary.simpleMessage("在 Telegram 续订"),
+    "subscriptionSync": MessageLookupByLibrary.simpleMessage("刷新密钥"),
+    "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage("最新的服务器和期限"),
+    "subscriptionSynced": MessageLookupByLibrary.simpleMessage("密钥已刷新"),
+    "subscriptionTrafficNoLimit": m91,
+    "subscriptionTrafficOf": m92,
+    "subscriptionUntil": m93,
     "subscriptionUpdated": MessageLookupByLibrary.simpleMessage("订阅已更新"),
+    "subscriptionWebPage": MessageLookupByLibrary.simpleMessage("订阅页面"),
     "sudoPasswordTitle": MessageLookupByLibrary.simpleMessage("输入 sudo 密码"),
     "support": MessageLookupByLibrary.simpleMessage("支持"),
     "suspended": MessageLookupByLibrary.simpleMessage("挂起中…"),
@@ -1548,11 +1576,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "totalUpload": MessageLookupByLibrary.simpleMessage("上传总量"),
     "tproxyPort": MessageLookupByLibrary.simpleMessage("Tproxy端口"),
     "traffic": MessageLookupByLibrary.simpleMessage("流量"),
-    "trafficPeak": m91,
-    "trafficTotal": m92,
+    "trafficPeak": m94,
+    "trafficTotal": m95,
     "trafficUsage": MessageLookupByLibrary.simpleMessage("流量统计"),
     "transport": MessageLookupByLibrary.simpleMessage("传输协议"),
-    "transportHeaders": m93,
+    "transportHeaders": m96,
     "tun": MessageLookupByLibrary.simpleMessage("虚拟网卡"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "虚拟网卡授权失败，已关闭。",
@@ -1629,7 +1657,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("上传"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("上行带宽"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m94,
+    "urlTip": m97,
     "useHosts": MessageLookupByLibrary.simpleMessage("使用Hosts"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("使用系统Hosts"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("已用流量"),
@@ -1652,7 +1680,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN 通过 VpnService 自动路由系统所有流量。",
     ),
-    "vpnPermissionNotGranted": m95,
+    "vpnPermissionNotGranted": m98,
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "此设备的管理员限制了 VPN",
     ),
@@ -1671,8 +1699,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "写入系统会同时设置系统时钟，Android 上不生效。",
     ),
-    "yearsAgo": m96,
-    "yearsAgoShort": m97,
+    "yearsAgo": m99,
+    "yearsAgoShort": m100,
     "yes": MessageLookupByLibrary.simpleMessage("是"),
     "zhCN": MessageLookupByLibrary.simpleMessage("中文简体"),
   };

@@ -220,19 +220,25 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m90(days) => "구독이 ${days}일 후에 만료됩니다";
 
-  static String m91(value) => "최고 ${value}";
+  static String m91(used) => "${used} · 무제한";
 
-  static String m92(value) => "합계 ${value}";
+  static String m92(used, total) => "${used} / ${total}";
 
-  static String m93(transport) => "${transport} 요청 헤더";
+  static String m93(date) => "${date}까지";
 
-  static String m94(label) => "${label}은(는) URL이어야 합니다";
+  static String m94(value) => "최고 ${value}";
 
-  static String m95(appName) => "${appName}의 VPN 연결을 허용하지 않았습니다";
+  static String m95(value) => "합계 ${value}";
 
-  static String m96(count) => "${Intl.plural(count, other: '${count}년 전')}";
+  static String m96(transport) => "${transport} 요청 헤더";
 
-  static String m97(count) => "${Intl.plural(count, other: '${count}년 전')}";
+  static String m97(label) => "${label}은(는) URL이어야 합니다";
+
+  static String m98(appName) => "${appName}의 VPN 연결을 허용하지 않았습니다";
+
+  static String m99(count) => "${Intl.plural(count, other: '${count}년 전')}";
+
+  static String m100(count) => "${Intl.plural(count, other: '${count}년 전')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -1623,6 +1629,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("스타일"),
     "submit": MessageLookupByLibrary.simpleMessage("제출"),
+    "subscriptionDelete": MessageLookupByLibrary.simpleMessage("키 삭제"),
+    "subscriptionDetails": MessageLookupByLibrary.simpleMessage("구독 상세"),
+    "subscriptionEnded": MessageLookupByLibrary.simpleMessage("종료됨"),
+    "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
+      "텔레그램에서 연장하면 키를 다시 쓸 수 있어요",
+    ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage("구독이 만료되었습니다"),
     "subscriptionExpiresInDays": m90,
     "subscriptionExpiresSoon": MessageLookupByLibrary.simpleMessage(
@@ -1631,8 +1643,24 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionExpiresToday": MessageLookupByLibrary.simpleMessage(
       "구독이 오늘 만료됩니다",
     ),
+    "subscriptionHelp": MessageLookupByLibrary.simpleMessage("도움말"),
     "subscriptionInfo": MessageLookupByLibrary.simpleMessage("구독 정보"),
+    "subscriptionKey": MessageLookupByLibrary.simpleMessage("키"),
+    "subscriptionLeft": MessageLookupByLibrary.simpleMessage("남은 기간"),
+    "subscriptionQr": MessageLookupByLibrary.simpleMessage("QR 코드 보기"),
+    "subscriptionQrDesc": MessageLookupByLibrary.simpleMessage("다른 기기에 키 추가"),
+    "subscriptionQrTip": MessageLookupByLibrary.simpleMessage(
+      "다른 기기의 vnxMATRIX에서 스캔하세요. 다른 사람에게 보여 주지 마세요. 스캔한 사람은 누구나 키를 쓸 수 있어요.",
+    ),
+    "subscriptionRenew": MessageLookupByLibrary.simpleMessage("텔레그램에서 연장"),
+    "subscriptionSync": MessageLookupByLibrary.simpleMessage("키 새로 고침"),
+    "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage("최신 서버와 기간"),
+    "subscriptionSynced": MessageLookupByLibrary.simpleMessage("키를 새로 고쳤어요"),
+    "subscriptionTrafficNoLimit": m91,
+    "subscriptionTrafficOf": m92,
+    "subscriptionUntil": m93,
     "subscriptionUpdated": MessageLookupByLibrary.simpleMessage("구독을 업데이트했습니다"),
+    "subscriptionWebPage": MessageLookupByLibrary.simpleMessage("구독 페이지"),
     "sudoPasswordTitle": MessageLookupByLibrary.simpleMessage(
       "sudo 비밀번호를 입력하세요",
     ),
@@ -1676,11 +1704,11 @@ class MessageLookup extends MessageLookupByLibrary {
     "totalUpload": MessageLookupByLibrary.simpleMessage("업로드량"),
     "tproxyPort": MessageLookupByLibrary.simpleMessage("TProxy 포트"),
     "traffic": MessageLookupByLibrary.simpleMessage("트래픽"),
-    "trafficPeak": m91,
-    "trafficTotal": m92,
+    "trafficPeak": m94,
+    "trafficTotal": m95,
     "trafficUsage": MessageLookupByLibrary.simpleMessage("트래픽 사용량"),
     "transport": MessageLookupByLibrary.simpleMessage("전송"),
-    "transportHeaders": m93,
+    "transportHeaders": m96,
     "tun": MessageLookupByLibrary.simpleMessage("TUN"),
     "tunAuthorizationFailed": MessageLookupByLibrary.simpleMessage(
       "TUN 권한을 얻지 못해 끄기로 되돌렸습니다.",
@@ -1777,7 +1805,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "upload": MessageLookupByLibrary.simpleMessage("업로드"),
     "uploadBandwidth": MessageLookupByLibrary.simpleMessage("업로드 대역폭"),
     "url": MessageLookupByLibrary.simpleMessage("URL"),
-    "urlTip": m94,
+    "urlTip": m97,
     "useHosts": MessageLookupByLibrary.simpleMessage("hosts 사용"),
     "useSystemHosts": MessageLookupByLibrary.simpleMessage("시스템 hosts 사용"),
     "usedTraffic": MessageLookupByLibrary.simpleMessage("사용한 트래픽"),
@@ -1802,7 +1830,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN은 VpnService를 통해 모든 시스템 트래픽을 자동으로 라우팅합니다.",
     ),
-    "vpnPermissionNotGranted": m95,
+    "vpnPermissionNotGranted": m98,
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "이 기기에서는 관리자가 VPN을 제한했습니다",
     ),
@@ -1823,8 +1851,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "시스템에 기록하면 시스템 시계도 설정합니다. Android에서는 무시됩니다.",
     ),
-    "yearsAgo": m96,
-    "yearsAgoShort": m97,
+    "yearsAgo": m99,
+    "yearsAgoShort": m100,
     "yes": MessageLookupByLibrary.simpleMessage("예"),
     "zhCN": MessageLookupByLibrary.simpleMessage("중국어 간체"),
   };

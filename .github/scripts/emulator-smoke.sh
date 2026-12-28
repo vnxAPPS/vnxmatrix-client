@@ -308,6 +308,28 @@ else
   summary "- плюс «Добавить ключ» не нашёлся"
 fi
 
+# --- Подписка подробно: ссылка под серверами на карточке ------------------
+# Только смотрим: ни QR-кода, ни копирования ссылки, ни правки — ссылка
+# подписки не должна попасть ни в снимки, ни в дампы экрана.
+summary ""
+summary "### Подписка подробно"
+adb shell input swipe 160 520 160 220 400 > /dev/null 2>&1
+sleep 2
+if tap_label 'Subscription details|О подписке'; then
+  sleep 3
+  adb exec-out screencap -p > "$OUT/08-subscription.png" 2>/dev/null
+  dark_shot 08b-subscription-dark.png
+  adb shell input swipe 160 520 160 120 400 > /dev/null 2>&1
+  sleep 2
+  adb exec-out screencap -p > "$OUT/08c-subscription-more.png" 2>/dev/null
+  summary "- страница «О подписке» открыта"
+  adb shell input keyevent KEYCODE_BACK > /dev/null 2>&1
+  sleep 2
+else
+  echo "::warning::Стенд не нашёл «О подписке» на карточке подписки."
+  summary "- «О подписке» на карточке не нашлась"
+fi
+
 adb shell ps -A -o PID,NAME > "$OUT/ps.txt" 2>&1
 adb shell dumpsys activity services "$PKG" > "$OUT/services.txt" 2>&1
 adb logcat -d -v time > "$OUT/logcat.txt" 2>&1

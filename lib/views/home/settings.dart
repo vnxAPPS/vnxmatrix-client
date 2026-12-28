@@ -34,8 +34,6 @@ class VnxSettingsView extends ConsumerStatefulWidget {
 }
 
 class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
-  var _experienced = false;
-
   void _open(Widget page) => unawaited(BaseNavigator.push(context, page));
 
   List<Widget> _experiencedRows(HomeLook look, {required bool simple}) {
@@ -131,9 +129,13 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
           key: const Key('vnx-settings'),
           padding: EdgeInsets.fromLTRB(20, 8, 20, 32 + context.bottomInset),
           children: [
-            _Header(look: look, title: appLocalizations.settings),
+            HomeHeader(
+              look: look,
+              title: appLocalizations.settings,
+              backKey: const Key('settings-back'),
+            ),
             const SizedBox(height: 20),
-            _Section(
+            HomeSection(
               look: look,
               title: appLocalizations.settingsAppearance,
               children: [
@@ -142,7 +144,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
               ],
             ),
             if (system.isAndroid)
-              _Section(
+              HomeSection(
                 look: look,
                 title: appLocalizations.settingsConnection,
                 children: [
@@ -156,7 +158,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
                   ),
                 ],
               ),
-            _Section(
+            HomeSection(
               look: look,
               title: appLocalizations.settingsKeyAndHelp,
               children: [
@@ -176,7 +178,7 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
                 ),
               ],
             ),
-            _Section(
+            HomeSection(
               look: look,
               title: appLocalizations.settingsAboutSection,
               children: [
@@ -197,137 +199,17 @@ class _VnxSettingsViewState extends ConsumerState<VnxSettingsView> {
                   ),
               ],
             ),
-            HomeCard(
+            HomeFoldedCard(
               look: look,
-              children: [
-                HomeRow(
-                  key: const Key('settings-experienced'),
-                  look: look,
-                  glyph: AppGlyphs.wrench,
-                  title: appLocalizations.settingsExperienced,
-                  subtitle: appLocalizations.settingsExperiencedDesc,
-                  trailing: AnimatedRotation(
-                    turns: _experienced ? 0.5 : 0,
-                    duration: context.motionDuration(
-                      const Duration(milliseconds: 200),
-                    ),
-                    child: GlyphIcon(
-                      AppGlyphs.chevronDown,
-                      size: 18,
-                      color: look.muted,
-                    ),
-                  ),
-                  onTap: () => setState(() => _experienced = !_experienced),
-                ),
-                AnimatedSize(
-                  duration: context.motionDuration(
-                    const Duration(milliseconds: 220),
-                  ),
-                  alignment: Alignment.topCenter,
-                  child: _experienced
-                      ? Column(
-                          children: [
-                            Divider(height: 9, color: look.edge),
-                            ..._experiencedRows(look, simple: simple),
-                          ],
-                        )
-                      : const SizedBox(width: double.infinity),
-                ),
-              ],
+              rowKey: const Key('settings-experienced'),
+              glyph: AppGlyphs.wrench,
+              title: appLocalizations.settingsExperienced,
+              subtitle: appLocalizations.settingsExperiencedDesc,
+              rows: () => _experiencedRows(look, simple: simple),
             ),
           ],
         ),
       ),
-    );
-  }
-}
-
-/// Back in a small square, like the home's buttons, and the page's name.
-class _Header extends StatelessWidget {
-  const _Header({required this.look, required this.title});
-
-  final HomeLook look;
-  final String title;
-
-  @override
-  Widget build(BuildContext context) {
-    return SizedBox(
-      height: 44,
-      child: Row(
-        children: [
-          IconButton(
-            key: const Key('settings-back'),
-            tooltip: MaterialLocalizations.of(context).backButtonTooltip,
-            onPressed: () => Navigator.of(context).maybePop(),
-            style: IconButton.styleFrom(
-              fixedSize: const Size.square(44),
-              minimumSize: const Size.square(44),
-              foregroundColor: look.icon,
-              backgroundColor: look.dark
-                  ? BrandColors.surface.withValues(alpha: 0.8)
-                  : look.card,
-              shape: RoundedSuperellipseBorder(
-                borderRadius: AppRadius.all(14),
-                side: BorderSide(
-                  color: look.dark
-                      ? BrandColors.neon.withValues(alpha: 0.2)
-                      : look.edge,
-                ),
-              ),
-            ),
-            icon: GlyphIcon(
-              AppGlyphs.backFor(Theme.of(context).platform),
-              size: 20,
-            ),
-          ),
-          const SizedBox(width: 14),
-          Expanded(
-            child: Text(
-              title,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTextStyle.title2
-                  .of(context)
-                  .toBrandHeavy
-                  .copyWith(color: look.text),
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-}
-
-/// A quiet caption in capitals over a card of rows.
-class _Section extends StatelessWidget {
-  const _Section({
-    required this.look,
-    required this.title,
-    required this.children,
-  });
-
-  final HomeLook look;
-  final String title;
-  final List<Widget> children;
-
-  @override
-  Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(left: 6, bottom: 8),
-          child: Text(
-            title.toUpperCase(),
-            style: AppTextStyle.caption1
-                .of(context, emphasized: true)
-                .toJetBrainsMono
-                .copyWith(color: look.muted, letterSpacing: 1.4),
-          ),
-        ),
-        HomeCard(look: look, children: children),
-        const SizedBox(height: 20),
-      ],
     );
   }
 }
