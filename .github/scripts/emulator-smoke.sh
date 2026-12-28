@@ -59,6 +59,10 @@ done
 summary "- система затихла: нагрузка ${load:-?}"
 
 adb logcat -c
+# Журнал пишется всё время, а не только в конце: если эмулятор отключится,
+# в артефакте останется, что было перед этим.
+adb logcat -v time > "$OUT/logcat-live.txt" 2>&1 &
+LOGCAT_PID=$!
 adb shell am start -W -n "$PKG/com.follow.clashx.MainActivity" > "$OUT/start.txt" 2>&1
 sleep 15
 adb exec-out screencap -p > "$OUT/01-start.png" 2>/dev/null
@@ -70,8 +74,8 @@ adb exec-out screencap -p > "$OUT/01-start.png" 2>/dev/null
 tap_label() {
   local xy try
   for try in 1 2 3; do
-    adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || return 1
-    adb shell cat /sdcard/ui.xml > "$OUT/ui.xml" 2>/dev/null || return 1
+    timeout 60 adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1 || return 1
+    timeout 30 adb shell cat /sdcard/ui.xml > "$OUT/ui.xml" 2>/dev/null || return 1
     xy=$(python3 - "$OUT/ui.xml" "$1" <<'PY'
 import re, sys
 xml, pattern = open(sys.argv[1], encoding="utf-8", errors="replace").read(), sys.argv[2]
@@ -313,8 +317,10 @@ fi
 # подписки не должна попасть ни в снимки, ни в дампы экрана.
 summary ""
 summary "### Подписка подробно"
+timeout 30 adb exec-out screencap -p > "$OUT/08a-home.png" 2>/dev/null
 adb shell input swipe 160 520 160 220 400 > /dev/null 2>&1
 sleep 2
+timeout 30 adb exec-out screencap -p > "$OUT/08a-home-scrolled.png" 2>/dev/null
 if tap_label 'Subscription details|О подписке'; then
   sleep 3
   adb exec-out screencap -p > "$OUT/08-subscription.png" 2>/dev/null
@@ -330,9 +336,27 @@ else
   summary "- «О подписке» на карточке не нашлась"
 fi
 
-adb shell ps -A -o PID,NAME > "$OUT/ps.txt" 2>&1
-adb shell dumpsys activity services "$PKG" > "$OUT/services.txt" 2>&1
-adb logcat -d -v time > "$OUT/logcat.txt" 2>&1
+# Эмулятор раннера иногда отключается посреди проверки («device offline»),
+# и `adb logcat` тогда ждёт его вечно — задача висела до таймаута. Теперь
+# стенд говорит об этом прямо и не ждёт.
+if [ "$(timeout 10 adb get-state 2>/dev/null)" != device ]; then
+  kill "$LOGCAT_PID" 2>/dev/null || true
+  echo "::error::Эмулятор отключился посреди проверки (adb: device offline). Это сбой машины CI, а не приложения: перезапустите задачу."
+  summary ""
+  summary "### Эмулятор отключился"
+  summary "- adb потерял устройство; снимки и дамп экрана до этого — в артефакте"
+  scrub
+  # Последнее, что успело попасть в журнал: падения и нехватка памяти.
+  last=$(grep -nE "FATAL EXCEPTION|Fatal signal|ANR in|lowmemorykiller|Out of memory|am_kill|beginning of crash" "$OUT/logcat-live.txt" | tail -15)
+  summary '```'
+  summary "${last:-(в журнале ни падений, ни нехватки памяти)}"
+  summary '```'
+  exit 1
+fi
+timeout 60 adb shell ps -A -o PID,NAME > "$OUT/ps.txt" 2>&1
+timeout 60 adb shell dumpsys activity services "$PKG" > "$OUT/services.txt" 2>&1
+timeout 120 adb logcat -d -v time > "$OUT/logcat.txt" 2>&1
+kill "$LOGCAT_PID" 2>/dev/null || true
 scrub
 
 summary ""
