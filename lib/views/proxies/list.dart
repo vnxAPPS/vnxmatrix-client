@@ -9,6 +9,7 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'built_in.dart';
 import 'card.dart';
 import 'common.dart';
 
@@ -58,10 +59,11 @@ class _ProxiesListViewState extends ConsumerState<ProxiesListView> {
 
   GroupOffsets _getGroupOffsets() {
     final state = ref.read(proxiesListStateProvider);
+    final groups = withoutBuiltInOutboundsIn(state.groups);
     final offsets = <double>[];
     final rowExtent = getRowExtent(state.proxyCardType);
     final columnOffsets = List.filled(_groupColumns, 0.0);
-    for (final (index, group) in state.groups.indexed) {
+    for (final (index, group) in groups.indexed) {
       final column = index % _groupColumns;
       offsets.add(columnOffsets[column]);
       columnOffsets[column] += listHeaderHeight + _gap;
@@ -70,7 +72,7 @@ class _ProxiesListViewState extends ConsumerState<ProxiesListView> {
         columnOffsets[column] += _rowsExtent(rowCount, rowExtent);
       }
     }
-    return GroupOffsets(state.groups, offsets);
+    return GroupOffsets(groups, offsets);
   }
 
   double _getGroupOffset(String groupName) {
@@ -138,8 +140,9 @@ class _ProxiesListViewState extends ConsumerState<ProxiesListView> {
     final appLocalizations = context.appLocalizations;
     return Consumer(
       builder: (_, ref, _) {
-        final groups = ref.watch(
-          proxiesListStateProvider.select((state) => state.groups),
+        // vnxMATRIX: DIRECT and REJECT are not servers.
+        final groups = withoutBuiltInOutboundsIn(
+          ref.watch(proxiesListStateProvider.select((state) => state.groups)),
         );
         final cardType = ref.watch(
           proxiesListStateProvider.select((state) => state.proxyCardType),

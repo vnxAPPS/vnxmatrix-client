@@ -9,6 +9,7 @@ import 'package:fl_clash/widgets/widgets.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'built_in.dart';
 import 'card.dart';
 import 'common.dart';
 import 'group_tabs.dart';
@@ -118,7 +119,9 @@ class ProxiesTabViewState extends ConsumerState<ProxiesTabView>
   }
 
   Group? _getGroup(int? index) {
-    final groups = ref.read(proxiesTabStateProvider).groups;
+    final groups = withoutBuiltInOutboundsIn(
+      ref.read(proxiesTabStateProvider).groups,
+    );
     if (index == null || index < 0 || index >= groups.length) {
       return null;
     }
@@ -168,8 +171,10 @@ class ProxiesTabViewState extends ConsumerState<ProxiesTabView>
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
     ref.watch(themeSettingProvider.select((state) => state.textScale));
-    final groups = ref.watch(
-      proxiesTabStateProvider.select((state) => state.groups),
+    // vnxMATRIX: DIRECT and REJECT are not servers. Only a group's members
+    // drop out, so the tabs keep the controller's count.
+    final groups = withoutBuiltInOutboundsIn(
+      ref.watch(proxiesTabStateProvider.select((state) => state.groups)),
     );
     final cardType = ref.watch(
       proxiesTabStateProvider.select((state) => state.proxyCardType),
@@ -334,9 +339,10 @@ class _ProxiesOneGroupViewState extends ConsumerState<ProxiesOneGroupView> {
   Widget build(BuildContext context) {
     final appLocalizations = context.appLocalizations;
     ref.watch(themeSettingProvider.select((state) => state.textScale));
-    final group = ref
-        .watch(proxiesTabStateProvider.select((state) => state.groups))
-        .panelServerGroup(
+    final group =
+        withoutBuiltInOutboundsIn(
+          ref.watch(proxiesTabStateProvider.select((state) => state.groups)),
+        ).panelServerGroup(
           ref.watch(
             currentProfileProvider.select(
               (profile) => profile?.headers.serverGroup,

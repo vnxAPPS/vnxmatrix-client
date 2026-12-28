@@ -8,6 +8,7 @@ import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/dashboard/widgets/proxy_groups.dart'
     show showProxiesSheet;
+import 'package:fl_clash/views/proxies/built_in.dart';
 import 'package:fl_clash/views/proxies/card.dart' show selectGroupProxy;
 import 'package:fl_clash/widgets/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -684,23 +685,6 @@ class _DetailsLink extends StatelessWidget {
   }
 }
 
-/// Mihomo's own outbounds, which a panel's template may list among the
-/// servers: DIRECT sends traffic past the VPN, REJECT drops it. No VPN app
-/// shows them as servers, so the home leaves them out, unless one is the
-/// choice, so a person sees why nothing is protected.
-const _builtInOutboundTypes = {
-  'direct',
-  'reject',
-  'rejectdrop',
-  'pass',
-  'compatible',
-  'dns',
-};
-
-@visibleForTesting
-bool isBuiltInOutbound(Proxy proxy) =>
-    _builtInOutboundTypes.contains(proxy.type.toLowerCase());
-
 class _ServerList extends ConsumerWidget {
   const _ServerList({required this.look});
 
@@ -726,14 +710,16 @@ class _ServerList extends ConsumerWidget {
       padding: const EdgeInsets.fromLTRB(8, 0, 8, 8),
       child: Column(
         children: [
-          for (final proxy in group.all)
-            if (!isBuiltInOutbound(proxy) || proxy.name == selected)
-              _ServerRow(
-                look: look,
-                group: group,
-                proxy: proxy,
-                selected: proxy.name == selected,
-              ),
+          for (final proxy in withoutBuiltInOutbounds(
+            group,
+            selected: selected,
+          ).all)
+            _ServerRow(
+              look: look,
+              group: group,
+              proxy: proxy,
+              selected: proxy.name == selected,
+            ),
           if (groups.length > 1)
             TextButton(
               key: const Key('home-all-servers'),
