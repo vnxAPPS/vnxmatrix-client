@@ -518,9 +518,28 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
               // удалить.
               onLongPress: _openDetails,
               child: Padding(
-                padding: const EdgeInsets.fromLTRB(14, 14, 12, 14),
+                padding: const EdgeInsets.fromLTRB(8, 14, 14, 14),
                 child: Row(
                   children: [
+                    // На левом краю, как у Happ: вправо — свёрнуто, вниз —
+                    // серверы открыты.
+                    AnimatedRotation(
+                      key: Key('subscription-fold-${widget.profile.id}'),
+                      turns: open
+                          ? 0
+                          : Directionality.of(context) == TextDirection.rtl
+                          ? 0.25
+                          : -0.25,
+                      duration: context.motionDuration(
+                        const Duration(milliseconds: 250),
+                      ),
+                      child: GlyphIcon(
+                        AppGlyphs.chevronDown,
+                        color: current ? look.accent : look.muted,
+                        size: 18,
+                      ),
+                    ),
+                    const SizedBox(width: 6),
                     _Tag(
                       look: look,
                       lit: current,
@@ -571,18 +590,6 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
                             ),
                       ),
                     ],
-                    const SizedBox(width: 4),
-                    AnimatedRotation(
-                      turns: open ? 0.5 : 0,
-                      duration: context.motionDuration(
-                        const Duration(milliseconds: 250),
-                      ),
-                      child: GlyphIcon(
-                        AppGlyphs.chevronDown,
-                        color: look.muted,
-                        size: 18,
-                      ),
-                    ),
                   ],
                 ),
               ),
@@ -671,6 +678,23 @@ class _DetailsLink extends StatelessWidget {
   }
 }
 
+/// Mihomo's own outbounds, which a panel's template may list among the
+/// servers: DIRECT sends traffic past the VPN, REJECT drops it. No VPN app
+/// shows them as servers, so the home leaves them out, unless one is the
+/// choice, so a person sees why nothing is protected.
+const _builtInOutboundTypes = {
+  'direct',
+  'reject',
+  'rejectdrop',
+  'pass',
+  'compatible',
+  'dns',
+};
+
+@visibleForTesting
+bool isBuiltInOutbound(Proxy proxy) =>
+    _builtInOutboundTypes.contains(proxy.type.toLowerCase());
+
 class _ServerList extends ConsumerWidget {
   const _ServerList({required this.look});
 
@@ -697,12 +721,13 @@ class _ServerList extends ConsumerWidget {
       child: Column(
         children: [
           for (final proxy in group.all)
-            _ServerRow(
-              look: look,
-              group: group,
-              proxy: proxy,
-              selected: proxy.name == selected,
-            ),
+            if (!isBuiltInOutbound(proxy) || proxy.name == selected)
+              _ServerRow(
+                look: look,
+                group: group,
+                proxy: proxy,
+                selected: proxy.name == selected,
+              ),
           if (groups.length > 1)
             TextButton(
               key: const Key('home-all-servers'),
