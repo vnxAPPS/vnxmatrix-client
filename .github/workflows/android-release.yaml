@@ -31,7 +31,12 @@ on:
     # claude/vnxmatrix-rebrand-v2-* — рабочие ветки: проверка, что конвейер
     # жив; без секретов допускается debug-ключ (артефакт помечается DEBUGKEY).
     branches: ["release/**", "claude/vnxmatrix-rebrand-v2-*"]
-    paths-ignore: ["docs/**", "**/*.md"]
+    # Проверки апстрима (build.yaml) и чистка запусков APK не меняют.
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - ".github/workflows/build.yaml"
+      - ".github/workflows/clean-actions.yaml"
 
 concurrency:
   group: android-release-${{ github.ref }}

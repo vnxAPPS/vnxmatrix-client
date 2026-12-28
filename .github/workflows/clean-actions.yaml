@@ -18,9 +18,10 @@ permissions:
 
 jobs:
   clean:
-    # vnxMATRIX: только у апстрима — у форка нет его Blacksmith-машин.
-    if: github.repository == 'flclashx/FlClashX'
-    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
+    # vnxMATRIX: и у нас — на машине GitHub вместо Blacksmith-машины апстрима.
+    # По расписанию GitHub запускает её только с main.
+    if: github.repository == 'flclashx/FlClashX' || github.repository == 'vnxAPPS/vnxmatrix-client'
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
     steps:
       - name: Delete old workflow runs
         env:

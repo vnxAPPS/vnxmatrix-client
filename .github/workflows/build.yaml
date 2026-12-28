@@ -4,6 +4,10 @@ on:
   push:
     tags:
       - 'v*'
+    # vnxMATRIX: проверки апстрима — на каждую отправку рабочих веток, на
+    # обычных машинах GitHub (у открытого репозитория они бесплатны).
+    branches: ["release/**", "claude/vnxmatrix-rebrand-v2-*"]
+    paths-ignore: ["docs/**", "**/*.md"]
   workflow_dispatch:
 
 concurrency:
@@ -27,13 +31,14 @@ jobs:
     name: Dart
     # A private copy pays for its Actions minutes, so it runs the checks only when
     # started by hand.
-    # vnxMATRIX: только у апстрима — его Blacksmith-машин у форка нет, задачи
-    # висели бы в очереди. Наша сборка — android-release.yaml.
-    if: &checks github.repository == 'flclashx/FlClashX' && (github.event_name == 'workflow_dispatch' || !github.event.repository.private)
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    # vnxMATRIX: и у нас — на машинах GitHub вместо Blacksmith-машин апстрима.
+    # Выпуск (build, upload и дальше) остаётся только у апстрима: он подписал бы
+    # APK нашим ключом и опубликовал релиз. Наш APK — android-release.yaml.
+    if: &checks (github.repository == 'flclashx/FlClashX' || github.repository == 'vnxAPPS/vnxmatrix-client') && (github.event_name == 'workflow_dispatch' || !github.event.repository.private)
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
     steps:
       - name: Checkout
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -99,10 +104,10 @@ jobs:
   plugins:
     name: Plugins
     if: *checks
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
     steps:
       - name: Checkout
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v5
 
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
@@ -123,18 +128,21 @@ jobs:
 
   desktop:
     name: Desktop ${{ matrix.platform }}
-    if: github.repository == 'flclashx/FlClashX' && (github.event_name == 'workflow_dispatch' || !github.event.repository.private) && !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
-    runs-on: ${{ matrix.os }}
+    if: (github.repository == 'flclashx/FlClashX' || github.repository == 'vnxAPPS/vnxmatrix-client') && (github.event_name == 'workflow_dispatch' || !github.event.repository.private) && !(github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && matrix.os || matrix.github-os }}
     strategy:
       fail-fast: false
       matrix:
         include:
           - platform: linux
             os: blacksmith-4vcpu-ubuntu-2404
+            github-os: ubuntu-24.04
           - platform: windows
             os: blacksmith-4vcpu-windows-2025
+            github-os: windows-2025
           - platform: macos
             os: blacksmith-6vcpu-macos-26
+            github-os: macos-26
     steps:
       - name: Checkout
         uses: actions/checkout@v5
@@ -190,10 +198,10 @@ jobs:
   go:
     name: Go core
     if: *checks
-    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
     steps:
       - name: Checkout
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v5
 
       - name: Setup Go
         uses: actions/setup-go@v6
@@ -231,10 +239,10 @@ jobs:
   android:
     name: Android unit tests
     if: *checks
-    runs-on: blacksmith-4vcpu-ubuntu-2404
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && 'blacksmith-4vcpu-ubuntu-2404' || 'ubuntu-24.04' }}
     steps:
       - name: Checkout
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v5
 
       - name: Setup Go
         uses: actions/setup-go@v6
@@ -295,10 +303,10 @@ jobs:
   rust:
     name: Rust
     if: *checks
-    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && 'blacksmith-4vcpu-ubuntu-2404-arm' || 'ubuntu-24.04-arm' }}
     steps:
       - name: Checkout
-        uses: useblacksmith/checkout@v1
+        uses: actions/checkout@v5
 
       - name: Setup Rust cache
         uses: Swatinem/rust-cache@v2
@@ -321,7 +329,7 @@ jobs:
   windows-helper-test:
     name: Windows helper test
     if: *checks
-    runs-on: blacksmith-4vcpu-windows-2025
+    runs-on: ${{ github.repository == 'flclashx/FlClashX' && 'blacksmith-4vcpu-windows-2025' || 'windows-2025' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v5
