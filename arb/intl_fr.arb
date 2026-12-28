@@ -1091,5 +1091,15 @@
   "subscriptionQrTip": "Scannez-le dans vnxMATRIX sur un autre appareil. Ne le montrez pas à des inconnus : quiconque le scanne peut utiliser votre clé.",
   "subscriptionHelp": "Aide",
   "subscriptionWebPage": "Page de l'abonnement",
-  "subscriptionDelete": "Supprimer la clé"
+  "subscriptionDelete": "Supprimer la clé",
+  "subscriptionTrafficEnded": "Trafic épuisé",
+  "subscriptionEndedTip": "Renouvelez-le sur Telegram et la clé fonctionnera à nouveau. Déjà renouvelé ? Actualisez la clé.",
+  "subscriptionTrafficEndedTip": "Tout le trafic de l'abonnement est utilisé. Renouvelez-le sur Telegram et la clé fonctionnera à nouveau. Déjà renouvelé ? Actualisez la clé.",
+  "subscriptionConnectAnyway": "Se connecter quand même",
+  "vpnPermissionTitle": "Autorisez le VPN",
+  "vpnPermissionTip": "Sans cela, {appName} ne peut pas activer la protection. Touchez Autoriser, puis OK dans la fenêtre d'Android.",
+  "vpnPermissionAllow": "Autoriser",
+  "notNow": "Pas maintenant",
+  "subscriptionEndedTitle": "Abonnement terminé",
+  "gotIt": "Compris"
 }

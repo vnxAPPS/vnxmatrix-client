@@ -233,9 +233,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m98(appName) => "${appName} の VPN 接続が許可されませんでした";
 
-  static String m99(count) => "${count} 年前";
+  static String m99(appName) =>
+      "許可がないと、${appName} は保護をオンにできません。「許可」をタップし、Android の画面で「OK」をタップしてください。";
 
   static String m100(count) => "${count} 年前";
+
+  static String m101(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -754,6 +757,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "追加ルール設定へ移動",
     ),
     "goToConfigureScript": MessageLookupByLibrary.simpleMessage("スクリプト設定へ移動"),
+    "gotIt": MessageLookupByLibrary.simpleMessage("OK"),
     "grid": MessageLookupByLibrary.simpleMessage("グリッド"),
     "groupCount": m32,
     "groupCountUnit": MessageLookupByLibrary.simpleMessage("個"),
@@ -1095,6 +1099,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "この外部リソースはテキストファイルではありません",
     ),
     "none": MessageLookupByLibrary.simpleMessage("なし"),
+    "notNow": MessageLookupByLibrary.simpleMessage("今はしない"),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "現在のプロキシグループは選択できません",
     ),
@@ -1663,11 +1668,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("スタイル"),
     "submit": MessageLookupByLibrary.simpleMessage("送信"),
+    "subscriptionConnectAnyway": MessageLookupByLibrary.simpleMessage("このまま接続"),
     "subscriptionDelete": MessageLookupByLibrary.simpleMessage("キーを削除"),
     "subscriptionDetails": MessageLookupByLibrary.simpleMessage("サブスクリプションの詳細"),
     "subscriptionEnded": MessageLookupByLibrary.simpleMessage("終了しました"),
     "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
       "Telegram で更新すると、キーがまた使えます",
+    ),
+    "subscriptionEndedTip": MessageLookupByLibrary.simpleMessage(
+      "Telegram で更新すると、キーがまた使えます。更新済みなら、キーを更新してください。",
+    ),
+    "subscriptionEndedTitle": MessageLookupByLibrary.simpleMessage(
+      "サブスクリプションが終了しました",
     ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage(
       "サブスクリプションは終了しました",
@@ -1692,6 +1704,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionSync": MessageLookupByLibrary.simpleMessage("キーを更新"),
     "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage("最新のサーバーと期限"),
     "subscriptionSynced": MessageLookupByLibrary.simpleMessage("キーを更新しました"),
+    "subscriptionTrafficEnded": MessageLookupByLibrary.simpleMessage(
+      "通信量を使い切りました",
+    ),
+    "subscriptionTrafficEndedTip": MessageLookupByLibrary.simpleMessage(
+      "サブスクリプションの通信量をすべて使いました。Telegram で更新すると、キーがまた使えます。更新済みなら、キーを更新してください。",
+    ),
     "subscriptionTrafficNoLimit": m91,
     "subscriptionTrafficOf": m92,
     "subscriptionUntil": m93,
@@ -1866,7 +1884,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN は VpnService でシステムの全トラフィックを自動的にルーティングします。",
     ),
+    "vpnPermissionAllow": MessageLookupByLibrary.simpleMessage("許可"),
     "vpnPermissionNotGranted": m98,
+    "vpnPermissionTip": m99,
+    "vpnPermissionTitle": MessageLookupByLibrary.simpleMessage("VPN を許可してください"),
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "このデバイスでは管理者によって VPN が制限されています",
     ),
@@ -1887,8 +1908,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "システムに書き込むを有効にするとシステムクロックも設定します。Android では無視されます。",
     ),
-    "yearsAgo": m99,
-    "yearsAgoShort": m100,
+    "yearsAgo": m100,
+    "yearsAgoShort": m101,
     "yes": MessageLookupByLibrary.simpleMessage("はい"),
     "zhCN": MessageLookupByLibrary.simpleMessage("簡体字中国語"),
   };

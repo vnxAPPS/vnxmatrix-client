@@ -230,9 +230,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m98(appName) => "你没有允许 ${appName} 建立 VPN 连接";
 
-  static String m99(count) => "${count} 年前";
+  static String m99(appName) =>
+      "没有此权限，${appName} 无法开启保护。点按“允许”，然后在 Android 窗口中点按“确定”。";
 
   static String m100(count) => "${count} 年前";
+
+  static String m101(count) => "${count} 年前";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -693,6 +696,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goDownload": MessageLookupByLibrary.simpleMessage("前往下载"),
     "goToConfigureAddedRules": MessageLookupByLibrary.simpleMessage("前往配置附加规则"),
     "goToConfigureScript": MessageLookupByLibrary.simpleMessage("前往配置脚本"),
+    "gotIt": MessageLookupByLibrary.simpleMessage("知道了"),
     "grid": MessageLookupByLibrary.simpleMessage("网格"),
     "groupCount": m32,
     "groupCountUnit": MessageLookupByLibrary.simpleMessage("个"),
@@ -1002,6 +1006,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "nodes": MessageLookupByLibrary.simpleMessage("节点"),
     "nonTextProviderFile": MessageLookupByLibrary.simpleMessage("该外部资源不是文本文件"),
     "none": MessageLookupByLibrary.simpleMessage("无"),
+    "notNow": MessageLookupByLibrary.simpleMessage("以后再说"),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage("当前代理组无法选中"),
     "ntpInterval": MessageLookupByLibrary.simpleMessage("同步间隔（分钟）"),
     "ntpStatusDesc": MessageLookupByLibrary.simpleMessage(
@@ -1512,12 +1517,17 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("风格"),
     "submit": MessageLookupByLibrary.simpleMessage("提交"),
+    "subscriptionConnectAnyway": MessageLookupByLibrary.simpleMessage("仍然连接"),
     "subscriptionDelete": MessageLookupByLibrary.simpleMessage("删除密钥"),
     "subscriptionDetails": MessageLookupByLibrary.simpleMessage("订阅详情"),
     "subscriptionEnded": MessageLookupByLibrary.simpleMessage("已结束"),
     "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
       "在 Telegram 续订后，密钥即可重新使用",
     ),
+    "subscriptionEndedTip": MessageLookupByLibrary.simpleMessage(
+      "在 Telegram 续订后，密钥即可重新使用。已经续订？请刷新密钥。",
+    ),
+    "subscriptionEndedTitle": MessageLookupByLibrary.simpleMessage("订阅已到期"),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage("您的订阅已到期"),
     "subscriptionExpiresInDays": m90,
     "subscriptionExpiresSoon": MessageLookupByLibrary.simpleMessage("订阅即将到期"),
@@ -1537,6 +1547,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionSync": MessageLookupByLibrary.simpleMessage("刷新密钥"),
     "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage("最新的服务器和期限"),
     "subscriptionSynced": MessageLookupByLibrary.simpleMessage("密钥已刷新"),
+    "subscriptionTrafficEnded": MessageLookupByLibrary.simpleMessage("流量已用完"),
+    "subscriptionTrafficEndedTip": MessageLookupByLibrary.simpleMessage(
+      "订阅的流量已全部用完。在 Telegram 续订后，密钥即可重新使用。已经续订？请刷新密钥。",
+    ),
     "subscriptionTrafficNoLimit": m91,
     "subscriptionTrafficOf": m92,
     "subscriptionUntil": m93,
@@ -1685,7 +1699,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN 通过 VpnService 自动路由系统所有流量。",
     ),
+    "vpnPermissionAllow": MessageLookupByLibrary.simpleMessage("允许"),
     "vpnPermissionNotGranted": m98,
+    "vpnPermissionTip": m99,
+    "vpnPermissionTitle": MessageLookupByLibrary.simpleMessage("请允许 VPN"),
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "此设备的管理员限制了 VPN",
     ),
@@ -1704,8 +1721,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "写入系统会同时设置系统时钟，Android 上不生效。",
     ),
-    "yearsAgo": m99,
-    "yearsAgoShort": m100,
+    "yearsAgo": m100,
+    "yearsAgoShort": m101,
     "yes": MessageLookupByLibrary.simpleMessage("是"),
     "zhCN": MessageLookupByLibrary.simpleMessage("中文简体"),
   };

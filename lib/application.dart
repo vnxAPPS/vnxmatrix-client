@@ -49,7 +49,10 @@ Widget buildManagerStack({
       : AndroidManager(child: TileManager(child: state));
   return AppEnvManager(
     child: LocaleManager(
-      child: StatusManager(child: ThemeManager(child: platformState)),
+      // vnxMATRIX: alerts and notices in the brand's look.
+      child: BrandSurfaces(
+        child: StatusManager(child: ThemeManager(child: platformState)),
+      ),
     ),
   );
 }

@@ -83,6 +83,8 @@ class Dialogs {
       title: title,
       dismissible: dismissible,
       cancelable: false,
+      // vnxMATRIX: a message is acknowledged, not confirmed.
+      confirmText: currentAppLocalizations.gotIt,
     );
   }
 

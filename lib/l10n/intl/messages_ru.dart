@@ -267,10 +267,13 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m98(appName) =>
       "Вы не дали ${appName} разрешение на подключение VPN";
 
-  static String m99(count) =>
-      "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
+  static String m99(appName) =>
+      "Без него ${appName} не сможет включить защиту. Нажмите «Разрешить», а потом «OK» в окне Android.";
 
   static String m100(count) =>
+      "${Intl.plural(count, one: '${count} год назад', few: '${count} года назад', many: '${count} лет назад', other: '${count} года назад')}";
+
+  static String m101(count) =>
       "${Intl.plural(count, one: '${count} г. назад', few: '${count} г. назад', many: '${count} лет назад', other: '${count} г. назад')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -934,6 +937,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goToConfigureScript": MessageLookupByLibrary.simpleMessage(
       "Перейти к настройке скрипта",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Понятно"),
     "grid": MessageLookupByLibrary.simpleMessage("Сетка"),
     "groupCount": m32,
     "groupCountUnit": MessageLookupByLibrary.simpleMessage("групп"),
@@ -1344,6 +1348,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Этот внешний ресурс не является текстовым файлом",
     ),
     "none": MessageLookupByLibrary.simpleMessage("Нет"),
+    "notNow": MessageLookupByLibrary.simpleMessage("Не сейчас"),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "В этой группе прокси нельзя выбрать вручную",
     ),
@@ -2036,11 +2041,20 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("Стиль"),
     "submit": MessageLookupByLibrary.simpleMessage("Применить"),
+    "subscriptionConnectAnyway": MessageLookupByLibrary.simpleMessage(
+      "Всё равно подключить",
+    ),
     "subscriptionDelete": MessageLookupByLibrary.simpleMessage("Удалить ключ"),
     "subscriptionDetails": MessageLookupByLibrary.simpleMessage("О подписке"),
     "subscriptionEnded": MessageLookupByLibrary.simpleMessage("Закончилась"),
     "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
       "Продлите её в Telegram, и ключ снова заработает",
+    ),
+    "subscriptionEndedTip": MessageLookupByLibrary.simpleMessage(
+      "Продлите её в Telegram, и ключ снова заработает. Уже продлили — обновите ключ.",
+    ),
+    "subscriptionEndedTitle": MessageLookupByLibrary.simpleMessage(
+      "Подписка закончилась",
     ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage(
       "Ваша подписка истекла",
@@ -2073,6 +2087,12 @@ class MessageLookup extends MessageLookupByLibrary {
       "Свежие серверы и срок",
     ),
     "subscriptionSynced": MessageLookupByLibrary.simpleMessage("Ключ обновлён"),
+    "subscriptionTrafficEnded": MessageLookupByLibrary.simpleMessage(
+      "Трафик закончился",
+    ),
+    "subscriptionTrafficEndedTip": MessageLookupByLibrary.simpleMessage(
+      "Весь трафик подписки израсходован. Продлите её в Telegram, и ключ снова заработает. Уже продлили — обновите ключ.",
+    ),
     "subscriptionTrafficNoLimit": m91,
     "subscriptionTrafficOf": m92,
     "subscriptionUntil": m93,
@@ -2281,7 +2301,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN автоматически направляет весь системный трафик через VpnService.",
     ),
+    "vpnPermissionAllow": MessageLookupByLibrary.simpleMessage("Разрешить"),
     "vpnPermissionNotGranted": m98,
+    "vpnPermissionTip": m99,
+    "vpnPermissionTitle": MessageLookupByLibrary.simpleMessage(
+      "Нужно разрешение на VPN",
+    ),
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "VPN на этом устройстве ограничен администратором",
     ),
@@ -2316,8 +2341,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "«Записывать в систему» также устанавливает системные часы; Android это игнорирует.",
     ),
-    "yearsAgo": m99,
-    "yearsAgoShort": m100,
+    "yearsAgo": m100,
+    "yearsAgoShort": m101,
     "yes": MessageLookupByLibrary.simpleMessage("Да"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Упрощённый китайский"),
   };

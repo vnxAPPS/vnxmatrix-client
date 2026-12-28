@@ -689,7 +689,8 @@ void main() {
 
     expect(tip, findsOneWidget);
     expect(file.readAsStringSync(), 'payload:\n  - old\n');
-    await tester.tap(find.text(currentAppLocalizations.confirm));
+    // vnxMATRIX: a message is acknowledged with OK, not confirmed.
+    await tester.tap(find.text(currentAppLocalizations.gotIt));
     await pumpTransitions(tester);
     expect(find.byType(EditorPage), findsOneWidget);
     await tester.pump(const Duration(milliseconds: 700));
@@ -809,7 +810,8 @@ void main() {
     await pumpUntil(tester, find.text('invalid payload'));
 
     expect(find.text('invalid payload'), findsOneWidget);
-    await tester.tap(find.text(currentAppLocalizations.confirm));
+    // vnxMATRIX: a message is acknowledged with OK, not confirmed.
+    await tester.tap(find.text(currentAppLocalizations.gotIt));
     await pumpTransitions(tester);
     expect(find.byType(EditorPage), findsOneWidget);
     verifyNever(() => core.getExternalProvider('rejected'));
@@ -866,7 +868,8 @@ void main() {
     expect(find.byType(EditorPage), findsNothing);
     expect(find.textContaining('FileSystemException'), findsNothing);
 
-    await tester.tap(find.text(l10n.confirm));
+    // vnxMATRIX: a message is acknowledged with OK, not confirmed.
+    await tester.tap(find.text(l10n.gotIt));
     await tester.pumpAndSettle();
   });
 

@@ -1,6 +1,7 @@
 import 'package:fl_clash/application.dart';
 import 'package:fl_clash/manager/hotkey_manager.dart';
 import 'package:fl_clash/manager/manager.dart';
+import 'package:fl_clash/ui/brand_dialog.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -10,6 +11,7 @@ Widget? _childOf(Widget widget) {
   return switch (widget) {
     AppEnvManager(:final child) => child,
     LocaleManager(:final child) => child,
+    BrandSurfaces(:final child) => child,
     StatusManager(:final child) => child,
     ThemeManager(:final child) => child,
     WindowManager(:final child) => child,
@@ -60,6 +62,8 @@ void main() {
     expect(_chainFrom(_stack(isDesktop: true)), [
       AppEnvManager,
       LocaleManager,
+      // vnxMATRIX: the brand's look for alerts and notices.
+      BrandSurfaces,
       StatusManager,
       ThemeManager,
       WindowManager,
@@ -77,6 +81,8 @@ void main() {
     expect(_chainFrom(_stack(isDesktop: false)), [
       AppEnvManager,
       LocaleManager,
+      // vnxMATRIX: the brand's look for alerts and notices.
+      BrandSurfaces,
       StatusManager,
       ThemeManager,
       AndroidManager,

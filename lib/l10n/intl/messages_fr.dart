@@ -276,10 +276,13 @@ class MessageLookup extends MessageLookupByLibrary {
   static String m98(appName) =>
       "Vous n\'avez pas autorisé ${appName} à se connecter en VPN";
 
-  static String m99(count) =>
-      "${Intl.plural(count, one: 'il y a 1 an', other: 'il y a ${count} ans')}";
+  static String m99(appName) =>
+      "Sans cela, ${appName} ne peut pas activer la protection. Touchez Autoriser, puis OK dans la fenêtre d\'Android.";
 
   static String m100(count) =>
+      "${Intl.plural(count, one: 'il y a 1 an', other: 'il y a ${count} ans')}";
+
+  static String m101(count) =>
       "${Intl.plural(count, other: 'il y a ${count} a')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
@@ -955,6 +958,7 @@ class MessageLookup extends MessageLookupByLibrary {
     "goToConfigureScript": MessageLookupByLibrary.simpleMessage(
       "Aller à la configuration du script",
     ),
+    "gotIt": MessageLookupByLibrary.simpleMessage("Compris"),
     "grid": MessageLookupByLibrary.simpleMessage("Grille"),
     "groupCount": m32,
     "groupCountUnit": MessageLookupByLibrary.simpleMessage("groupes"),
@@ -1377,6 +1381,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "Cette ressource externe n’est pas un fichier texte",
     ),
     "none": MessageLookupByLibrary.simpleMessage("Aucun"),
+    "notNow": MessageLookupByLibrary.simpleMessage("Pas maintenant"),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "Le groupe de proxys actuel n’est pas sélectionnable",
     ),
@@ -2099,6 +2104,9 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("Style"),
     "submit": MessageLookupByLibrary.simpleMessage("Valider"),
+    "subscriptionConnectAnyway": MessageLookupByLibrary.simpleMessage(
+      "Se connecter quand même",
+    ),
     "subscriptionDelete": MessageLookupByLibrary.simpleMessage(
       "Supprimer la clé",
     ),
@@ -2108,6 +2116,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionEnded": MessageLookupByLibrary.simpleMessage("Terminé"),
     "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
       "Renouvelez-le sur Telegram et la clé fonctionnera à nouveau",
+    ),
+    "subscriptionEndedTip": MessageLookupByLibrary.simpleMessage(
+      "Renouvelez-le sur Telegram et la clé fonctionnera à nouveau. Déjà renouvelé ? Actualisez la clé.",
+    ),
+    "subscriptionEndedTitle": MessageLookupByLibrary.simpleMessage(
+      "Abonnement terminé",
     ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage(
       "Votre abonnement a expiré",
@@ -2145,6 +2159,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "subscriptionSynced": MessageLookupByLibrary.simpleMessage(
       "Clé actualisée",
+    ),
+    "subscriptionTrafficEnded": MessageLookupByLibrary.simpleMessage(
+      "Trafic épuisé",
+    ),
+    "subscriptionTrafficEndedTip": MessageLookupByLibrary.simpleMessage(
+      "Tout le trafic de l\'abonnement est utilisé. Renouvelez-le sur Telegram et la clé fonctionnera à nouveau. Déjà renouvelé ? Actualisez la clé.",
     ),
     "subscriptionTrafficNoLimit": m91,
     "subscriptionTrafficOf": m92,
@@ -2352,7 +2372,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "Le VPN fait passer automatiquement tout le trafic du système par VpnService.",
     ),
+    "vpnPermissionAllow": MessageLookupByLibrary.simpleMessage("Autoriser"),
     "vpnPermissionNotGranted": m98,
+    "vpnPermissionTip": m99,
+    "vpnPermissionTitle": MessageLookupByLibrary.simpleMessage(
+      "Autorisez le VPN",
+    ),
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "L\'administrateur de cet appareil restreint le VPN",
     ),
@@ -2385,8 +2410,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "Écrire dans le système règle aussi l’horloge système ; Android l’ignore.",
     ),
-    "yearsAgo": m99,
-    "yearsAgoShort": m100,
+    "yearsAgo": m100,
+    "yearsAgoShort": m101,
     "yes": MessageLookupByLibrary.simpleMessage("Oui"),
     "zhCN": MessageLookupByLibrary.simpleMessage("Chinois simplifié"),
   };

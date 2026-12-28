@@ -1091,5 +1091,15 @@
   "subscriptionQrTip": "다른 기기의 vnxMATRIX에서 스캔하세요. 다른 사람에게 보여 주지 마세요. 스캔한 사람은 누구나 키를 쓸 수 있어요.",
   "subscriptionHelp": "도움말",
   "subscriptionWebPage": "구독 페이지",
-  "subscriptionDelete": "키 삭제"
+  "subscriptionDelete": "키 삭제",
+  "subscriptionTrafficEnded": "트래픽을 모두 사용했어요",
+  "subscriptionEndedTip": "텔레그램에서 연장하면 키를 다시 쓸 수 있어요. 이미 연장했다면 키를 새로 고치세요.",
+  "subscriptionTrafficEndedTip": "구독 트래픽을 모두 사용했어요. 텔레그램에서 연장하면 키를 다시 쓸 수 있어요. 이미 연장했다면 키를 새로 고치세요.",
+  "subscriptionConnectAnyway": "그래도 연결",
+  "vpnPermissionTitle": "VPN을 허용해 주세요",
+  "vpnPermissionTip": "허용하지 않으면 {appName}이(가) 보호를 켤 수 없어요. 허용을 누른 다음 Android 창에서 확인을 누르세요.",
+  "vpnPermissionAllow": "허용",
+  "notNow": "나중에",
+  "subscriptionEndedTitle": "구독이 종료되었어요",
+  "gotIt": "확인"
 }

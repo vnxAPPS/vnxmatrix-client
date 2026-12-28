@@ -1091,5 +1091,15 @@
   "subscriptionQrTip": "Scan it in vnxMATRIX on another device. Don't show it to strangers: anyone who scans it can use your key.",
   "subscriptionHelp": "Help",
   "subscriptionWebPage": "Subscription page",
-  "subscriptionDelete": "Delete the key"
+  "subscriptionDelete": "Delete the key",
+  "subscriptionTrafficEnded": "Traffic used up",
+  "subscriptionEndedTip": "Renew it in Telegram and the key works again. Renewed already? Refresh the key.",
+  "subscriptionTrafficEndedTip": "All the subscription's traffic is used. Renew it in Telegram and the key works again. Renewed already? Refresh the key.",
+  "subscriptionConnectAnyway": "Connect anyway",
+  "vpnPermissionTitle": "Allow the VPN",
+  "vpnPermissionTip": "Without it {appName} cannot turn protection on. Tap Allow, then OK in the Android window.",
+  "vpnPermissionAllow": "Allow",
+  "notNow": "Not now",
+  "subscriptionEndedTitle": "Subscription ended",
+  "gotIt": "OK"
 }

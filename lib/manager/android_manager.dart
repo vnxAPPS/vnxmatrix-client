@@ -7,6 +7,7 @@ import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/plugins/app.dart';
 import 'package:fl_clash/plugins/service.dart';
 import 'package:fl_clash/providers/providers.dart';
+import 'package:fl_clash/state.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -15,14 +16,22 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 Future<void> explainVpnRefusal(
   VpnRefusal refusal, {
   Future<void> Function()? openVpnSettings,
+  Future<void> Function()? retry,
 }) async {
   final appLocalizations = currentAppLocalizations;
   switch (refusal) {
+    // vnxMATRIX: a refused request explains why the app asks, and asks again
+    // on a tap, instead of a notice that only says it was refused.
     case VpnRefusal.cancelled:
-      dialogs.showNotifier(
-        appLocalizations.vpnPermissionNotGranted(appName),
-        level: MessageLevel.warning,
+      final again = await dialogs.showMessage(
+        title: appLocalizations.vpnPermissionTitle,
+        message: TextSpan(text: appLocalizations.vpnPermissionTip(appName)),
+        cancelText: appLocalizations.notNow,
+        confirmText: appLocalizations.vpnPermissionAllow,
       );
+      if (again == true) {
+        await (retry ?? _startAgain)();
+      }
     case VpnRefusal.restricted:
       dialogs.showNotifier(
         appLocalizations.vpnRestrictedByAdministrator,
@@ -37,6 +46,14 @@ Future<void> explainVpnRefusal(
       if (open == true) {
         await (openVpnSettings ?? () async => app?.openVpnSettings())();
       }
+  }
+}
+
+/// The connect button's start, once the person has said yes.
+Future<void> _startAgain() async {
+  final container = globalState.container;
+  if (!container.read(isStartProvider)) {
+    container.read(commonActionProvider.notifier).toggleRunning();
   }
 }
 

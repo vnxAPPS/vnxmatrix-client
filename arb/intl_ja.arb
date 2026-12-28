@@ -1091,5 +1091,15 @@
   "subscriptionQrTip": "別のデバイスの vnxMATRIX で読み取ってください。他人に見せないでください。読み取った人は誰でもあなたのキーを使えます。",
   "subscriptionHelp": "ヘルプ",
   "subscriptionWebPage": "サブスクリプションのページ",
-  "subscriptionDelete": "キーを削除"
+  "subscriptionDelete": "キーを削除",
+  "subscriptionTrafficEnded": "通信量を使い切りました",
+  "subscriptionEndedTip": "Telegram で更新すると、キーがまた使えます。更新済みなら、キーを更新してください。",
+  "subscriptionTrafficEndedTip": "サブスクリプションの通信量をすべて使いました。Telegram で更新すると、キーがまた使えます。更新済みなら、キーを更新してください。",
+  "subscriptionConnectAnyway": "このまま接続",
+  "vpnPermissionTitle": "VPN を許可してください",
+  "vpnPermissionTip": "許可がないと、{appName} は保護をオンにできません。「許可」をタップし、Android の画面で「OK」をタップしてください。",
+  "vpnPermissionAllow": "許可",
+  "notNow": "今はしない",
+  "subscriptionEndedTitle": "サブスクリプションが終了しました",
+  "gotIt": "OK"
 }

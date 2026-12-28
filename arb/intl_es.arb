@@ -1091,5 +1091,15 @@
   "subscriptionQrTip": "Escanéalo en vnxMATRIX en otro dispositivo. No lo enseñes a desconocidos: quien lo escanee podrá usar tu clave.",
   "subscriptionHelp": "Ayuda",
   "subscriptionWebPage": "Página de la suscripción",
-  "subscriptionDelete": "Eliminar la clave"
+  "subscriptionDelete": "Eliminar la clave",
+  "subscriptionTrafficEnded": "Tráfico agotado",
+  "subscriptionEndedTip": "Renuévala en Telegram y la clave volverá a funcionar. ¿Ya la renovaste? Actualiza la clave.",
+  "subscriptionTrafficEndedTip": "Se agotó todo el tráfico de la suscripción. Renuévala en Telegram y la clave volverá a funcionar. ¿Ya la renovaste? Actualiza la clave.",
+  "subscriptionConnectAnyway": "Conectar de todos modos",
+  "vpnPermissionTitle": "Permite la VPN",
+  "vpnPermissionTip": "Sin ella, {appName} no puede activar la protección. Toca Permitir y luego Aceptar en la ventana de Android.",
+  "vpnPermissionAllow": "Permitir",
+  "notNow": "Ahora no",
+  "subscriptionEndedTitle": "La suscripción terminó",
+  "gotIt": "Entendido"
 }

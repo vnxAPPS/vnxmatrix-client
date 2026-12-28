@@ -138,7 +138,8 @@ void main() {
       findsOneWidget,
     );
 
-    await tester.tap(find.text('Confirm'));
+    // vnxMATRIX: a message is acknowledged with OK, not confirmed.
+    await tester.tap(find.text('OK'));
     await tester.pumpAndSettle();
     await result;
     expect(find.text('body'), findsNothing);

@@ -5,6 +5,7 @@ import 'dart:math' as math;
 import 'package:collection/collection.dart';
 import 'package:fl_clash/common/common.dart';
 import 'package:fl_clash/enum/enum.dart';
+import 'package:fl_clash/manager/brand_message.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/app.dart';
 import 'package:fl_clash/providers/state.dart';
@@ -517,6 +518,9 @@ class _MessageCardState extends State<_MessageCard>
   Widget build(BuildContext context) {
     final message = widget.message;
     final colorScheme = context.colorScheme;
+    // vnxMATRIX: under BrandSurfaces a notice is the brand's card: opaque,
+    // with a hairline in the colour of its level.
+    final look = BrandSurfaces.of(context) ? BrandAlertLook(context) : null;
     return Padding(
       padding: const EdgeInsets.only(left: 8, right: 8, top: 2, bottom: 8),
       child: AnimatedBuilder(
@@ -539,11 +543,20 @@ class _MessageCardState extends State<_MessageCard>
             _release(0);
           },
           child: Material(
-            color: message.level.containerColor(context),
+            color: look?.surface ?? message.level.containerColor(context),
             surfaceTintColor: Colors.transparent,
-            shadowColor: colorScheme.shadow.withValues(alpha: 0.6),
+            // The brand's card has its hairline; on a light page a full
+            // shadow would draw a second, grey one.
+            shadowColor: colorScheme.shadow.withValues(
+              alpha: look == null || look.dark ? 0.6 : 0.12,
+            ),
             elevation: 3,
-            shape: AppShape.lg,
+            shape:
+                look?.shape(
+                  corner: 18,
+                  edge: brandMessageEdge(look, message.level),
+                ) ??
+                AppShape.lg,
             child: ConstrainedBox(
               constraints: const BoxConstraints(
                 minHeight: _messageMinHeight,
@@ -580,21 +593,29 @@ class _MessageContent extends StatelessWidget {
   Widget build(BuildContext context) {
     final actionState = message.actionState;
     final level = message.level;
-    final glyph = level.glyph;
+    final look = BrandSurfaces.of(context) ? BrandAlertLook(context) : null;
+    final glyph = look == null ? level.glyph : brandMessageGlyph(level);
+    final style = AppTextStyle.subheadline.of(context, emphasized: true);
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
         if (glyph != null) ...[
-          GlyphIcon(glyph, size: 20, color: level.iconColor(context)),
+          GlyphIcon(
+            glyph,
+            size: 20,
+            color: look == null
+                ? level.iconColor(context)
+                : brandMessageColor(look, level),
+          ),
           const SizedBox(width: 12),
         ],
         Flexible(
           child: Text(
             message.text,
             maxLines: 3,
-            style: AppTextStyle.subheadline
-                .of(context, emphasized: true)
-                .copyWith(color: level.contentColor(context)),
+            style: look == null
+                ? style.copyWith(color: level.contentColor(context))
+                : style.toBrandBold.copyWith(color: look.text),
             overflow: TextOverflow.ellipsis,
           ),
         ),

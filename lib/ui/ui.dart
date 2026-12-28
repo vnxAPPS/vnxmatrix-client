@@ -3,6 +3,7 @@ export 'animated_entries.dart';
 export 'animated_visibility.dart';
 export 'backdrop.dart';
 export 'brand.dart';
+export 'brand_dialog.dart';
 export 'builder.dart';
 export 'button.dart';
 export 'card.dart';

@@ -1091,5 +1091,15 @@
   "subscriptionQrTip": "Отсканируйте его в vnxMATRIX на другом устройстве. Не показывайте код посторонним: с ним ваш ключ заработает у кого угодно.",
   "subscriptionHelp": "Помощь",
   "subscriptionWebPage": "Страница подписки",
-  "subscriptionDelete": "Удалить ключ"
+  "subscriptionDelete": "Удалить ключ",
+  "subscriptionTrafficEnded": "Трафик закончился",
+  "subscriptionEndedTip": "Продлите её в Telegram, и ключ снова заработает. Уже продлили — обновите ключ.",
+  "subscriptionTrafficEndedTip": "Весь трафик подписки израсходован. Продлите её в Telegram, и ключ снова заработает. Уже продлили — обновите ключ.",
+  "subscriptionConnectAnyway": "Всё равно подключить",
+  "vpnPermissionTitle": "Нужно разрешение на VPN",
+  "vpnPermissionTip": "Без него {appName} не сможет включить защиту. Нажмите «Разрешить», а потом «OK» в окне Android.",
+  "vpnPermissionAllow": "Разрешить",
+  "notNow": "Не сейчас",
+  "subscriptionEndedTitle": "Подписка закончилась",
+  "gotIt": "Понятно"
 }

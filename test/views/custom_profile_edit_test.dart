@@ -144,7 +144,8 @@ Future<void> _dismissSaveBlocked(WidgetTester tester, String reason) async {
     find.descendant(of: dialog, matching: find.textContaining(reason)),
     findsOneWidget,
   );
-  await tester.tap(find.text(currentAppLocalizations.confirm));
+  // vnxMATRIX: a message is acknowledged with OK, not confirmed.
+  await tester.tap(find.text(currentAppLocalizations.gotIt));
   await tester.pumpAndSettle();
 }
 

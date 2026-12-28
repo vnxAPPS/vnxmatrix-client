@@ -9261,6 +9261,96 @@ class AppLocalizations {
       args: [],
     );
   }
+
+  /// `Traffic used up`
+  String get subscriptionTrafficEnded {
+    return Intl.message(
+      'Traffic used up',
+      name: 'subscriptionTrafficEnded',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Renew it in Telegram and the key works again. Renewed already? Refresh the key.`
+  String get subscriptionEndedTip {
+    return Intl.message(
+      'Renew it in Telegram and the key works again. Renewed already? Refresh the key.',
+      name: 'subscriptionEndedTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `All the subscription's traffic is used. Renew it in Telegram and the key works again. Renewed already? Refresh the key.`
+  String get subscriptionTrafficEndedTip {
+    return Intl.message(
+      'All the subscription\'s traffic is used. Renew it in Telegram and the key works again. Renewed already? Refresh the key.',
+      name: 'subscriptionTrafficEndedTip',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Connect anyway`
+  String get subscriptionConnectAnyway {
+    return Intl.message(
+      'Connect anyway',
+      name: 'subscriptionConnectAnyway',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Allow the VPN`
+  String get vpnPermissionTitle {
+    return Intl.message(
+      'Allow the VPN',
+      name: 'vpnPermissionTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Without it {appName} cannot turn protection on. Tap Allow, then OK in the Android window.`
+  String vpnPermissionTip(Object appName) {
+    return Intl.message(
+      'Without it $appName cannot turn protection on. Tap Allow, then OK in the Android window.',
+      name: 'vpnPermissionTip',
+      desc: '',
+      args: [appName],
+    );
+  }
+
+  /// `Allow`
+  String get vpnPermissionAllow {
+    return Intl.message(
+      'Allow',
+      name: 'vpnPermissionAllow',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `Not now`
+  String get notNow {
+    return Intl.message('Not now', name: 'notNow', desc: '', args: []);
+  }
+
+  /// `Subscription ended`
+  String get subscriptionEndedTitle {
+    return Intl.message(
+      'Subscription ended',
+      name: 'subscriptionEndedTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `OK`
+  String get gotIt {
+    return Intl.message('OK', name: 'gotIt', desc: '', args: []);
+  }
 }
 
 class AppLocalizationDelegate extends LocalizationsDelegate<AppLocalizations> {

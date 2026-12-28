@@ -102,3 +102,10 @@ TextTheme _onAppScale(TextTheme theme) => theme.copyWith(
   labelMedium: AppTextStyle.caption1._on(theme.labelMedium, emphasized: true),
   labelSmall: AppTextStyle.caption2._on(theme.labelSmall, emphasized: true),
 );
+
+/// vnxMATRIX: the whole scale in one family, for a surface set in the brand's
+/// font.
+extension AppTypographyFamily on ThemeData {
+  ThemeData withFontFamily(String family) =>
+      copyWith(textTheme: textTheme.apply(fontFamily: family));
+}

@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 
+import 'package:fl_clash/ui/brand.dart';
+import 'package:fl_clash/ui/brand_dialog.dart';
 import 'package:fl_clash/ui/color.dart';
 import 'package:fl_clash/ui/context.dart';
 import 'package:fl_clash/ui/input.dart';
@@ -44,7 +46,9 @@ Future<T?> showFloatingDialog<T>({
 }) {
   return Navigator.of(context).push<T>(
     _AlertRoute<T>(
-      barrierColor: context.colorScheme.alertScrim,
+      barrierColor: BrandSurfaces.of(context)
+          ? BrandAlertLook(context).scrim
+          : context.colorScheme.alertScrim,
       barrierDismissible: dismissible,
       barrierLabel: dismissible
           ? MaterialLocalizations.of(context).modalBarrierDismissLabel
@@ -354,20 +358,32 @@ class CommonDialog extends StatelessWidget {
   Widget build(BuildContext context) {
     final actions = this.actions ?? const <Widget>[];
     final contentInset = hasFields ? _actionInset : _textInset;
-    final glass = LiquidGlassScope.of(context);
+    // vnxMATRIX: under BrandSurfaces the alert is the brand's opaque card,
+    // not glass.
+    final look = BrandSurfaces.of(context) ? BrandAlertLook(context) : null;
+    final glass = look == null && LiquidGlassScope.of(context);
     final colorScheme = context.colorScheme;
-    final fill = glass ? glassFillOf(colorScheme) : null;
+    final fill = look?.plainFill ?? (glass ? glassFillOf(colorScheme) : null);
     final dialog = AlertDialog(
-      backgroundColor: glass ? Colors.transparent : null,
-      titleTextStyle: hasFields
+      backgroundColor: look?.surface ?? (glass ? Colors.transparent : null),
+      surfaceTintColor: look == null ? null : Colors.transparent,
+      shape: look?.shape(),
+      titleTextStyle: look != null
+          ? (hasFields ? AppTextStyle.body : AppTextStyle.title3)
+                .of(context)
+                .toBrandHeavy
+                .copyWith(color: look.text)
+          : hasFields
           ? AppTextStyle.body.of(context)
           : AppTextStyle.headline.of(context),
       contentTextStyle: AppTextStyle.subheadline
           .of(context)
           .copyWith(
-            color: colorScheme.onSurfaceVariant.withValues(
-              alpha: colorScheme.brightness == Brightness.dark ? 1 : 0.85,
-            ),
+            color:
+                look?.muted ??
+                colorScheme.onSurfaceVariant.withValues(
+                  alpha: colorScheme.brightness == Brightness.dark ? 1 : 0.85,
+                ),
           ),
       title: _buildTitle(),
       actions: actions.isEmpty
@@ -417,7 +433,7 @@ class CommonDialog extends StatelessWidget {
         ),
       ),
     );
-    return ElasticPress(
+    final pressable = ElasticPress(
       pullPastEdges: true,
       maxGrowth: _pressGrowth,
       maxPull: _pressPull,
@@ -431,6 +447,7 @@ class CommonDialog extends StatelessWidget {
             )
           : dialog,
     );
+    return look == null ? pressable : Theme(data: look.theme, child: pressable);
   }
 
   Widget _buildTitle() {

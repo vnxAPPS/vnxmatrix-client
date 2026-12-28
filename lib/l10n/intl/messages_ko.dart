@@ -236,9 +236,12 @@ class MessageLookup extends MessageLookupByLibrary {
 
   static String m98(appName) => "${appName}의 VPN 연결을 허용하지 않았습니다";
 
-  static String m99(count) => "${Intl.plural(count, other: '${count}년 전')}";
+  static String m99(appName) =>
+      "허용하지 않으면 ${appName}이(가) 보호를 켤 수 없어요. 허용을 누른 다음 Android 창에서 확인을 누르세요.";
 
   static String m100(count) => "${Intl.plural(count, other: '${count}년 전')}";
+
+  static String m101(count) => "${Intl.plural(count, other: '${count}년 전')}";
 
   final messages = _notInlinedMessages(_notInlinedMessages);
   static Map<String, Function> _notInlinedMessages(_) => <String, Function>{
@@ -741,6 +744,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "추가한 규칙 구성으로 이동",
     ),
     "goToConfigureScript": MessageLookupByLibrary.simpleMessage("스크립트 구성으로 이동"),
+    "gotIt": MessageLookupByLibrary.simpleMessage("확인"),
     "grid": MessageLookupByLibrary.simpleMessage("격자"),
     "groupCount": m32,
     "groupCountUnit": MessageLookupByLibrary.simpleMessage("개"),
@@ -1078,6 +1082,7 @@ class MessageLookup extends MessageLookupByLibrary {
       "이 외부 리소스는 텍스트 파일이 아닙니다",
     ),
     "none": MessageLookupByLibrary.simpleMessage("없음"),
+    "notNow": MessageLookupByLibrary.simpleMessage("나중에"),
     "notSelectedTip": MessageLookupByLibrary.simpleMessage(
       "현재 프록시 그룹은 선택할 수 없습니다",
     ),
@@ -1634,11 +1639,18 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "style": MessageLookupByLibrary.simpleMessage("스타일"),
     "submit": MessageLookupByLibrary.simpleMessage("제출"),
+    "subscriptionConnectAnyway": MessageLookupByLibrary.simpleMessage("그래도 연결"),
     "subscriptionDelete": MessageLookupByLibrary.simpleMessage("키 삭제"),
     "subscriptionDetails": MessageLookupByLibrary.simpleMessage("구독 상세"),
     "subscriptionEnded": MessageLookupByLibrary.simpleMessage("종료됨"),
     "subscriptionEndedDesc": MessageLookupByLibrary.simpleMessage(
       "텔레그램에서 연장하면 키를 다시 쓸 수 있어요",
+    ),
+    "subscriptionEndedTip": MessageLookupByLibrary.simpleMessage(
+      "텔레그램에서 연장하면 키를 다시 쓸 수 있어요. 이미 연장했다면 키를 새로 고치세요.",
+    ),
+    "subscriptionEndedTitle": MessageLookupByLibrary.simpleMessage(
+      "구독이 종료되었어요",
     ),
     "subscriptionExpired": MessageLookupByLibrary.simpleMessage("구독이 만료되었습니다"),
     "subscriptionExpiresInDays": m90,
@@ -1661,6 +1673,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "subscriptionSync": MessageLookupByLibrary.simpleMessage("키 새로 고침"),
     "subscriptionSyncDesc": MessageLookupByLibrary.simpleMessage("최신 서버와 기간"),
     "subscriptionSynced": MessageLookupByLibrary.simpleMessage("키를 새로 고쳤어요"),
+    "subscriptionTrafficEnded": MessageLookupByLibrary.simpleMessage(
+      "트래픽을 모두 사용했어요",
+    ),
+    "subscriptionTrafficEndedTip": MessageLookupByLibrary.simpleMessage(
+      "구독 트래픽을 모두 사용했어요. 텔레그램에서 연장하면 키를 다시 쓸 수 있어요. 이미 연장했다면 키를 새로 고치세요.",
+    ),
     "subscriptionTrafficNoLimit": m91,
     "subscriptionTrafficOf": m92,
     "subscriptionUntil": m93,
@@ -1835,7 +1853,10 @@ class MessageLookup extends MessageLookupByLibrary {
     "vpnEnableDesc": MessageLookupByLibrary.simpleMessage(
       "VPN은 VpnService를 통해 모든 시스템 트래픽을 자동으로 라우팅합니다.",
     ),
+    "vpnPermissionAllow": MessageLookupByLibrary.simpleMessage("허용"),
     "vpnPermissionNotGranted": m98,
+    "vpnPermissionTip": m99,
+    "vpnPermissionTitle": MessageLookupByLibrary.simpleMessage("VPN을 허용해 주세요"),
     "vpnRestrictedByAdministrator": MessageLookupByLibrary.simpleMessage(
       "이 기기에서는 관리자가 VPN을 제한했습니다",
     ),
@@ -1856,8 +1877,8 @@ class MessageLookup extends MessageLookupByLibrary {
     "writeToSystemDesc": MessageLookupByLibrary.simpleMessage(
       "시스템에 기록하면 시스템 시계도 설정합니다. Android에서는 무시됩니다.",
     ),
-    "yearsAgo": m99,
-    "yearsAgoShort": m100,
+    "yearsAgo": m100,
+    "yearsAgoShort": m101,
     "yes": MessageLookupByLibrary.simpleMessage("예"),
     "zhCN": MessageLookupByLibrary.simpleMessage("중국어 간체"),
   };

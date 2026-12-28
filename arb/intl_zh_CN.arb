@@ -1091,5 +1091,15 @@
   "subscriptionQrTip": "请在另一台设备的 vnxMATRIX 中扫描。不要给陌生人看：任何扫描它的人都能使用你的密钥。",
   "subscriptionHelp": "帮助",
   "subscriptionWebPage": "订阅页面",
-  "subscriptionDelete": "删除密钥"
+  "subscriptionDelete": "删除密钥",
+  "subscriptionTrafficEnded": "流量已用完",
+  "subscriptionEndedTip": "在 Telegram 续订后，密钥即可重新使用。已经续订？请刷新密钥。",
+  "subscriptionTrafficEndedTip": "订阅的流量已全部用完。在 Telegram 续订后，密钥即可重新使用。已经续订？请刷新密钥。",
+  "subscriptionConnectAnyway": "仍然连接",
+  "vpnPermissionTitle": "请允许 VPN",
+  "vpnPermissionTip": "没有此权限，{appName} 无法开启保护。点按“允许”，然后在 Android 窗口中点按“确定”。",
+  "vpnPermissionAllow": "允许",
+  "notNow": "以后再说",
+  "subscriptionEndedTitle": "订阅已到期",
+  "gotIt": "知道了"
 }

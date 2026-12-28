@@ -17,6 +17,7 @@ import 'add_key.dart';
 import 'look.dart';
 import 'matrix_rain.dart';
 import 'neon_button.dart';
+import 'ended.dart';
 import 'rows.dart';
 import 'settings.dart';
 import 'subscription.dart';
@@ -200,8 +201,8 @@ class _Connect extends ConsumerWidget {
             NeonState.off => appLocalizations.start,
           },
           size: buttonSize,
-          onPressed: () =>
-              ref.read(commonActionProvider.notifier).toggleRunning(),
+          // An ended subscription asks before it connects.
+          onPressed: () => unawaited(toggleRunningOrExplainEnded(context, ref)),
         ),
         Text(
           title,
@@ -492,6 +493,7 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
     final open = current && _open;
     final usage = _info?.usage;
     final days = _daysLeft;
+    final ended = subscriptionEndOf(widget.profile) == SubscriptionEnd.expired;
     final label = widget.profile.realLabel;
     final mono = AppTextStyle.caption2.of(context).toJetBrainsMono.toTabular;
     return AnimatedContainer(
@@ -576,13 +578,17 @@ class _SubscriptionTileState extends ConsumerState<_SubscriptionTile> {
                     if (days != null) ...[
                       const SizedBox(width: 8),
                       Text(
-                        context.appLocalizations.profileDaysFigure(days),
+                        ended
+                            ? context.appLocalizations.subscriptionEnded
+                            : context.appLocalizations.profileDaysFigure(days),
                         key: Key('subscription-days-${widget.profile.id}'),
                         style: AppTextStyle.footnote
                             .of(context, emphasized: true)
                             .toJetBrainsMono
                             .copyWith(
-                              color: days <= 3
+                              color: ended
+                                  ? look.warning
+                                  : days <= 3
                                   ? NeonConnectButton.amber
                                   : current
                                   ? look.accent
