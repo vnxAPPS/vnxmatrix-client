@@ -317,17 +317,24 @@ fi
 # подписки не должна попасть ни в снимки, ни в дампы экрана.
 summary ""
 summary "### Подписка подробно"
+# Без лишних свайпов: если страница короче экрана, свайп по ней — это
+# «растяжение» края, которое Flutter рисует шейдером поверх всего экрана, и
+# программная графика эмулятора на нём падала вместе с эмулятором (три
+# сборки подряд). На телефоне это обычный эффект. Поэтому свайп — только
+# если ссылки не видно, и короткий.
 timeout 30 adb exec-out screencap -p > "$OUT/08a-home.png" 2>/dev/null
-adb shell input swipe 160 520 160 220 400 > /dev/null 2>&1
-sleep 2
-timeout 30 adb exec-out screencap -p > "$OUT/08a-home-scrolled.png" 2>/dev/null
+found=0
 if tap_label 'Subscription details|О подписке'; then
+  found=1
+else
+  adb shell input swipe 160 460 160 300 300 > /dev/null 2>&1
+  sleep 2
+  tap_label 'Subscription details|О подписке' && found=1
+fi
+if [ "$found" = 1 ]; then
   sleep 3
   adb exec-out screencap -p > "$OUT/08-subscription.png" 2>/dev/null
   dark_shot 08b-subscription-dark.png
-  adb shell input swipe 160 520 160 120 400 > /dev/null 2>&1
-  sleep 2
-  adb exec-out screencap -p > "$OUT/08c-subscription-more.png" 2>/dev/null
   summary "- страница «О подписке» открыта"
   adb shell input keyevent KEYCODE_BACK > /dev/null 2>&1
   sleep 2
@@ -341,7 +348,7 @@ fi
 # стенд говорит об этом прямо и не ждёт.
 if [ "$(timeout 10 adb get-state 2>/dev/null)" != device ]; then
   kill "$LOGCAT_PID" 2>/dev/null || true
-  echo "::error::Эмулятор отключился посреди проверки (adb: device offline). Это сбой машины CI, а не приложения: перезапустите задачу."
+  echo "::error::Эмулятор отключился посреди проверки (adb: device offline). Чаще всего это падение графики эмулятора; что было перед этим — в logcat-live.txt артефакта."
   summary ""
   summary "### Эмулятор отключился"
   summary "- adb потерял устройство; снимки и дамп экрана до этого — в артефакте"
