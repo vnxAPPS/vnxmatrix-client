@@ -1,6 +1,6 @@
 name: android-release
 
-# Сборка vnxMATRIX для Android на базе FlClashX 0.5.8: AAB для Google Play,
+# Сборка vnxMATRIX для Android на базе FlClashX 0.5.13: AAB для Google Play,
 # APK для ручной раздачи и проверка на эмуляторе.
 #
 # Почему отдельный workflow: build.yaml апстрима собирает все платформы и
@@ -44,8 +44,8 @@ env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
   # Менять нельзя: после публикации в Play applicationId не меняется никогда.
   EXPECTED_APPLICATION_ID: com.vnxmatrix.client
-  # Версии инструментов — как в build.yaml апстрима 0.5.8.
-  FLUTTER_VERSION: "3.47.6"
+  # Версии инструментов — как в build.yaml апстрима 0.5.13.
+  FLUTTER_VERSION: "3.50.2"
   GO_VERSION: "1.27.1"
   NDK_VERSION: r28c
   # Корневые сертификаты, которым доверяет приложение (assets/ca). Апстрим

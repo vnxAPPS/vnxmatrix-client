@@ -750,18 +750,12 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "disclaimer": MessageLookupByLibrary.simpleMessage("Avertissement"),
     "disclaimerDesc": MessageLookupByLibrary.simpleMessage(
-      "FlClashX est un client gratuit et open source basé sur le cœur Mihomo. Voici en bref ce qu’il fait, ce qu’il ne fait pas et quelles données il collecte. En appuyant sur « J’accepte », vous acceptez ces conditions.",
+      "FlClashX est un client gratuit et open source basé sur le cœur Mihomo. Voici en bref ce qu’il fait et ce qu’il ne fait pas. En appuyant sur « J’accepte », vous acceptez ces conditions.",
     ),
     "disclaimerLicenseContent": MessageLookupByLibrary.simpleMessage(
       "Le code source est ouvert sous licence GPL-3.0. Le cœur Mihomo et les autres composants tiers ont leurs propres licences. Les auteurs ne répondent pas des versions modifiées ou distribuées par des tiers.",
     ),
     "disclaimerLicenseTitle": MessageLookupByLibrary.simpleMessage("Licence"),
-    "disclaimerPrivacyContent": MessageLookupByLibrary.simpleMessage(
-      "Pour trouver les bugs, l’application collecte des données techniques via Google Firebase : rapports de plantage, versions de l’application et du système, modèle de l’appareil et statistiques anonymisées d’utilisation des fonctions.\n\nLes liens d’abonnement, le contenu des configurations, les serveurs, les sites visités, les connexions, le trafic et les journaux ne sont jamais collectés ni envoyés. Ils restent uniquement sur votre appareil.",
-    ),
-    "disclaimerPrivacyTitle": MessageLookupByLibrary.simpleMessage(
-      "Vos données",
-    ),
     "disclaimerResponsibilityContent": MessageLookupByLibrary.simpleMessage(
       "C’est à vous de juger si l’utilisation de l’application est légale dans votre pays, et vous êtes responsable de ce que vous en faites.\n\nL’application est fournie « telle quelle », sans aucune garantie. Les développeurs ne sont pas responsables des dommages liés à son utilisation ou à l’impossibilité de l’utiliser, ni des abonnements, configurations et liens tiers.",
     ),
@@ -881,6 +875,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "fade": MessageLookupByLibrary.simpleMessage("Fondu"),
     "failedCount": m28,
     "failedItem": m29,
+    "fakeipDisableMapping": MessageLookupByLibrary.simpleMessage(
+      "Désactiver le mappage Fake-IP",
+    ),
+    "fakeipDisableMappingDesc": MessageLookupByLibrary.simpleMessage(
+      "Désactiver le mappage Fake-IP ne restitue plus le domaine des connexions vers les IP réelles des domaines filtrés.",
+    ),
     "fakeipFilter": MessageLookupByLibrary.simpleMessage("Filtre Fake-IP"),
     "fakeipFilterMode": MessageLookupByLibrary.simpleMessage(
       "Mode du filtre Fake-IP",
@@ -1999,6 +1999,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "show": MessageLookupByLibrary.simpleMessage("Afficher"),
     "showLess": MessageLookupByLibrary.simpleMessage("Réduire"),
     "showMore": MessageLookupByLibrary.simpleMessage("Développer"),
+    "showNotificationStats": MessageLookupByLibrary.simpleMessage(
+      "Vitesse et serveur dans la notification",
+    ),
     "showNotificationStopAction": MessageLookupByLibrary.simpleMessage(
       "Bouton Arrêter dans la notification",
     ),

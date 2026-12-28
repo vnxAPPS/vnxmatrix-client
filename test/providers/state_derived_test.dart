@@ -1178,6 +1178,55 @@ void main() {
     expect(container.read(sharedStateProvider).showStopAction, false);
   });
 
+  test('shared state names no stats group until the stats are on', () async {
+    await AppLocalizations.load(const Locale('en'));
+    container.listen(sharedStateProvider, (_, _) {});
+    final off = container.read(sharedStateProvider);
+    expect(off.showNotificationStats, false);
+    expect(off.notificationGroup, '');
+
+    container
+        .read(appSettingProvider.notifier)
+        .update(
+          (state) => state.copyWith(
+            showNotificationStats: true,
+            onlyStatisticsProxy: true,
+          ),
+        );
+    final on = container.read(sharedStateProvider);
+    expect(on.showNotificationStats, true);
+    expect(on.onlyStatisticsProxy, true);
+  });
+
+  test(
+    'shared state follows the dashboard server group for the stats',
+    () async {
+      await AppLocalizations.load(const Locale('en'));
+      container.listen(sharedStateProvider, (_, _) {});
+      container
+          .read(appSettingProvider.notifier)
+          .update((state) => state.copyWith(showNotificationStats: true));
+      container
+          .read(groupsProvider.notifier)
+          .update(
+            (_) => const [
+              Group(name: 'Proxy', type: GroupType.Selector, hidden: false),
+              Group(name: 'Auto', type: GroupType.URLTest, hidden: false),
+            ],
+          );
+      expect(container.read(sharedStateProvider).notificationGroup, 'Proxy');
+
+      container
+          .read(groupsProvider.notifier)
+          .update(
+            (_) => const [
+              Group(name: 'Auto', type: GroupType.URLTest, hidden: false),
+            ],
+          );
+      expect(container.read(sharedStateProvider).notificationGroup, 'Auto');
+    },
+  );
+
   test('shared state follows the locale whose messages are loaded', () async {
     container.listen(sharedStateProvider, (_, _) {});
     await AppLocalizations.load(const Locale('en'));

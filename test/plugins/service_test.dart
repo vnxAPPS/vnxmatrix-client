@@ -176,6 +176,8 @@ void main() {
         currentProfileName: 'profile',
         stopText: 'stop',
         showStopAction: false,
+        showNotificationStats: true,
+        notificationGroup: 'Proxy',
       );
 
       expect(await Service().syncState(state), 'ok');
@@ -183,6 +185,10 @@ void main() {
       final sent = json.decode(calls.single.arguments as String);
       expect(sent['currentProfileName'], 'profile');
       expect(sent['showStopAction'], isFalse);
+      // The Kotlin SharedState reads these spellings through Gson.
+      expect(sent['showNotificationStats'], isTrue);
+      expect(sent['notificationGroup'], 'Proxy');
+      expect(sent['onlyStatisticsProxy'], isFalse);
     });
   });
 

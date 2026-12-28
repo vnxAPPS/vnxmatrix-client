@@ -29,23 +29,9 @@ func handleDecodeShareLinks(lines []string) [][]map[string]any {
 		if err != nil {
 			proxies = []map[string]any{}
 		}
-		for _, proxy := range proxies {
-			unescapeHysteria2Password(proxy)
-		}
 		results[i] = proxies
 	}
 	return results
-}
-
-func unescapeHysteria2Password(proxy map[string]any) {
-	if proxy["type"] != "hysteria2" || proxy["realm-opts"] != nil {
-		return
-	}
-	if password, ok := proxy["password"].(string); ok {
-		if unescaped, err := url.PathUnescape(password); err == nil {
-			proxy["password"] = unescaped
-		}
-	}
 }
 
 type proxyFields map[string]any

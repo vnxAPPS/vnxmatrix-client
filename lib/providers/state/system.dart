@@ -194,17 +194,23 @@ SharedState sharedState(Ref ref) {
     appSettingProvider.select(
       (state) => (
         showStopAction: state.showNotificationStopAction,
+        showStats: state.showNotificationStats,
+        onlyStatisticsProxy: state.onlyStatisticsProxy,
         testUrl: state.testUrl,
         checkCertificate: state.checkCertificate,
       ),
     ),
   );
+  final notificationGroup = appSetting.showStats ? _notificationGroup(ref) : '';
   final currentProfileName = currentProfile.label;
   final selectedMap = currentProfile.selectedMap;
   final testUrl = appSetting.testUrl;
   return SharedState(
     currentProfileName: currentProfileName,
     showStopAction: appSetting.showStopAction,
+    showNotificationStats: appSetting.showStats,
+    notificationGroup: notificationGroup,
+    onlyStatisticsProxy: appSetting.onlyStatisticsProxy,
     stopText: currentAppLocalizations.stop,
     stopTip: currentAppLocalizations.stopVpn,
     startTip: currentAppLocalizations.startVpn,
@@ -215,6 +221,17 @@ SharedState sharedState(Ref ref) {
       skipCertVerify: !appSetting.checkCertificate,
     ),
     vpnOptions: ref.watch(vpnOptionsProvider).value,
+  );
+}
+
+String _notificationGroup(Ref ref) {
+  final serverGroup = ref.watch(
+    currentProfileProvider.select((state) => state?.headers.serverGroup),
+  );
+  return ref.watch(
+    currentGroupsStateProvider.select(
+      (state) => state.value.panelServerGroup(serverGroup)?.name ?? '',
+    ),
   );
 }
 

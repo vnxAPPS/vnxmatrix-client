@@ -138,6 +138,49 @@ void main() {
     expect(state.rules.map((rule) => rule.id), [11]);
   });
 
+  testWidgets('a script extension keeps the global rules, not the ones of the '
+      'standard one', (tester) async {
+    const profile = Profile(
+      id: 1,
+      type: ProfileType.url,
+      autoUpdateDuration: Duration.zero,
+      extendType: ExtendType.script,
+      scriptId: 5,
+    );
+    await testDatabase.profilesDao.putAll([profile.toCompanion()]);
+    await testDatabase.scripts.put(
+      Script(
+        id: 5,
+        label: 'Script',
+        lastUpdateTime: DateTime(2026),
+      ).toCompanion(),
+    );
+    await testDatabase.rulesDao.putRule(
+      Rule.parse('DOMAIN,global.com,DIRECT', id: 10),
+    );
+    await testDatabase.rulesDao.putRule(
+      Rule.parse('DOMAIN,own.com,DIRECT', id: 11),
+      profileId: profile.id,
+    );
+    final container = ProviderContainer(
+      overrides: [
+        profilesProvider.overrideWith(() => TestProfiles([profile])),
+      ],
+    );
+    addTearDown(container.dispose);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const SizedBox.shrink(),
+      ),
+    );
+
+    final state = await container.read(setupStateProvider(profile.id).future);
+
+    expect(state.script?.id, 5);
+    expect(state.addedRules.map((rule) => rule.id), [10]);
+  });
+
   testWidgets('a custom setup carries the dialers of its own profile', (
     tester,
   ) async {

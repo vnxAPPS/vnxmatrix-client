@@ -192,6 +192,12 @@ abstract class SharedState with _$SharedState {
     required String currentProfileName,
     required String stopText,
     @Default(true) bool showStopAction,
+    @Default(false) bool showNotificationStats,
+
+    /// The group whose pick the notification follows to its node, as the
+    /// dashboard's server card does.
+    @Default('') String notificationGroup,
+    @Default(false) bool onlyStatisticsProxy,
   }) = _SharedState;
 
   factory SharedState.fromJson(Map<String, Object?> json) =>

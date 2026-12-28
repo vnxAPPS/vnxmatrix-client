@@ -580,16 +580,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "discardChanges": MessageLookupByLibrary.simpleMessage("변경 사항을 취소하시겠습니까?"),
     "disclaimer": MessageLookupByLibrary.simpleMessage("면책 조항"),
     "disclaimerDesc": MessageLookupByLibrary.simpleMessage(
-      "FlClashX는 Mihomo 코어 기반의 무료 오픈소스 클라이언트입니다. 무엇을 하고, 무엇을 하지 않으며, 어떤 데이터를 수집하는지 간단히 안내합니다. “동의합니다”를 누르면 이 조건에 동의하는 것입니다.",
+      "FlClashX는 Mihomo 코어 기반의 무료 오픈소스 클라이언트입니다. 무엇을 하고 무엇을 하지 않는지 간단히 안내합니다. “동의합니다”를 누르면 이 조건에 동의하는 것입니다.",
     ),
     "disclaimerLicenseContent": MessageLookupByLibrary.simpleMessage(
       "소스 코드는 GPL-3.0 라이선스로 공개되어 있습니다. Mihomo 코어와 기타 제3자 구성 요소는 각자의 라이선스를 따릅니다. 수정되었거나 제3자가 배포한 빌드에 대해 작성자는 책임지지 않습니다.",
     ),
     "disclaimerLicenseTitle": MessageLookupByLibrary.simpleMessage("라이선스"),
-    "disclaimerPrivacyContent": MessageLookupByLibrary.simpleMessage(
-      "오류를 찾기 위해 이 앱은 Google Firebase를 통해 기술 데이터를 수집합니다. 충돌 보고서, 앱과 시스템 버전, 기기 모델, 익명화된 기능 사용 통계입니다.\n\n구독 링크, 설정 내용, 서버, 방문한 사이트, 연결, 트래픽, 로그는 수집하거나 어디로도 전송하지 않습니다. 기기에만 남습니다.",
-    ),
-    "disclaimerPrivacyTitle": MessageLookupByLibrary.simpleMessage("데이터"),
     "disclaimerResponsibilityContent": MessageLookupByLibrary.simpleMessage(
       "거주 국가에서 이 앱의 사용이 합법인지는 사용자가 직접 판단하며, 앱으로 하는 행위에 대한 책임도 사용자에게 있습니다.\n\n이 앱은 어떠한 보증도 없이 “있는 그대로” 제공됩니다. 개발자는 앱의 사용 또는 사용 불가로 인한 손해, 제3자의 구독, 설정, 링크에 대해 책임지지 않습니다.",
     ),
@@ -681,6 +677,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "fade": MessageLookupByLibrary.simpleMessage("페이드"),
     "failedCount": m28,
     "failedItem": m29,
+    "fakeipDisableMapping": MessageLookupByLibrary.simpleMessage(
+      "Fake-IP 매핑 비활성화",
+    ),
+    "fakeipDisableMappingDesc": MessageLookupByLibrary.simpleMessage(
+      "Fake-IP 매핑 비활성화는 필터된 도메인의 실제 IP로 가는 연결에서 도메인을 복원하지 않습니다.",
+    ),
     "fakeipFilter": MessageLookupByLibrary.simpleMessage("Fake-IP 필터"),
     "fakeipFilterMode": MessageLookupByLibrary.simpleMessage("Fake-IP 필터 모드"),
     "fakeipFilterModeDesc": MessageLookupByLibrary.simpleMessage(
@@ -1550,6 +1552,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "show": MessageLookupByLibrary.simpleMessage("표시"),
     "showLess": MessageLookupByLibrary.simpleMessage("접기"),
     "showMore": MessageLookupByLibrary.simpleMessage("펼치기"),
+    "showNotificationStats": MessageLookupByLibrary.simpleMessage(
+      "알림에 속도와 서버 표시",
+    ),
     "showNotificationStopAction": MessageLookupByLibrary.simpleMessage(
       "알림에 중지 버튼 표시",
     ),

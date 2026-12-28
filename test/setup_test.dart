@@ -35,6 +35,19 @@ void main() {
       expect(gitignore, contains('/macos/Runner/Configs/Channel.xcconfig'));
     });
 
+    test('a macOS build ships the slice it is asked for, last in Release', () {
+      expect(setup.macosArchConfig('amd64'), 'ARCHS = x86_64\n');
+      expect(setup.macosArchConfig('arm64'), 'ARCHS = arm64\n');
+
+      final release = File(
+        p.join('macos', 'Runner', 'Configs', 'Release.xcconfig'),
+      ).readAsLinesSync().where((line) => line.trim().isNotEmpty);
+      final gitignore = File('.gitignore').readAsStringSync();
+
+      expect(release.last, '#include? "Arch.xcconfig"');
+      expect(gitignore, contains('/macos/Runner/Configs/Arch.xcconfig'));
+    });
+
     test('a macOS release build fails when its defines and bundle id part', () {
       final project = File(
         p.join('macos', 'Runner.xcodeproj', 'project.pbxproj'),
@@ -485,6 +498,17 @@ hooks:
         expect(setup.desktopIdentityOf('stable'), same(setup.stableDesktop));
         expect(setup.desktopIdentityOf('dev'), same(setup.stableDesktop));
       });
+    });
+
+    test('the deb hands the install tree back to root on upgrade', () {
+      final stable = setup.debPostinstOf(setup.stableDesktop);
+      expect(stable, startsWith('#!/bin/sh\nset -e\n'));
+      expect(stable, contains('configure) ;; *) exit 0 ;;'));
+      expect(stable, contains('chown -R root:root /opt/FlClashX\n'));
+      expect(
+        setup.debPostinstOf(setup.preDesktop),
+        contains('chown -R root:root /opt/FlClashXPre\n'),
+      );
     });
 
     test('bundles the AppIndicator libraries the tray links', () {

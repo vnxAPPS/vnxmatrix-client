@@ -318,31 +318,49 @@ func (t *trafficTotals) reset() {
 
 var proxiedTraffic trafficTotals
 
-// The host asks once a second; the speed is what moved since it last asked.
-var proxiedSpeed struct {
+// A reader asks once a second; the speed is what moved since that reader last
+// asked, so each reader keeps its own baseline.
+type rateSampler struct {
 	sync.Mutex
 	up, down int64
 	at       time.Time
+	// A sample after a longer pause averages the pause; it reads as a restart.
+	maxGap time.Duration
 }
 
+var (
+	proxiedSpeed      rateSampler
+	notificationSpeed = rateSampler{maxGap: 3 * time.Second}
+)
+
 func proxiedTrafficNow() (up, down int64) {
+	return proxiedSpeed.sample()
+}
+
+func (s *rateSampler) sample() (up, down int64) {
 	totalUp, totalDown := proxiedTraffic.up.Load(), proxiedTraffic.down.Load()
 	now := time.Now()
-	proxiedSpeed.Lock()
-	defer proxiedSpeed.Unlock()
-	elapsed := now.Sub(proxiedSpeed.at)
-	lastUp, lastDown := proxiedSpeed.up, proxiedSpeed.down
-	proxiedSpeed.up, proxiedSpeed.down, proxiedSpeed.at = totalUp, totalDown, now
-	if lastUp == 0 && lastDown == 0 && elapsed > time.Hour || elapsed <= 0 {
+	s.Lock()
+	defer s.Unlock()
+	elapsed := now.Sub(s.at)
+	lastUp, lastDown := s.up, s.down
+	s.up, s.down, s.at = totalUp, totalDown, now
+	if lastUp == 0 && lastDown == 0 && elapsed > time.Hour || elapsed <= 0 ||
+		s.maxGap > 0 && elapsed > s.maxGap {
 		return 0, 0
 	}
 	scale := float64(time.Second) / float64(elapsed)
 	return int64(float64(totalUp-lastUp) * scale), int64(float64(totalDown-lastDown) * scale)
 }
 
+func (s *rateSampler) reset() {
+	s.Lock()
+	s.up, s.down, s.at = 0, 0, time.Now()
+	s.Unlock()
+}
+
 func resetProxiedTraffic() {
 	proxiedTraffic.reset()
-	proxiedSpeed.Lock()
-	proxiedSpeed.up, proxiedSpeed.down, proxiedSpeed.at = 0, 0, time.Now()
-	proxiedSpeed.Unlock()
+	proxiedSpeed.reset()
+	notificationSpeed.reset()
 }

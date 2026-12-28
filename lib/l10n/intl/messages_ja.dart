@@ -591,16 +591,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "discardChanges": MessageLookupByLibrary.simpleMessage("変更を破棄しますか？"),
     "disclaimer": MessageLookupByLibrary.simpleMessage("免責事項"),
     "disclaimerDesc": MessageLookupByLibrary.simpleMessage(
-      "FlClashX は Mihomo コアを基にした無料のオープンソースクライアントです。何をするか、何をしないか、どのデータを収集するかを簡潔に説明します。「同意する」を押すと、これらの条件に同意したことになります。",
+      "FlClashX は Mihomo コアを基にした無料のオープンソースクライアントです。何をするか、何をしないかを簡潔に説明します。「同意する」を押すと、これらの条件に同意したことになります。",
     ),
     "disclaimerLicenseContent": MessageLookupByLibrary.simpleMessage(
       "ソースコードは GPL-3.0 ライセンスで公開されています。Mihomo コアとその他のサードパーティ製コンポーネントには、それぞれのライセンスが適用されます。改変されたビルドや第三者が配布するビルドについて、作者は責任を負いません。",
     ),
     "disclaimerLicenseTitle": MessageLookupByLibrary.simpleMessage("ライセンス"),
-    "disclaimerPrivacyContent": MessageLookupByLibrary.simpleMessage(
-      "不具合の調査のため、本アプリは Google Firebase を通じて技術データを収集します。クラッシュレポート、アプリとシステムのバージョン、端末のモデル、匿名化した機能の利用統計です。\n\nサブスクリプションのリンク、設定の内容、サーバー、閲覧したサイト、接続、トラフィック、ログは収集も送信もしません。端末の中にのみ残ります。",
-    ),
-    "disclaimerPrivacyTitle": MessageLookupByLibrary.simpleMessage("データ"),
     "disclaimerResponsibilityContent": MessageLookupByLibrary.simpleMessage(
       "お住まいの国で本アプリの利用が合法かどうかはご自身で判断し、その利用についてはご自身が責任を負います。\n\n本アプリは「現状のまま」提供され、いかなる保証もありません。開発者は、利用または利用不能による損害、ならびに第三者のサブスクリプション、設定、リンクについて責任を負いません。",
     ),
@@ -694,6 +690,12 @@ class MessageLookup extends MessageLookupByLibrary {
     "fade": MessageLookupByLibrary.simpleMessage("フェード"),
     "failedCount": m28,
     "failedItem": m29,
+    "fakeipDisableMapping": MessageLookupByLibrary.simpleMessage(
+      "Fake-IPマッピングを無効化",
+    ),
+    "fakeipDisableMappingDesc": MessageLookupByLibrary.simpleMessage(
+      "Fake-IP マッピングを無効にすると、フィルター対象ドメインの実 IP への接続でドメインを復元しなくなります。",
+    ),
     "fakeipFilter": MessageLookupByLibrary.simpleMessage("Fake-IPフィルター"),
     "fakeipFilterMode": MessageLookupByLibrary.simpleMessage("Fake-IPフィルターモード"),
     "fakeipFilterModeDesc": MessageLookupByLibrary.simpleMessage(
@@ -1579,6 +1581,9 @@ class MessageLookup extends MessageLookupByLibrary {
     "show": MessageLookupByLibrary.simpleMessage("表示"),
     "showLess": MessageLookupByLibrary.simpleMessage("折りたたむ"),
     "showMore": MessageLookupByLibrary.simpleMessage("展開"),
+    "showNotificationStats": MessageLookupByLibrary.simpleMessage(
+      "通知に速度とサーバーを表示",
+    ),
     "showNotificationStopAction": MessageLookupByLibrary.simpleMessage(
       "通知に停止ボタンを表示",
     ),

@@ -19,6 +19,10 @@ object Core {
 
     fun resetNetwork() = Mobile.resetNetwork()
 
+    /** JSON `{"up","down","node"}`, or empty when the Core could not answer. */
+    fun notificationStats(group: String, onlyStatisticsProxy: Boolean): String =
+        Mobile.notificationStats(group, onlyStatisticsProxy)
+
     private fun parseInetSocketAddress(address: String): InetSocketAddress {
         val uri = URI("tcp://$address")
         val host = requireNotNull(uri.host) { "Missing host in address: $address" }

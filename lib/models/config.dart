@@ -322,6 +322,7 @@ abstract class AppSettingProps with _$AppSettingProps {
     bool dashboardWidgetsChosen,
     @Default(false) bool onlyStatisticsProxy,
     @Default(true) bool showNotificationStopAction,
+    @Default(false) bool showNotificationStats,
     @Default(false) bool autoLaunch,
     @Default(false) bool silentLaunch,
     @Default(false) bool autoRun,

@@ -11,6 +11,9 @@ data class SharedState(
     val currentProfileName: String = "FlClashX",
     val stopText: String = "Stop",
     val showStopAction: Boolean = true,
+    val showNotificationStats: Boolean = false,
+    val notificationGroup: String = "",
+    val onlyStatisticsProxy: Boolean = false,
     val vpnOptions: VpnOptions? = null,
     val setupParams: SetupParams? = null,
 )

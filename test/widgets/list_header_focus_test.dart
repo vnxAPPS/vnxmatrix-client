@@ -4,6 +4,9 @@ import 'package:fl_clash/l10n/l10n.dart';
 import 'package:fl_clash/models/models.dart';
 import 'package:fl_clash/providers/providers.dart';
 import 'package:fl_clash/state.dart';
+import 'package:fl_clash/ui/color.dart';
+import 'package:fl_clash/ui/context.dart';
+import 'package:fl_clash/ui/icons/icons.dart';
 import 'package:fl_clash/views/proxies/list.dart';
 import 'package:fl_clash/views/proxies/proxies.dart';
 import 'package:material_ui/material_ui.dart';
@@ -219,6 +222,41 @@ void main() {
       tester.getTopLeft(proxyFinder).dy,
       greaterThanOrEqualTo(headerBottom.dy),
     );
+
+    await tester.pump(const Duration(seconds: 1));
+    await tester.pumpWidget(const SizedBox());
+    await tester.pump();
+  });
+
+  testWidgets('a group whose test timed out tints its delay test button', (
+    tester,
+  ) async {
+    final container = await pumpListLayout(tester, expanded: false);
+    Color? boltColor() => tester
+        .widget<GlyphIcon>(
+          find.descendant(
+            of: find.byType(ListHeader),
+            matching: find.byWidgetPredicate(
+              (widget) => widget is GlyphIcon && widget.glyph == AppGlyphs.bolt,
+            ),
+          ),
+        )
+        .color;
+    expect(boltColor(), isNull);
+
+    container
+        .read(delayDataSourceProvider.notifier)
+        .setDelay(
+          Delay(
+            name: 'Proxy 1',
+            url: container.read(realTestUrlProvider(null)),
+            value: -1,
+          ),
+        );
+    await tester.pump();
+
+    final context = tester.element(find.byType(ListHeader));
+    expect(boltColor(), context.colorScheme.warning);
 
     await tester.pump(const Duration(seconds: 1));
     await tester.pumpWidget(const SizedBox());

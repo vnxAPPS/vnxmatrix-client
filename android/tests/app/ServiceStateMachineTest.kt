@@ -255,6 +255,21 @@ class ServiceStateMachineTest {
     }
 
     @Test
+    fun `notification params carry what the live stats poll needs`() {
+        val params = ServiceStateMachine.notificationParams(
+            SharedState(
+                showNotificationStats = true,
+                notificationGroup = "Proxy",
+                onlyStatisticsProxy = true,
+            ),
+        )
+
+        assertEquals(true, params.showStats)
+        assertEquals("Proxy", params.statsGroup)
+        assertEquals(true, params.onlyStatisticsProxy)
+    }
+
+    @Test
     fun `the run time is reported only while a run is both requested and up`() = runTest {
         val host = FakeHost(backgroundScope)
         val machine = ServiceStateMachine(host)

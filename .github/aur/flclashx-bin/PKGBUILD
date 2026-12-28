@@ -10,12 +10,13 @@ arch=(
     'aarch64'
     'x86_64'
 )
-url="https://github.com/pluralplay/FlClashX"
+url="https://github.com/flclashx/FlClashX"
 license=('GPL-3.0')
 conflicts=("${pkgname%-bin}" "flclash-bin" "flclash" "flclashx")
 provides=("${pkgname%-bin}=${pkgver}")
 depends=(
     'libayatana-appindicator'
+    'libayatana-indicator'
     'libkeybinder3'
 )
 # The Helper refuses a Core whose SHA-256 differs from manifest.json, and

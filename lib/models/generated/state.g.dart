@@ -19,6 +19,9 @@ _SharedState _$SharedStateFromJson(Map<String, dynamic> json) => _SharedState(
   currentProfileName: json['currentProfileName'] as String,
   stopText: json['stopText'] as String,
   showStopAction: json['showStopAction'] as bool? ?? true,
+  showNotificationStats: json['showNotificationStats'] as bool? ?? false,
+  notificationGroup: json['notificationGroup'] as String? ?? '',
+  onlyStatisticsProxy: json['onlyStatisticsProxy'] as bool? ?? false,
 );
 
 Map<String, dynamic> _$SharedStateToJson(_SharedState instance) =>
@@ -31,4 +34,7 @@ Map<String, dynamic> _$SharedStateToJson(_SharedState instance) =>
       'currentProfileName': instance.currentProfileName,
       'stopText': instance.stopText,
       'showStopAction': instance.showStopAction,
+      'showNotificationStats': instance.showNotificationStats,
+      'notificationGroup': instance.notificationGroup,
+      'onlyStatisticsProxy': instance.onlyStatisticsProxy,
     };

@@ -76,7 +76,7 @@ Future<PanelBackdropImage?> panelBackdropImage(Ref ref) async {
   }
   try {
     final file = await DefaultCacheManager().getSingleFile(background.url);
-    final side = _screenSide();
+    final side = longestScreenSide(ui.PlatformDispatcher.instance.displays);
     final ImageProvider image = side == null
         ? FileImage(file)
         : ResizeImage(
@@ -95,17 +95,16 @@ Future<PanelBackdropImage?> panelBackdropImage(Ref ref) async {
 
 typedef PanelBackdropImage = ({ImageProvider image, bool animated});
 
-/// A backdrop covering the window never needs more than the screen's long side.
-int? _screenSide() {
-  final side = ui
-      .PlatformDispatcher
-      .instance
-      .implicitView
-      ?.display
-      .size
-      .longestSide
+/// A backdrop covering the window never needs more than a screen's long side.
+/// [ui.FlutterView.display] throws while its display is unreported, so every
+/// known screen counts instead.
+@visibleForTesting
+int? longestScreenSide(Iterable<ui.Display> displays) {
+  final side = displays
+      .map((display) => display.size.longestSide)
+      .fold(0.0, max)
       .ceil();
-  return side == null || side <= 0 ? null : side;
+  return side == 0 ? null : side;
 }
 
 Future<bool> _isAnimated(String path) async {
@@ -278,6 +277,11 @@ Future<SetupState> setupState(Ref ref, int? profileId) async {
       script = scriptId == null
           ? null
           : await database.scriptsDao.get(scriptId).getSingleOrNull();
+      addedRules = [
+        for (final rule
+            in await database.rulesDao.queryAddedRules(profileId).get())
+          if (rule.profileId == null) rule,
+      ];
     }
   }
   return SetupState(

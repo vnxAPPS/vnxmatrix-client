@@ -1,5 +1,68 @@
 # Changelog
 
+## v0.5.13 (2026-12-26)
+
+**Features**
+
+- **core** mihomo v1.19.36: the Naive protocol, sudoku v2, tags for Tailscale, process rules that catch IPv4 traffic from dual-stack apps on Linux, and trojan WebSocket links that keep their host (c3e15f7)
+- **profiles** The global added rules also work on a profile that uses a script (4e7821c)
+
+**Bug Fixes**
+
+- **theme** The background picture a panel sends shows on macOS again when the system does not report the window's screen (69c9bfe)
+
+## v0.5.12 (2026-12-12)
+
+**Features**
+
+- **core** mihomo v1.19.35: IPv6 fixes in TUN, DNS that recovers after a network change, domain sniffing that no longer switches itself off for an address, and a DNS setting that turns off Fake-IP mapping (6fabf93)
+
+**Bug Fixes**
+
+- **windows** Restart in the tray menu opens the app again instead of only closing it (1c4540f)
+
+## v0.5.11 (2026-12-07)
+
+**Features**
+
+- **proxies** In the proxies list, a group whose last delay test timed out has an orange delay test button, so the groups behind the dashboard's timed-out count are easy to find (4b5be2a)
+- **android** An optional setting shows the live speed and the current server in the VPN notification, updated only while the screen is on (8b4e67e)
+
+**Bug Fixes**
+
+- **windows** Flutter 3.50.2: fixes a Windows crash while rendering and freezes of the Linux window (a3765ec)
+- **disclaimer** The terms no longer claim the app sends crash reports to Firebase: it collects nothing (b1840c9)
+- **ui** Hovering the floating navigation bar with a mouse no longer shows a highlight that looks like a selection (bfdda45)
+
+**Performance**
+
+- **theme** The Liquid Glass previews on the theme page are cheaper to draw (c59ee5e)
+
+## v0.5.10 (2026-12-02)
+
+**Features**
+
+- **proxies** The card of the proxy in use has a thin outline, so it stands out in a long list (ae45845)
+
+**Bug Fixes**
+
+- **linux** After a deb upgrade from 0.4 the install directory belongs to root again, so the Helper installs and TUN turns on — thanks to Samriel (1af2def)
+- **linux** On Linux with the proprietary NVIDIA driver the window shows the whole interface again instead of a corner of it — thanks to Samriel (b141b04)
+
+## v0.5.9 (2026-11-30)
+
+**Features**
+
+- Intel Macs on macOS 11.3 Big Sur get their own legacy DMG (df60723)
+- **providers** Updating a subscription also picks up changed rule sets right away (7438a79)
+- **subscription** Subscriptions download over HTTP/2 when the server supports it (1226534)
+- **android** A 1x1 home screen widget turns the VPN on and off and shows its state (324c290)
+
+**Bug Fixes**
+
+- **headers** The app colour no longer changes to the system accent when switching to a profile that does not set one (107803f)
+- **linux** On Linux the Core started by the Helper reaches the app again instead of failing with EACCES, so the VPN turns on — thanks to libmur-dev (36baa22)
+
 ## v0.5.8 (2026-11-18)
 
 **Features**

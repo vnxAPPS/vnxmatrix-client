@@ -6,9 +6,9 @@
 
 ## FlClashX
 
-[![Downloads](https://img.shields.io/github/downloads/pluralplay/FlClashX/total?style=flat-square&logo=github)](https://github.com/pluralplay/FlClashX/releases/)
-[![Last Version](https://img.shields.io/github/release/pluralplay/FlClashX/all.svg?style=flat-square)](https://github.com/pluralplay/FlClashX/releases/)
-[![License](https://img.shields.io/github/license/pluralplay/FlClashX?style=flat-square)](LICENSE)
+[![Downloads](https://img.shields.io/github/downloads/flclashx/FlClashX/total?style=flat-square&logo=github)](https://github.com/flclashx/FlClashX/releases/)
+[![Last Version](https://img.shields.io/github/release/flclashx/FlClashX/all.svg?style=flat-square)](https://github.com/flclashx/FlClashX/releases/)
+[![License](https://img.shields.io/github/license/flclashx/FlClashX?style=flat-square)](LICENSE)
 
 [![Channel](https://img.shields.io/badge/Telegram-Chat-blue?style=flat-square&logo=telegram)](https://t.me/FlClashX)
 
@@ -28,7 +28,7 @@
 
 ## 功能
 
-基于 FlClash v0.9.2 和 mihomo v1.19.34 内核，原版的全部功能在这里都能用：从链接或文件导入配置、内置编辑器、覆写脚本、自定义规则、代理和策略组、连接/请求/DNS 查询/日志的实时查看、通过 WebDAV 或文件备份、快捷设置磁贴和 Android TV 支持、桌面端的托盘菜单和全局快捷键。在此之上，本分支还增加了：
+基于 FlClash v0.9.2 和 mihomo v1.19.36 内核，原版的全部功能在这里都能用：从链接或文件导入配置、内置编辑器、覆写脚本、自定义规则、代理和策略组、连接/请求/DNS 查询/日志的实时查看、通过 WebDAV 或文件备份、快捷设置磁贴和 Android TV 支持、桌面端的托盘菜单和全局快捷键。在此之上，本分支还增加了：
 
 ### 面向服务商
 
@@ -115,7 +115,7 @@ sudo dnf install libayatana-appindicator-gtk3     # Fedora
 
 ## 下载
 
-安装包发布在 [GitHub Releases](https://github.com/pluralplay/FlClashX/releases)。
+安装包发布在 [GitHub Releases](https://github.com/flclashx/FlClashX/releases)。
 
 | 平台 | 安装包 |
 | --- | --- |
@@ -124,14 +124,14 @@ sudo dnf install libayatana-appindicator-gtk3     # Fedora
 | macOS 12 及更高版本 | 适用于 Apple Silicon 和 Intel 的 DMG |
 | Linux | `.deb`、`.rpm` 和 AppImage，支持 x64 和 ARM64；AUR 上有 `flclashx-bin` 和 `flclashx-git` |
 
-<a href="https://github.com/pluralplay/FlClashX/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" width="200px"/></a>
+<a href="https://github.com/flclashx/FlClashX/releases"><img alt="Get it on GitHub" src="snapshots/get-it-on-github.svg" width="200px"/></a>
 
 ## 从源码构建
 
-需要 [Flutter](https://docs.flutter.dev/get-started/install) 3.47（发布版本使用 3.47.6）、[Go](https://go.dev/dl/) 1.27，以及通过 rustup 安装的 [Rust](https://rustup.rs/)。除 Android 外，每个平台都要在各自的系统上构建；Android 可以在任何系统上构建。
+需要 [Flutter](https://docs.flutter.dev/get-started/install) 3.50、[Go](https://go.dev/dl/) 1.27，以及通过 rustup 安装的 [Rust](https://rustup.rs/)。除 Android 外，每个平台都要在各自的系统上构建；Android 可以在任何系统上构建。
 
 ```bash
-git clone https://github.com/pluralplay/FlClashX.git
+git clone https://github.com/flclashx/FlClashX.git
 cd FlClashX
 flutter pub get
 dart setup.dart android   # 或 windows、macos、linux

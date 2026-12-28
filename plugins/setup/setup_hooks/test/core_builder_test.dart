@@ -103,23 +103,20 @@ void main() {
       expect(request.target, Target.linuxAmd64);
     });
 
-    test('skips the macOS slice the host does not run', () {
-      const builder = CoreBuilder(hostArchitecture: Architecture.arm64);
+    test('builds the macOS slice asked for, whatever the host runs', () {
+      const builder = CoreBuilder();
 
-      expect(
-        builder.requestFor(
-          buildInput(os: OS.macOS, architecture: Architecture.x64),
-        ),
-        isNull,
-      );
-      expect(
-        builder
-            .requestFor(
-              buildInput(os: OS.macOS, architecture: Architecture.arm64),
-            )!
-            .target,
-        Target.macosArm64,
-      );
+      for (final (architecture, target) in [
+        (Architecture.x64, Target.macosAmd64),
+        (Architecture.arm64, Target.macosArm64),
+      ]) {
+        expect(
+          builder
+              .requestFor(buildInput(os: OS.macOS, architecture: architecture))!
+              .target,
+          target,
+        );
+      }
     });
 
     test('leaves Android to the :core Gradle module', () {

@@ -2,6 +2,200 @@
   "schemaVersion": 2,
   "versions": [
     {
+      "version": "0.5.13",
+      "tag": "v0.5.13",
+      "date": "2026-12-26",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "c3e15f7",
+              "scope": "core",
+              "text": "mihomo v1.19.36: the Naive protocol, sudoku v2, tags for Tailscale, process rules that catch IPv4 traffic from dual-stack apps on Linux, and trojan WebSocket links that keep their host"
+            },
+            {
+              "id": "4e7821c",
+              "scope": "profiles",
+              "text": "The global added rules also work on a profile that uses a script"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "69c9bfe",
+              "scope": "theme",
+              "text": "The background picture a panel sends shows on macOS again when the system does not report the window's screen"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.5.12",
+      "tag": "v0.5.12",
+      "date": "2026-12-12",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "6fabf93",
+              "scope": "core",
+              "text": "mihomo v1.19.35: IPv6 fixes in TUN, DNS that recovers after a network change, domain sniffing that no longer switches itself off for an address, and a DNS setting that turns off Fake-IP mapping"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "1c4540f",
+              "scope": "windows",
+              "text": "Restart in the tray menu opens the app again instead of only closing it"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.5.11",
+      "tag": "v0.5.11",
+      "date": "2026-12-07",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "4b5be2a",
+              "scope": "proxies",
+              "text": "In the proxies list, a group whose last delay test timed out has an orange delay test button, so the groups behind the dashboard's timed-out count are easy to find"
+            },
+            {
+              "id": "8b4e67e",
+              "scope": "android",
+              "text": "An optional setting shows the live speed and the current server in the VPN notification, updated only while the screen is on"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "a3765ec",
+              "scope": "windows",
+              "text": "Flutter 3.50.2: fixes a Windows crash while rendering and freezes of the Linux window"
+            },
+            {
+              "id": "b1840c9",
+              "scope": "disclaimer",
+              "text": "The terms no longer claim the app sends crash reports to Firebase: it collects nothing"
+            },
+            {
+              "id": "bfdda45",
+              "scope": "ui",
+              "text": "Hovering the floating navigation bar with a mouse no longer shows a highlight that looks like a selection"
+            }
+          ]
+        },
+        {
+          "type": "perf",
+          "entries": [
+            {
+              "id": "c59ee5e",
+              "scope": "theme",
+              "text": "The Liquid Glass previews on the theme page are cheaper to draw"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.5.10",
+      "tag": "v0.5.10",
+      "date": "2026-12-02",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "ae45845",
+              "scope": "proxies",
+              "text": "The card of the proxy in use has a thin outline, so it stands out in a long list"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "1af2def",
+              "scope": "linux",
+              "text": "After a deb upgrade from 0.4 the install directory belongs to root again, so the Helper installs and TUN turns on — thanks to Samriel"
+            },
+            {
+              "id": "b141b04",
+              "scope": "linux",
+              "text": "On Linux with the proprietary NVIDIA driver the window shows the whole interface again instead of a corner of it — thanks to Samriel"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "version": "0.5.9",
+      "tag": "v0.5.9",
+      "date": "2026-11-30",
+      "prerelease": false,
+      "groups": [
+        {
+          "type": "feat",
+          "entries": [
+            {
+              "id": "df60723",
+              "text": "Intel Macs on macOS 11.3 Big Sur get their own legacy DMG"
+            },
+            {
+              "id": "7438a79",
+              "scope": "providers",
+              "text": "Updating a subscription also picks up changed rule sets right away"
+            },
+            {
+              "id": "1226534",
+              "scope": "subscription",
+              "text": "Subscriptions download over HTTP/2 when the server supports it"
+            },
+            {
+              "id": "324c290",
+              "scope": "android",
+              "text": "A 1x1 home screen widget turns the VPN on and off and shows its state"
+            }
+          ]
+        },
+        {
+          "type": "fix",
+          "entries": [
+            {
+              "id": "107803f",
+              "scope": "headers",
+              "text": "The app colour no longer changes to the system accent when switching to a profile that does not set one"
+            },
+            {
+              "id": "36baa22",
+              "scope": "linux",
+              "text": "On Linux the Core started by the Helper reaches the app again instead of failing with EACCES, so the VPN turns on — thanks to libmur-dev"
+            }
+          ]
+        }
+      ]
+    },
+    {
       "version": "0.5.8",
       "tag": "v0.5.8",
       "date": "2026-11-18",

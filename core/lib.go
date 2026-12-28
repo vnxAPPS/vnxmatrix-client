@@ -280,6 +280,17 @@ func UpdateDns(value string) {
 	handleUpdateDns(value)
 }
 
+// The Android notification polls this once a second while the screen is on,
+// without the app running, so it skips the JSON method envelope.
+func NotificationStatsJSON(group string, onlyStatisticsProxy bool) string {
+	defer recoverExport("notificationStats")
+	data, err := json.Marshal(notificationStats(group, onlyStatisticsProxy))
+	if err != nil {
+		return ""
+	}
+	return string(data)
+}
+
 func ResetNetwork() {
 	defer recoverExport("resetNetwork")
 	safeGo("resetNetwork", handleResetNetwork)

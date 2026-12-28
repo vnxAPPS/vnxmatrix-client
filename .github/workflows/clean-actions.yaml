@@ -18,7 +18,9 @@ permissions:
 
 jobs:
   clean:
-    runs-on: ubuntu-24.04
+    # vnxMATRIX: только у апстрима — у форка нет его Blacksmith-машин.
+    if: github.repository == 'flclashx/FlClashX'
+    runs-on: blacksmith-4vcpu-ubuntu-2404-arm
     steps:
       - name: Delete old workflow runs
         env:
