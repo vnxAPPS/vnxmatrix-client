@@ -52,7 +52,9 @@ const appVersionDefine = String.fromEnvironment('APP_VERSION');
 /// The mihomo release the core was linked with, for when it cannot be asked.
 const coreVersionDefine = String.fromEnvironment('CORE_VERSION');
 
-const disclaimerVersion = 2;
+// vnxMATRIX: 3 — the terms name vnxMATRIX and its service, so everyone who
+// accepted the FlClashX terms is asked once more.
+const disclaimerVersion = 3;
 
 String _randomPipeId() {
   final random = Random.secure();

@@ -759,23 +759,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "disclaimer": MessageLookupByLibrary.simpleMessage("Avertissement"),
     "disclaimerDesc": MessageLookupByLibrary.simpleMessage(
-      "FlClashX est un client gratuit et open source basé sur le cœur Mihomo. Voici en bref ce qu’il fait et ce qu’il ne fait pas. En appuyant sur « J’accepte », vous acceptez ces conditions.",
+      "vnxMATRIX est une application gratuite pour se connecter à un VPN. C’est un client : il fonctionne avec les clés de notre service vnxMATRIX et avec celles d’autres services VPN compatibles. Voici en bref ce que fait l’application et ce qu’elle ne fait pas. En appuyant sur « J’accepte », vous acceptez ces conditions.",
     ),
     "disclaimerLicenseContent": MessageLookupByLibrary.simpleMessage(
-      "Le code source est ouvert sous licence GPL-3.0. Le cœur Mihomo et les autres composants tiers ont leurs propres licences. Les auteurs ne répondent pas des versions modifiées ou distribuées par des tiers.",
+      "vnxMATRIX est basé sur le projet open source FlClashX et, comme lui, est distribué sous licence GPL-3.0. Le code source est ouvert : github.com/vnxAPPS/vnxmatrix-client. Le cœur Mihomo et les autres composants tiers ont leurs propres licences. Les auteurs ne répondent pas des versions modifiées ou distribuées par des tiers.",
     ),
     "disclaimerLicenseTitle": MessageLookupByLibrary.simpleMessage("Licence"),
     "disclaimerResponsibilityContent": MessageLookupByLibrary.simpleMessage(
-      "C’est à vous de juger si l’utilisation de l’application est légale dans votre pays, et vous êtes responsable de ce que vous en faites.\n\nL’application est fournie « telle quelle », sans aucune garantie. Les développeurs ne sont pas responsables des dommages liés à son utilisation ou à l’impossibilité de l’utiliser, ni des abonnements, configurations et liens tiers.",
+      "C’est à vous de juger si l’utilisation d’un VPN est légale dans votre pays, et vous êtes responsable de ce que vous faites avec l’application.\n\nL’application est fournie « telle quelle », sans aucune garantie. Ses développeurs ne sont pas responsables des dommages liés à son utilisation ou à l’impossibilité de l’utiliser, ni des abonnements, configurations et liens tiers. Le service VPN lui-même relève du service dont vous avez ajouté la clé, aux conditions de votre abonnement chez lui.",
     ),
     "disclaimerResponsibilityTitle": MessageLookupByLibrary.simpleMessage(
       "Responsabilité",
     ),
+    "disclaimerServiceContent": MessageLookupByLibrary.simpleMessage(
+      "L’application et le service VPN vnxMATRIX sont faits par la même équipe, vnxAPPS, mais ce sont des produits distincts. L’application fait la promotion de notre service et aide à le configurer rapidement : les boutons « Obtenir une clé sur Telegram » et « Renouveler sur Telegram » ouvrent notre bot @vnxMATRIX_Gateway_bot.\n\nUtiliser notre service n’est pas obligatoire. L’abonnement vnxMATRIX se souscrit et se paie dans le bot, aux conditions du service ; l’application elle-même ne contient aucun achat. Si vous ajoutez la clé d’un autre service, ses serveurs, ses conditions, sa légalité, sa sécurité et sa qualité relèvent de ce service : nous n’y sommes pas liés et n’en répondons pas.",
+    ),
+    "disclaimerServiceTitle": MessageLookupByLibrary.simpleMessage(
+      "L’application et le service vnxMATRIX",
+    ),
     "disclaimerSoftwareContent": MessageLookupByLibrary.simpleMessage(
-      "L’application ne fait que gérer des configurations et router le trafic selon des règles sur votre appareil.\n\nNous ne vendons rien et ne fournissons ni serveurs proxy, ni nœuds, ni abonnements, ni accès au réseau. Chaque serveur et abonnement provient d’un fournisseur tiers ; leur légalité, leur sécurité et leur qualité se règlent entre vous et ce fournisseur. L’application n’est pas liée à ces fournisseurs et n’en répond pas.",
+      "L’application conserve vos clés et vos réglages et fait passer le trafic de l’appareil par le serveur que vous choisissez, selon des règles.\n\nL’application elle-même ne vend rien et ne fournit ni serveurs VPN ou proxy, ni abonnements, ni accès au réseau. Pour fonctionner, elle a besoin d’une clé — un lien d’abonnement ou un fichier de configuration — d’un service VPN. Une clé de notre service vnxMATRIX convient, ou celle d’un autre service dont le cœur Mihomo prend en charge le format.",
     ),
     "disclaimerSoftwareTitle": MessageLookupByLibrary.simpleMessage(
-      "Ce que c’est, et ce que ce n’est pas",
+      "Ce qu’est cette application",
     ),
     "disconnected": MessageLookupByLibrary.simpleMessage("Déconnecté"),
     "discoverNewVersion": MessageLookupByLibrary.simpleMessage(

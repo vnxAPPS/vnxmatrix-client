@@ -757,23 +757,29 @@ class MessageLookup extends MessageLookupByLibrary {
     ),
     "disclaimer": MessageLookupByLibrary.simpleMessage("Aviso legal"),
     "disclaimerDesc": MessageLookupByLibrary.simpleMessage(
-      "FlClashX es un cliente gratuito y de código abierto basado en el núcleo Mihomo. Aquí tienes en breve qué hace y qué no hace. Al pulsar «Acepto» aceptas estas condiciones.",
+      "vnxMATRIX es una aplicación gratuita para conectarse a una VPN. Es un cliente: funciona con claves de nuestro servicio vnxMATRIX y con claves de otros servicios VPN compatibles. Aquí tienes en breve qué hace la aplicación y qué no hace. Al pulsar «Acepto» aceptas estas condiciones.",
     ),
     "disclaimerLicenseContent": MessageLookupByLibrary.simpleMessage(
-      "El código fuente es abierto bajo la licencia GPL-3.0. El núcleo Mihomo y otros componentes de terceros tienen sus propias licencias. Los autores no responden por compilaciones modificadas o distribuidas por terceros.",
+      "vnxMATRIX se basa en el proyecto de código abierto FlClashX y, como él, se distribuye bajo la licencia GPL-3.0. El código fuente es abierto: github.com/vnxAPPS/vnxmatrix-client. El núcleo Mihomo y otros componentes de terceros tienen sus propias licencias. Los autores no responden por compilaciones modificadas o distribuidas por terceros.",
     ),
     "disclaimerLicenseTitle": MessageLookupByLibrary.simpleMessage("Licencia"),
     "disclaimerResponsibilityContent": MessageLookupByLibrary.simpleMessage(
-      "Tú decides si usar la aplicación es legal en tu país y eres responsable de lo que hagas con ella.\n\nLa aplicación se ofrece «tal cual», sin garantía alguna. Los desarrolladores no responden por daños derivados de su uso o de la imposibilidad de usarla, ni por suscripciones, configuraciones y enlaces de terceros.",
+      "Tú decides si usar una VPN es legal en tu país y eres responsable de lo que hagas con la aplicación.\n\nLa aplicación se ofrece «tal cual», sin garantía alguna. Sus desarrolladores no responden por daños derivados de su uso o de la imposibilidad de usarla, ni por suscripciones, configuraciones y enlaces de terceros. Del propio servicio VPN responde el servicio cuya clave añadiste, según las condiciones con las que te suscribiste.",
     ),
     "disclaimerResponsibilityTitle": MessageLookupByLibrary.simpleMessage(
       "Responsabilidad",
     ),
+    "disclaimerServiceContent": MessageLookupByLibrary.simpleMessage(
+      "La aplicación y el servicio VPN vnxMATRIX los hace un mismo equipo, vnxAPPS, pero son productos distintos. La aplicación anuncia nuestro servicio y ayuda a configurarlo rápido: los botones «Obtener una clave en Telegram» y «Renovar en Telegram» abren nuestro bot @vnxMATRIX_Gateway_bot.\n\nUsar nuestro servicio no es obligatorio. La suscripción a vnxMATRIX se contrata y se paga en el bot, según las condiciones del servicio; en la propia aplicación no hay compras. Si añades una clave de otro servicio, sus servidores, condiciones, legalidad, seguridad y calidad son asunto de ese servicio: no estamos vinculados a él ni respondemos por él.",
+    ),
+    "disclaimerServiceTitle": MessageLookupByLibrary.simpleMessage(
+      "La aplicación y el servicio vnxMATRIX",
+    ),
     "disclaimerSoftwareContent": MessageLookupByLibrary.simpleMessage(
-      "La aplicación solo gestiona configuraciones y enruta el tráfico según reglas en tu dispositivo.\n\nNo vendemos nada ni ofrecemos servidores proxy, nodos, suscripciones ni acceso a la red. Todos los servidores y suscripciones provienen de proveedores externos; su legalidad, seguridad y calidad son asunto entre tú y ese proveedor. La aplicación no está vinculada a esos proveedores ni responde por ellos.",
+      "La aplicación guarda tus claves y ajustes y enruta el tráfico del dispositivo a través del servidor que elijas, según reglas.\n\nLa aplicación en sí no vende nada ni ofrece servidores VPN o proxy, suscripciones ni acceso a la red. Para funcionar necesita una clave —un enlace de suscripción o un archivo de configuración— de un servicio VPN. Sirve una clave de nuestro servicio vnxMATRIX o de otro servicio cuyo formato admita el núcleo Mihomo.",
     ),
     "disclaimerSoftwareTitle": MessageLookupByLibrary.simpleMessage(
-      "Qué es y qué no es",
+      "Qué es esta aplicación",
     ),
     "disconnected": MessageLookupByLibrary.simpleMessage("Desconectado"),
     "discoverNewVersion": MessageLookupByLibrary.simpleMessage(

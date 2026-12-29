@@ -24,6 +24,8 @@ class DisclaimerView extends StatelessWidget {
 
   List<({String title, String content})> _terms(AppLocalizations l) => [
     (title: l.disclaimerSoftwareTitle, content: l.disclaimerSoftwareContent),
+    // vnxMATRIX: how the app relates to the vnxMATRIX VPN service.
+    (title: l.disclaimerServiceTitle, content: l.disclaimerServiceContent),
     (
       title: l.disclaimerResponsibilityTitle,
       content: l.disclaimerResponsibilityContent,

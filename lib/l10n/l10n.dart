@@ -2616,31 +2616,51 @@ class AppLocalizations {
     return Intl.message('Disclaimer', name: 'disclaimer', desc: '', args: []);
   }
 
-  /// `FlClashX is a free, open-source client built on the Mihomo core. Here is a short note on what it does and what it does not do. By tapping “I agree” you accept these terms.`
+  /// `vnxMATRIX is a free app for connecting to a VPN. It is a shell: it works with keys from our vnxMATRIX service and with keys from other compatible VPN services. Here is a short note on what the app does and what it does not do. By tapping “I agree” you accept these terms.`
   String get disclaimerDesc {
     return Intl.message(
-      'FlClashX is a free, open-source client built on the Mihomo core. Here is a short note on what it does and what it does not do. By tapping “I agree” you accept these terms.',
+      'vnxMATRIX is a free app for connecting to a VPN. It is a shell: it works with keys from our vnxMATRIX service and with keys from other compatible VPN services. Here is a short note on what the app does and what it does not do. By tapping “I agree” you accept these terms.',
       name: 'disclaimerDesc',
       desc: '',
       args: [],
     );
   }
 
-  /// `What it is and what it is not`
+  /// `What this app is`
   String get disclaimerSoftwareTitle {
     return Intl.message(
-      'What it is and what it is not',
+      'What this app is',
       name: 'disclaimerSoftwareTitle',
       desc: '',
       args: [],
     );
   }
 
-  /// `The app only manages configurations and routes traffic by rules on your device.\n\nWe sell nothing and provide no proxy servers, nodes, subscriptions or network access. Every server and subscription comes from a third-party provider, and their legality, safety and quality are between you and that provider. The app is not affiliated with such providers and is not responsible for them.`
+  /// `The app keeps your keys and settings and routes your device’s traffic through the server you choose, by rules.\n\nThe app itself sells nothing and provides no VPN or proxy servers, subscriptions or network access. To work, it needs a key — a subscription link or a settings file — from a VPN service. A key from our vnxMATRIX service will do, or one from another service whose format the Mihomo core supports.`
   String get disclaimerSoftwareContent {
     return Intl.message(
-      'The app only manages configurations and routes traffic by rules on your device.\n\nWe sell nothing and provide no proxy servers, nodes, subscriptions or network access. Every server and subscription comes from a third-party provider, and their legality, safety and quality are between you and that provider. The app is not affiliated with such providers and is not responsible for them.',
+      'The app keeps your keys and settings and routes your device’s traffic through the server you choose, by rules.\n\nThe app itself sells nothing and provides no VPN or proxy servers, subscriptions or network access. To work, it needs a key — a subscription link or a settings file — from a VPN service. A key from our vnxMATRIX service will do, or one from another service whose format the Mihomo core supports.',
       name: 'disclaimerSoftwareContent',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The app and the vnxMATRIX service`
+  String get disclaimerServiceTitle {
+    return Intl.message(
+      'The app and the vnxMATRIX service',
+      name: 'disclaimerServiceTitle',
+      desc: '',
+      args: [],
+    );
+  }
+
+  /// `The app and the vnxMATRIX VPN service are made by one team, vnxAPPS, but they are separate products. The app advertises our service and helps you set it up quickly: the “Get a key in Telegram” and “Renew in Telegram” buttons open our bot @vnxMATRIX_Gateway_bot.\n\nYou do not have to use our service. A vnxMATRIX subscription is taken out and paid for in the bot, on the service’s terms; there are no purchases in the app itself. If you add a key from another service, its servers, terms, legality, safety and quality are that service’s business: we are not affiliated with it and are not responsible for it.`
+  String get disclaimerServiceContent {
+    return Intl.message(
+      'The app and the vnxMATRIX VPN service are made by one team, vnxAPPS, but they are separate products. The app advertises our service and helps you set it up quickly: the “Get a key in Telegram” and “Renew in Telegram” buttons open our bot @vnxMATRIX_Gateway_bot.\n\nYou do not have to use our service. A vnxMATRIX subscription is taken out and paid for in the bot, on the service’s terms; there are no purchases in the app itself. If you add a key from another service, its servers, terms, legality, safety and quality are that service’s business: we are not affiliated with it and are not responsible for it.',
+      name: 'disclaimerServiceContent',
       desc: '',
       args: [],
     );
@@ -2656,10 +2676,10 @@ class AppLocalizations {
     );
   }
 
-  /// `Whether using the app is legal in your country is for you to judge, and you are responsible for what you do with it.\n\nThe app is provided “as is”, without any warranty. The developers are not liable for damage from using or being unable to use it, nor for third-party subscriptions, configurations and links.`
+  /// `Whether using a VPN is legal in your country is for you to judge, and you are responsible for what you do with the app.\n\nThe app is provided “as is”, without any warranty. Its developers are not liable for damage from using or being unable to use it, nor for third-party subscriptions, settings and links. The VPN service itself is the responsibility of the service whose key you added, on the terms under which you subscribed to it.`
   String get disclaimerResponsibilityContent {
     return Intl.message(
-      'Whether using the app is legal in your country is for you to judge, and you are responsible for what you do with it.\n\nThe app is provided “as is”, without any warranty. The developers are not liable for damage from using or being unable to use it, nor for third-party subscriptions, configurations and links.',
+      'Whether using a VPN is legal in your country is for you to judge, and you are responsible for what you do with the app.\n\nThe app is provided “as is”, without any warranty. Its developers are not liable for damage from using or being unable to use it, nor for third-party subscriptions, settings and links. The VPN service itself is the responsibility of the service whose key you added, on the terms under which you subscribed to it.',
       name: 'disclaimerResponsibilityContent',
       desc: '',
       args: [],
@@ -2676,10 +2696,10 @@ class AppLocalizations {
     );
   }
 
-  /// `The source code is open under the GPL-3.0 license. The Mihomo core and other third-party components carry their own licenses. The authors are not responsible for modified builds or builds distributed by third parties.`
+  /// `vnxMATRIX is based on the open-source FlClashX project and, like it, is distributed under the GPL-3.0 license. The source code is open: github.com/vnxAPPS/vnxmatrix-client. The Mihomo core and other third-party components carry their own licenses. The authors are not responsible for modified builds or builds distributed by third parties.`
   String get disclaimerLicenseContent {
     return Intl.message(
-      'The source code is open under the GPL-3.0 license. The Mihomo core and other third-party components carry their own licenses. The authors are not responsible for modified builds or builds distributed by third parties.',
+      'vnxMATRIX is based on the open-source FlClashX project and, like it, is distributed under the GPL-3.0 license. The source code is open: github.com/vnxAPPS/vnxmatrix-client. The Mihomo core and other third-party components carry their own licenses. The authors are not responsible for modified builds or builds distributed by third parties.',
       name: 'disclaimerLicenseContent',
       desc: '',
       args: [],

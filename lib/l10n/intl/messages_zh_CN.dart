@@ -551,22 +551,26 @@ class MessageLookup extends MessageLookupByLibrary {
     "discardChanges": MessageLookupByLibrary.simpleMessage("是否放弃更改？"),
     "disclaimer": MessageLookupByLibrary.simpleMessage("免责声明"),
     "disclaimerDesc": MessageLookupByLibrary.simpleMessage(
-      "FlClashX 是基于 Mihomo 内核的免费开源客户端。下面简要说明它做什么、不做什么。点击“我同意”即表示接受这些条款。",
+      "vnxMATRIX 是一款用于连接 VPN 的免费客户端应用。它既支持我们 vnxMATRIX 服务的密钥，也支持其他兼容 VPN 服务的密钥。下面简要说明本应用做什么、不做什么。点击“我同意”即表示接受这些条款。",
     ),
     "disclaimerLicenseContent": MessageLookupByLibrary.simpleMessage(
-      "源代码以 GPL-3.0 许可证开放。Mihomo 内核及其他第三方组件使用各自的许可证。作者不对经修改或由第三方分发的版本负责。",
+      "vnxMATRIX 基于开源项目 FlClashX，并与其一样以 GPL-3.0 许可证分发。源代码公开于 github.com/vnxAPPS/vnxmatrix-client。Mihomo 内核及其他第三方组件使用各自的许可证。作者不对经修改或由第三方分发的版本负责。",
     ),
     "disclaimerLicenseTitle": MessageLookupByLibrary.simpleMessage("许可证"),
     "disclaimerResponsibilityContent": MessageLookupByLibrary.simpleMessage(
-      "在您所在国家或地区使用本程序是否合法由您自行判断，您对自己的使用行为负责。\n\n本程序按“现状”提供，不作任何保证。开发者不对因使用或无法使用本程序造成的损失负责，也不对第三方订阅、配置和链接负责。",
+      "在您所在国家或地区使用 VPN 是否合法由您自行判断，您对自己使用本应用的行为负责。\n\n本应用按“现状”提供，不作任何保证。开发者不对因使用或无法使用本应用造成的损失负责，也不对第三方订阅、配置和链接负责。VPN 服务本身由您添加其密钥的服务按您订阅时的条款负责。",
     ),
     "disclaimerResponsibilityTitle": MessageLookupByLibrary.simpleMessage("责任"),
+    "disclaimerServiceContent": MessageLookupByLibrary.simpleMessage(
+      "本应用和 vnxMATRIX VPN 服务由同一个团队 vnxAPPS 制作，但它们是相互独立的产品。本应用会推广我们的服务并帮助您快速开通：“在 Telegram 获取密钥”和“在 Telegram 续订”按钮会打开我们的机器人 @vnxMATRIX_Gateway_bot。\n\n您不必使用我们的服务。vnxMATRIX 订阅在机器人中按该服务的条款办理和付款；应用内没有任何购买。如果您添加了其他服务的密钥，其服务器、条款、合法性、安全性和质量由该服务负责：我们与其无关，也不为其负责。",
+    ),
+    "disclaimerServiceTitle": MessageLookupByLibrary.simpleMessage(
+      "本应用与 vnxMATRIX 服务",
+    ),
     "disclaimerSoftwareContent": MessageLookupByLibrary.simpleMessage(
-      "本程序只在您的设备上管理配置并按规则转发流量。\n\n我们不出售任何东西，也不提供代理服务器、节点、订阅或网络接入。所有服务器和订阅均来自第三方提供者，其合法性、安全性和质量由您与提供者自行解决。本程序与此类提供者无关，也不为其负责。",
+      "本应用保存您的密钥和设置，并按规则将设备的流量通过您选择的服务器转发。\n\n本应用本身不出售任何东西，也不提供 VPN 或代理服务器、订阅或网络接入。使用前需要一个来自 VPN 服务的密钥（订阅链接或配置文件）。可以使用我们 vnxMATRIX 服务的密钥，也可以使用格式受 Mihomo 内核支持的其他服务的密钥。",
     ),
-    "disclaimerSoftwareTitle": MessageLookupByLibrary.simpleMessage(
-      "它是什么，不是什么",
-    ),
+    "disclaimerSoftwareTitle": MessageLookupByLibrary.simpleMessage("这是什么应用"),
     "disconnected": MessageLookupByLibrary.simpleMessage("已断开"),
     "discoverNewVersion": MessageLookupByLibrary.simpleMessage("发现新版本"),
     "dnsCacheCleared": MessageLookupByLibrary.simpleMessage("DNS缓存已清除"),
