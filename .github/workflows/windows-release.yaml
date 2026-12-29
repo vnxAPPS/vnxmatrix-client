@@ -1,0 +1,189 @@
+name: windows-release
+
+# Сборка vnxMATRIX для Windows на базе FlClashX 0.5.13: установщик и
+# портативный zip, затем проверка на чистой Windows Server 2025.
+#
+# Windows-версия живёт под своими именами (vnxWindowsDesktop в setup.dart):
+# vnxMATRIX.exe, служба vnxMATRIXHelperService, данные %APPDATA%\vnxAPPS\vnxMATRIX,
+# AppId 1E89F706-…. Так она не задевает FlClashX, если он стоит рядом:
+# не закрывает его, не занимает его службу и не удаляет его данные.
+#
+# Запуск:
+#   • вручную: Actions → windows-release → Run workflow;
+#   • автоматически: пуш в release/** или в рабочие ветки claude/vnxmatrix-rebrand-v2-*.
+#
+# Результат (вкладка запуска → Artifacts):
+#   • windows-release-<номер>: vnxMATRIX-windows-x64-setup.exe, портативный zip
+#     и SHA256SUMS.txt;
+#   • windows-smoke-<номер>: отчёт проверки, журналы установки и скриншоты окна.
+#
+# Подписи exe пока нет: Windows покажет «Windows защитила ваш компьютер» →
+# «Подробнее» → «Выполнить в любом случае».
+
+on:
+  workflow_dispatch:
+  push:
+    branches: ["release/**", "claude/vnxmatrix-rebrand-v2-*"]
+    paths-ignore:
+      - "docs/**"
+      - "**/*.md"
+      - ".github/workflows/build.yaml"
+      - ".github/workflows/clean-actions.yaml"
+      - ".github/workflows/android-release.yaml"
+      - ".github/scripts/emulator-smoke.sh"
+      - "android/**"
+
+concurrency:
+  group: windows-release-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+env:
+  FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
+  # Менять нельзя: по AppId установщик находит прежнюю версию vnxMATRIX.
+  EXPECTED_APP_ID: 1E89F706-1B37-4D56-A036-6CB998291BC3
+  # Версии инструментов — как в build.yaml апстрима 0.5.13.
+  FLUTTER_VERSION: "3.50.2"
+  GO_VERSION: "1.27.1"
+  CA_BUNDLE: cacert-2026-10-20.pem
+  CA_BUNDLE_SHA256: 796f1389bfea13c0ed78f663b765baaff54a508e5483786bd6ece73c5e3e3cbe
+
+jobs:
+  build:
+    name: Build installer + zip
+    runs-on: windows-2025
+    timeout-minutes: 120
+    outputs:
+      artifact: ${{ steps.meta.outputs.artifact }}
+      code: ${{ steps.version.outputs.code }}
+    steps:
+      - name: Длинные пути git
+        run: git config --global core.longpaths true
+
+      - uses: actions/checkout@v5
+
+      - name: AppId и имена не изменились
+        shell: bash
+        run: |
+          grep -qx "app_id: ${EXPECTED_APP_ID}" windows/packaging/exe/make_config.yaml \
+            || { echo "::error::AppId в make_config.yaml не ${EXPECTED_APP_ID}"; exit 1; }
+          grep -q "executable: 'vnxMATRIX'" setup.dart \
+            || { echo "::error::vnxWindowsDesktop в setup.dart изменился"; exit 1; }
+
+      - uses: actions/setup-go@v6
+        with:
+          go-version: ${{ env.GO_VERSION }}
+          cache-dependency-path: core/go.sum
+
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          cache: true
+
+      - name: Inno Setup
+        shell: pwsh
+        run: |
+          $iscc = 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe'
+          if (-not (Test-Path $iscc)) { choco install innosetup -y --no-progress }
+          if (-not (Test-Path $iscc)) { throw 'Inno Setup не установился' }
+          "C:\Program Files (x86)\Inno Setup 6" | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
+      - name: Зависимости Flutter
+        run: flutter pub get
+
+      - name: Корневые сертификаты
+        shell: bash
+        run: |
+          mkdir -p assets/ca
+          bundle=assets/ca/ca-certificates.crt
+          curl -fsSL --retry 3 -o "$bundle" "https://curl.se/ca/$CA_BUNDLE"
+          echo "$CA_BUNDLE_SHA256  $bundle" | sha256sum -c -
+
+      - name: Версия сборки
+        id: version
+        shell: bash
+        run: |
+          # Номер сборки — минуты с 2026-01-01 UTC, как у Android-сборок.
+          now=$(date -u +%s); epoch=$(date -u -d '2026-01-01T00:00:00Z' +%s)
+          code=$(( (now - epoch) / 60 ))
+          name=$(grep -E '^version:' pubspec.yaml | sed -E 's/version:\s*([0-9.]+).*/\1/')
+          sed -i -E "s/^version: ([0-9.]+)\+[0-9]+/version: \1+${code}/" pubspec.yaml
+          grep -E '^version:' pubspec.yaml
+          { echo "code=$code"; echo "name=$name"; } >> "$GITHUB_OUTPUT"
+
+      - name: Ядро, приложение и установщик (setup.dart)
+        run: dart setup.dart windows --env stable -v
+
+      - name: Имена в собранной программе
+        shell: pwsh
+        run: |
+          $bundle = 'build\windows\x64\vnx_bundle'
+          $missing = @('vnxMATRIX.exe', 'vnxMATRIXHelperService.exe', 'FlClashCore.exe') |
+            Where-Object { -not (Test-Path (Join-Path $bundle $_)) }
+          if ($missing) { throw "нет в сборке: $($missing -join ', ')" }
+          $foreign = @('FlClashX.exe', 'FlClashXHelperService.exe') |
+            Where-Object { Test-Path (Join-Path $bundle $_) }
+          if ($foreign) { throw "в сборке остались имена FlClashX: $($foreign -join ', ')" }
+          $info = (Get-Item (Join-Path $bundle 'vnxMATRIX.exe')).VersionInfo
+          "exe: $($info.CompanyName) / $($info.ProductName) $($info.FileVersion)"
+          if ($info.CompanyName -ne 'vnxAPPS' -or $info.ProductName -ne 'vnxMATRIX') {
+            throw 'ресурсы exe не vnxAPPS / vnxMATRIX: данные легли бы в папку FlClashX'
+          }
+
+      - name: Собрать артефакты
+        id: meta
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force dist-vnx | Out-Null
+          Copy-Item dist\FlClashX-windows-amd64-setup.exe dist-vnx\vnxMATRIX-windows-x64-setup.exe
+          Copy-Item dist\FlClashX-windows-amd64.zip dist-vnx\vnxMATRIX-windows-x64-portable.zip
+          Get-ChildItem dist-vnx -File | ForEach-Object {
+            "{0}  {1}" -f (Get-FileHash $_.FullName -Algorithm SHA256).Hash.ToLower(), $_.Name
+          } | Set-Content dist-vnx\SHA256SUMS.txt -Encoding ascii
+          Get-ChildItem dist-vnx | Format-Table Name, Length
+          Get-Content dist-vnx\SHA256SUMS.txt
+          "artifact=windows-release-${{ steps.version.outputs.code }}" >> $env:GITHUB_OUTPUT
+
+      - uses: actions/upload-artifact@v6
+        with:
+          name: ${{ steps.meta.outputs.artifact }}
+          path: dist-vnx/
+          retention-days: 30
+          if-no-files-found: error
+
+  smoke:
+    name: Install, run, uninstall
+    needs: build
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          sparse-checkout: .github/scripts
+
+      - uses: actions/download-artifact@v6
+        with:
+          name: ${{ needs.build.outputs.artifact }}
+          path: dist-vnx
+
+      - name: Скрипт разбирается без ошибок
+        shell: pwsh
+        run: |
+          $errors = $null
+          [System.Management.Automation.Language.Parser]::ParseFile(
+            (Resolve-Path .github/scripts/windows-smoke.ps1), [ref] $null, [ref] $errors) | Out-Null
+          if ($errors) { $errors | ForEach-Object { "::error::$_" }; exit 1 }
+
+      - name: Установка, запуск, удаление
+        shell: pwsh
+        run: pwsh -NoProfile -File .github/scripts/windows-smoke.ps1 -Setup dist-vnx\vnxMATRIX-windows-x64-setup.exe -Out smoke
+
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: windows-smoke-${{ needs.build.outputs.code }}
+          path: smoke/
+          retention-days: 30

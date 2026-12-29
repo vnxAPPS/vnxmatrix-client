@@ -89,21 +89,27 @@ BEGIN
     BEGIN
         BLOCK "040904e4"
         BEGIN
-            VALUE "CompanyName", "com.follow" "\0"
+// vnxMATRIX: CompanyName and ProductName give the data folder
+// %APPDATA%\vnxAPPS\vnxMATRIX, apart from FlClashX's com.follow\clashx;
+// setup.dart checks the exe for "vnxAPPS" before packaging.
 #ifdef FLCLASHX_PRE
+            VALUE "CompanyName", "com.follow" "\0"
             VALUE "FileDescription", "FlClashX Pre" "\0"
 #else
-            VALUE "FileDescription", "FlClashX" "\0"
+            VALUE "CompanyName", "vnxAPPS" "\0"
+            VALUE "FileDescription", "vnxMATRIX" "\0"
 #endif
             VALUE "FileVersion", VERSION_AS_STRING "\0"
+#ifdef FLCLASHX_PRE
             VALUE "InternalName", "clashx" "\0"
             VALUE "LegalCopyright", "Copyright (C) 2025 com.follow. All rights reserved." "\0"
-#ifdef FLCLASHX_PRE
             VALUE "OriginalFilename", "FlClashXPre.exe" "\0"
             VALUE "ProductName", "clashx.pre" "\0"
 #else
-            VALUE "OriginalFilename", "FlClashX.exe" "\0"
-            VALUE "ProductName", "clashx" "\0"
+            VALUE "InternalName", "vnxMATRIX" "\0"
+            VALUE "LegalCopyright", "vnxMATRIX by vnxAPPS, based on FlClashX (GPL-3.0)" "\0"
+            VALUE "OriginalFilename", "vnxMATRIX.exe" "\0"
+            VALUE "ProductName", "vnxMATRIX" "\0"
 #endif
             VALUE "ProductVersion", VERSION_AS_STRING "\0"
         END

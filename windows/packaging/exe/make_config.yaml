@@ -1,11 +1,14 @@
+# vnxMATRIX: установщик под своим AppId, именем и издателем. AppId нельзя
+# менять никогда (см. CLAUDE.md): по нему установщик находит прежнюю версию.
+# Имя exe, службы и папки данных берутся из vnxWindowsDesktop в setup.dart.
 script_template: inno_setup.iss
-app_id: D915C0D1-2F5B-4676-97D5-6D55F3EF45A4
-app_name: FlClashX
-publisher: pluralplay
-publisher_url: https://github.com/flclashx/FlClashX
-display_name: FlClashX
-executable_name: FlClashX.exe
-output_base_file_name: FlClashX.exe
+app_id: 1E89F706-1B37-4D56-A036-6CB998291BC3
+app_name: vnxMATRIX
+publisher: vnxAPPS
+publisher_url: https://t.me/vnxMATRIX_Gateway_bot
+display_name: vnxMATRIX
+executable_name: vnxMATRIX.exe
+output_base_file_name: vnxMATRIX.exe
 # Resolved against the project root: flutter_distributor turns this into an
 # absolute path via Directory.current.
 setup_icon_file: windows\runner\resources\app_icon.ico

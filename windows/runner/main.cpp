@@ -59,7 +59,8 @@ int APIENTRY wWinMain(_In_ HINSTANCE instance, _In_opt_ HINSTANCE prev,
 #ifdef FLCLASHX_PRE
   constexpr wchar_t kTitle[] = L"FlClashX Pre";
 #else
-  constexpr wchar_t kTitle[] = L"FlClashX";
+  // vnxMATRIX: the window title until Dart sets its own.
+  constexpr wchar_t kTitle[] = L"vnxMATRIX";
 #endif
   if (!window.Create(kTitle, origin, size)) {
     return EXIT_FAILURE;

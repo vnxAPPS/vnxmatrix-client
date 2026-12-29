@@ -2,6 +2,12 @@ use std::path::Path;
 
 use once_cell::sync::Lazy;
 
+// vnxMATRIX: на Windows служба своя, чтобы не занять службу FlClashX, если он
+// стоит на том же компьютере. Имя совпадает с helperServiceFor в
+// lib/common/desktop_channel.dart и vnxWindowsDesktop.helper в setup.dart.
+#[cfg(windows)]
+const STABLE_HELPER: &str = "vnxMATRIXHelperService";
+#[cfg(not(windows))]
 const STABLE_HELPER: &str = "FlClashXHelperService";
 const PRE_HELPER: &str = "FlClashXPreHelperService";
 
@@ -70,7 +76,15 @@ mod tests {
             "/opt/FlClashX/FlClashXHelperService"
         )));
         assert_eq!(helper_name_for(true), "FlClashXPreHelperService");
-        assert_eq!(helper_name_for(false), "FlClashXHelperService");
+        // vnxMATRIX: см. STABLE_HELPER.
+        assert_eq!(
+            helper_name_for(false),
+            if cfg!(windows) {
+                "vnxMATRIXHelperService"
+            } else {
+                "FlClashXHelperService"
+            }
+        );
         assert_eq!(linux_service_for(true), "flclashx-pre-helper");
         assert_eq!(linux_runtime_dir_for(false), "flclashx");
     }

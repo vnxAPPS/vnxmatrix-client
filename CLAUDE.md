@@ -111,3 +111,37 @@ GitHub для форка по умолчанию подставляет базо
   `.pre` — если не передан `APP_ENV=stable`, `.dev` — если нет ключа подписи.
   Шаг «Имя пакета в собранном APK» это проверяет.
 - `versionCode` = номер сборки (минуты с 2026-01-01 UTC) + 5000 от апстрима.
+- `.github/workflows/windows-release.yaml` — установщик и портативный zip для
+  Windows и дымовой тест на чистой Windows Server 2025: установка, запуск,
+  скриншоты окна, системный прокси, тихое удаление.
+
+## Windows-версия: свои имена рядом с FlClashX
+
+У Windows-версии свои имена, чтобы не задеть FlClashX, если он стоит на том же
+компьютере. Установщик и деинсталлятор закрывают программу по имени exe,
+останавливают и удаляют службу по её имени и предлагают удалить папку данных.
+С именами FlClashX они сделали бы то же самое с чужой программой.
+
+| Что | vnxMATRIX | FlClashX |
+|---|---|---|
+| AppId установщика | `1E89F706-1B37-4D56-A036-6CB998291BC3` | `D915C0D1-…` |
+| программа | `vnxMATRIX.exe` | `FlClashX.exe` |
+| служба TUN | `vnxMATRIXHelperService` | `FlClashXHelperService` |
+| папка данных | `%APPDATA%\vnxAPPS\vnxMATRIX` | `%APPDATA%\com.follow\clashx` |
+| папка установки | `Program Files\vnxMATRIX` | `Program Files\FlClashX` |
+
+Где задаются и должны совпадать (проверяет `test/windows_identity_test.dart`):
+
+- `vnxWindowsDesktop` в `setup.dart`: при упаковке переименовывает
+  `FlClashX.exe` и `FlClashXHelperService.exe` в `vnx_bundle`;
+- `helperServiceFor` в `lib/common/desktop_channel.dart` и `STABLE_HELPER`
+  в `services/helper/src/service/identity.rs` (только под Windows);
+- `CompanyName` и `ProductName` в `windows/runner/Runner.rc`: из них
+  path_provider строит папку данных, setup.dart ищет `vnxAPPS` в exe;
+- `windows/packaging/exe/make_config.yaml`: AppId, имя, издатель.
+
+Имя файла установщика в `dist/` остаётся апстримовым
+(`FlClashX-windows-amd64-setup.exe`): по нему встроенное обновление ищет файл
+в релизе. Наружу он выходит как `vnxMATRIX-windows-x64-setup.exe`.
+Сборка `flutter run` без setup.dart даёт `FlClashX.exe` без переименования,
+и TUN в ней не найдёт службу; это только для отладки интерфейса.

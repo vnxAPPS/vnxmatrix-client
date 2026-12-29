@@ -285,7 +285,8 @@ begin
     begin
       if DirExists(ExpandConstant('{userappdata}\{{USER_DATA_DIR}}')) then
       begin
-        if MsgBox(CustomMessage('RemoveUserData'), mbConfirmation, MB_YESNO) = IDYES then
+        // vnxMATRIX: a silent uninstall (/SUPPRESSMSGBOXES) keeps the user's data.
+        if SuppressibleMsgBox(CustomMessage('RemoveUserData'), mbConfirmation, MB_YESNO, IDNO) = IDYES then
           DelTree(ExpandConstant('{userappdata}\{{USER_DATA_DIR}}'), True, True, True);
       end;
     end;

@@ -248,6 +248,29 @@ const preDesktop = DesktopIdentity(
 
 const _preWindowsAppId = '3B6E2F0A-9C41-4D57-8A2E-7F1D5C0B9E63';
 
+/// vnxMATRIX: Windows-версия ставится под своим именем, со своей службой и
+/// своей папкой данных, чтобы не задеть FlClashX, если он стоит на том же
+/// компьютере: не закрыть его, не занять его службу и не удалить его данные.
+/// Папку данных задают CompanyName и ProductName в windows/runner/Runner.rc,
+/// имя службы — helperServiceFor в lib/common/desktop_channel.dart и
+/// STABLE_HELPER в services/helper.
+const vnxWindowsDesktop = DesktopIdentity(
+  pre: false,
+  executable: 'vnxMATRIX',
+  helper: 'vnxMATRIXHelperService',
+  displayName: 'vnxMATRIX',
+  bundleId: _bundleId,
+  packageName: 'vnxmatrix',
+  installDir: 'vnxMATRIX',
+  helperUnit: 'flclashx-helper',
+  windowsDataDir: r'vnxAPPS\vnxMATRIX',
+);
+
+/// vnxMATRIX: стабильная сборка Windows — это vnxMATRIX, pre остаётся как у
+/// апстрима.
+DesktopIdentity windowsIdentityOf(String env) =>
+    env == 'pre' ? preDesktop : vnxWindowsDesktop;
+
 DesktopIdentity desktopIdentityOf(String env) =>
     env == 'pre' ? preDesktop : stableDesktop;
 
@@ -261,7 +284,8 @@ List<String> channelScripts(List<String> scripts, DesktopIdentity identity) => [
 ];
 
 void renameForChannel(String dir, DesktopIdentity identity, {String ext = ''}) {
-  if (!identity.pre) return;
+  // vnxMATRIX: переименовывается и vnxWindowsDesktop, не только pre.
+  if (identical(identity, stableDesktop)) return;
   for (final (from, to) in [
     (stableDesktop.executable, identity.executable),
     (stableDesktop.helper, identity.helper),
@@ -642,7 +666,7 @@ Future<void> _packageWindows(
   Set<String> targets, {
   required String env,
 }) async {
-  final identity = desktopIdentityOf(env);
+  final identity = windowsIdentityOf(env);
   await build.mustRun('flutter', [
     'build',
     'windows',
@@ -659,9 +683,19 @@ Future<void> _packageWindows(
     'Release',
   );
   var bundle = built;
-  if (identity.pre) {
-    requireChannelMarker(p.join(built, '$_appName.exe'), utf16le('clashx.pre'));
-    bundle = p.join(build.rootDir, 'build', 'windows', winArch, 'pre_bundle');
+  if (!identical(identity, stableDesktop)) {
+    // vnxMATRIX: без "vnxAPPS" в ресурсах exe данные легли бы в папку FlClashX.
+    requireChannelMarker(
+      p.join(built, '$_appName.exe'),
+      utf16le(identity.pre ? 'clashx.pre' : 'vnxAPPS'),
+    );
+    bundle = p.join(
+      build.rootDir,
+      'build',
+      'windows',
+      winArch,
+      identity.pre ? 'pre_bundle' : 'vnx_bundle',
+    );
     if (Directory(bundle).existsSync()) {
       Directory(bundle).deleteSync(recursive: true);
     }
@@ -732,7 +766,9 @@ String renderInnoSetup(
   required String rootDir,
   DesktopIdentity identity = stableDesktop,
 }) {
-  final displayName = identity.pre
+  // vnxMATRIX: всё, кроме stableDesktop, берёт имя из своей identity.
+  final own = !identical(identity, stableDesktop);
+  final displayName = own
       ? identity.displayName
       : (config['display_name'] ?? _appName) as String;
   final privileges = (config['privileges_required'] ?? 'admin') as String;
@@ -769,12 +805,13 @@ String renderInnoSetup(
     'PRIVILEGES_REQUIRED': privileges,
     'ARCH': arch == 'arm64' ? 'arm64' : 'x64compatible',
     'SOURCE_DIR': sourceDir,
-    'EXECUTABLE_NAME': identity.pre
+    'EXECUTABLE_NAME': own
         ? '${identity.executable}.exe'
         : (config['executable_name'] ?? '$_appName.exe') as String,
     'HELPER_SERVICE': identity.helper,
     'USER_DATA_DIR': identity.windowsDataDir,
-    'ADOPT_LEGACY': identity.pre ? 'False' : 'True',
+    // vnxMATRIX: чужую установку FlClashX 0.4 не забирать.
+    'ADOPT_LEGACY': own ? 'False' : 'True',
     'LANGUAGES': languages.join('\n'),
     'RUN_FLAGS': privileges == 'admin' ? 'runascurrentuser' : '',
     'CLEAR_PROXY_SCRIPT': p.join(

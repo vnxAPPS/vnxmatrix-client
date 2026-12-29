@@ -14,8 +14,16 @@ final bool isPreDesktopApp =
     (Platform.isWindows || Platform.isLinux) &&
     isPreExecutable(Platform.resolvedExecutable);
 
-String helperServiceFor({required bool pre}) =>
-    pre ? 'FlClashXPreHelperService' : 'FlClashXHelperService';
+/// vnxMATRIX: служба Windows-версии, своя, чтобы не занять службу FlClashX,
+/// если он стоит на том же компьютере. setup.dart переименовывает в неё
+/// FlClashXHelperService.exe при упаковке; то же имя в services/helper.
+const vnxWindowsHelperService = 'vnxMATRIXHelperService';
+
+String helperServiceFor({required bool pre, bool? windows}) => pre
+    ? 'FlClashXPreHelperService'
+    : (windows ?? Platform.isWindows)
+    ? vnxWindowsHelperService
+    : 'FlClashXHelperService';
 
 String helperPortKeyFor(String service) =>
     'SYSTEM\\CurrentControlSet\\Services\\$service\\Runtime';

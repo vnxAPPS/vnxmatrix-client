@@ -1545,7 +1545,8 @@ mod tests {
         for host in [
             "127.0.0.1:47890",
             "localhost:47890",
-            "FlClashXHelperService",
+            // vnxMATRIX: на Windows служба называется vnxMATRIXHelperService.
+            crate::service::identity::helper_name(),
         ] {
             let response = warp::test::request()
                 .path("/logs")
