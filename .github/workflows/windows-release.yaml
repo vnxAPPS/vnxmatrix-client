@@ -9,7 +9,8 @@ name: windows-release
 # не закрывает его, не занимает его службу и не удаляет его данные.
 #
 # Запуск:
-#   • вручную: Actions → windows-release → Run workflow;
+#   • вручную: Actions → windows-release → Run workflow; с номером прошлого
+#     запуска в smoke_from_run — только проверка его установщика, без сборки;
 #   • автоматически: пуш в release/** или в рабочие ветки claude/vnxmatrix-rebrand-v2-*.
 #
 # Результат (вкладка запуска → Artifacts):
@@ -22,6 +23,11 @@ name: windows-release
 
 on:
   workflow_dispatch:
+    inputs:
+      smoke_from_run:
+        description: "Только проверка: номер запуска windows-release, чей установщик взять"
+        type: string
+        default: ""
   push:
     branches: ["release/**", "claude/vnxmatrix-rebrand-v2-*"]
     paths-ignore:
@@ -31,6 +37,8 @@ on:
       - ".github/workflows/clean-actions.yaml"
       - ".github/workflows/android-release.yaml"
       - ".github/scripts/emulator-smoke.sh"
+      # Правка одной проверки пересобирать не нужно: smoke_from_run.
+      - ".github/scripts/windows-smoke.ps1"
       - "android/**"
 
 concurrency:
@@ -39,6 +47,8 @@ concurrency:
 
 permissions:
   contents: read
+  # Скачать установщик прошлого запуска (smoke_from_run).
+  actions: read
 
 env:
   FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
@@ -53,6 +63,7 @@ env:
 jobs:
   build:
     name: Build installer + zip
+    if: inputs.smoke_from_run == ''
     runs-on: windows-2025
     timeout-minutes: 120
     outputs:
@@ -157,6 +168,7 @@ jobs:
   smoke:
     name: Install, run, uninstall
     needs: build
+    if: always() && (needs.build.result == 'success' || inputs.smoke_from_run != '')
     runs-on: windows-2025
     timeout-minutes: 30
     steps:
@@ -166,8 +178,11 @@ jobs:
 
       - uses: actions/download-artifact@v6
         with:
-          name: ${{ needs.build.outputs.artifact }}
+          pattern: windows-release-*
+          merge-multiple: true
           path: dist-vnx
+          run-id: ${{ inputs.smoke_from_run || github.run_id }}
+          github-token: ${{ github.token }}
 
       - name: Скрипт разбирается без ошибок
         shell: pwsh
@@ -184,6 +199,6 @@ jobs:
       - uses: actions/upload-artifact@v6
         if: always()
         with:
-          name: windows-smoke-${{ needs.build.outputs.code }}
+          name: windows-smoke-${{ needs.build.outputs.code || github.run_id }}
           path: smoke/
           retention-days: 30
