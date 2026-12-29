@@ -172,6 +172,7 @@ Add-Type -Namespace Vnx -Name Win -MemberDefinition @'
 [DllImport("user32.dll")] public static extern bool GetWindowRect(IntPtr h, out RECT r);
 [DllImport("user32.dll")] public static extern bool SetCursorPos(int x, int y);
 [DllImport("user32.dll")] public static extern void mouse_event(uint flags, int dx, int dy, uint data, UIntPtr extra);
+[DllImport("dwmapi.dll")] public static extern int DwmGetWindowAttribute(IntPtr h, int attribute, out RECT r, int size);
 public struct RECT { public int Left, Top, Right, Bottom; }
 '@
 function Click-At([int] $x, [int] $y) {
@@ -181,11 +182,18 @@ function Click-At([int] $x, [int] $y) {
   [Vnx.Win]::mouse_event(0x0004, 0, 0, 0, [UIntPtr]::Zero)   # LEFTUP
   Log "click at $x,$y"
 }
-# Скриншот всего экрана; если у машины нет рабочего стола — только окна.
-function Shot([string] $name, [IntPtr] $window) {
+# Скриншот экрана или только окна (-WindowOnly, по видимой рамке DWM); если у
+# машины нет рабочего стола — PrintWindow.
+function Shot([string] $name, [IntPtr] $window, [switch] $WindowOnly) {
   $path = Join-Path $Out "$name.png"
   try {
     $bounds = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds
+    if ($WindowOnly) {
+      $frame = [Vnx.Win+RECT]::new()
+      if ([Vnx.Win]::DwmGetWindowAttribute($window, 9, [ref] $frame, 16) -eq 0) {   # DWMWA_EXTENDED_FRAME_BOUNDS
+        $bounds = [System.Drawing.Rectangle]::FromLTRB($frame.Left, $frame.Top, $frame.Right, $frame.Bottom)
+      }
+    }
     $bitmap = [System.Drawing.Bitmap]::new($bounds.Width, $bounds.Height)
     $graphics = [System.Drawing.Graphics]::FromImage($bitmap)
     $graphics.CopyFromScreen($bounds.Location, [System.Drawing.Point]::Empty, $bounds.Size)
@@ -211,30 +219,32 @@ function Shot([string] $name, [IntPtr] $window) {
 }
 
 # Запуск с ожиданием окна; окно — во весь экран, на передний план.
-function Start-App([string] $label) {
+function Start-App([string] $label, [switch] $Maximize) {
   $started = Start-Process $app -PassThru
   $deadline = (Get-Date).AddSeconds(90)
   do { Start-Sleep -Seconds 2; $started.Refresh() } until ($started.HasExited -or $started.MainWindowHandle -ne 0 -or (Get-Date) -gt $deadline)
   Check (-not $started.HasExited) "${label}: vnxMATRIX is running (pid $($started.Id))"
   Check ($started.MainWindowHandle -ne 0) "${label}: vnxMATRIX opened a window ('$($started.MainWindowTitle)')"
   if ($started.MainWindowHandle -ne 0) {
-    [Vnx.Win]::ShowWindow($started.MainWindowHandle, 3) | Out-Null   # SW_MAXIMIZE
+    if ($Maximize) { [Vnx.Win]::ShowWindow($started.MainWindowHandle, 3) | Out-Null }   # SW_MAXIMIZE
     [Vnx.Win]::SetForegroundWindow($started.MainWindowHandle) | Out-Null
   }
   $started
 }
 
 # Первый запуск: светлая тема, как у машины по умолчанию; первый экран — согласие.
-$proc = Start-App 'first launch'
+# Согласие нажимается в окне во весь экран (там кнопка на известном месте),
+# главный экран снимается в окне обычного размера, как его увидит человек.
+$proc = Start-App 'first launch' -Maximize
 Start-Sleep -Seconds 12
 Shot 'vnx-win-1-disclaimer' $proc.MainWindowHandle
 # «Я согласен»: правая кнопка под текстом шириной 720 px по центру окна во весь экран.
 $area = [System.Windows.Forms.Screen]::PrimaryScreen.WorkingArea
 Click-At ([int]($area.Left + $area.Width / 2 + 313)) ([int]($area.Bottom - 28))
+Start-Sleep -Seconds 6
+[Vnx.Win]::ShowWindow($proc.MainWindowHandle, 9) | Out-Null   # SW_RESTORE
 Start-Sleep -Seconds 8
-Shot 'vnx-win-2-after-agree' $proc.MainWindowHandle
-Start-Sleep -Seconds 10
-Shot 'vnx-win-3-later' $proc.MainWindowHandle
+Shot 'vnx-win-2-home-light' $proc.MainWindowHandle -WindowOnly
 
 Check (Test-Path $ourData) "data in $ourData"
 Get-ChildItem $ourData -ErrorAction SilentlyContinue | ForEach-Object { Log "  data: $($_.Name)" }
@@ -242,25 +252,26 @@ $foreignNow = @(Get-ChildItem $foreignData -Force | ForEach-Object Name)
 Check (($foreignNow -join ',') -eq 'keep.txt') "FlClashX data folder untouched ($($foreignNow -join ', '))"
 Get-Process | Where-Object { $_.Path -like "$programFiles\*" } | ForEach-Object { Log "  process: $($_.Name) $($_.Id)" }
 
-# Обрыв: программу закрывают без выхода. Следующий запуск — в тёмной теме и
-# с русским первым языком Windows.
+# Обрыв: программу закрывают без выхода. Следующий запуск — в тёмной теме.
 Stop-Process -Name vnxMATRIX -Force -ErrorAction SilentlyContinue
 Start-Sleep -Seconds 3
 $personalize = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize'
 New-Item -Path $personalize -Force -ErrorAction SilentlyContinue | Out-Null
 Set-ItemProperty -Path $personalize -Name AppsUseLightTheme -Value 0 -Type DWord
-try { Set-WinUserLanguageList -LanguageList ru-RU, en-US -Force -WarningAction SilentlyContinue; Log 'Windows languages: ru-RU, en-US' }
-catch { Log "language list not changed: $($_.Exception.Message)" }
-$proc = Start-App 'after a crash, dark, ru'
+$proc = Start-App 'after a crash, dark'
 Start-Sleep -Seconds 15
-Shot 'vnx-win-4-dark-ru' $proc.MainWindowHandle
+Shot 'vnx-win-3-home-dark' $proc.MainWindowHandle -WindowOnly
+[Vnx.Win]::ShowWindow($proc.MainWindowHandle, 3) | Out-Null   # SW_MAXIMIZE
+Start-Sleep -Seconds 6
+Shot 'vnx-win-4-wide-dark' $proc.MainWindowHandle
+[Vnx.Win]::ShowWindow($proc.MainWindowHandle, 9) | Out-Null   # SW_RESTORE
 
 # Второй запуск поднимает первое окно, а не открывает второе.
 Start-Process $app | Out-Null
 Start-Sleep -Seconds 8
 $windows = @(Get-Process vnxMATRIX -ErrorAction SilentlyContinue)
 Check ($windows.Count -eq 1) "second launch keeps one vnxMATRIX process (found $($windows.Count))"
-Shot 'vnx-win-5-second-launch' $proc.MainWindowHandle
+Shot 'vnx-win-5-second-launch' $proc.MainWindowHandle -WindowOnly
 
 # Логи приложения — в отчёт.
 $logs = Join-Path $ourData 'logs'
