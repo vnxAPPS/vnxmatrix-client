@@ -838,26 +838,35 @@ class SetupAction extends _$SetupAction {
 
   PatchClashConfig _effectivePatchConfig(PatchClashConfig patchConfig) {
     if (ref.read(safeModeProvider)) {
-      return patchConfig.copyWith(
-        tun: patchConfig.tun.copyWith(enable: false),
-        externalController: '',
+      return _phoneInbound(
+        patchConfig.copyWith(
+          tun: patchConfig.tun.copyWith(enable: false),
+          externalController: '',
+        ),
       );
     }
     final authorized =
         ref.read(authorizedTunEnableProvider) ==
         TunAuthorizationState.authorized;
     final secure = ref.read(androidSecureProvider);
-    return patchConfig.copyWith(
-      tun: patchConfig.tun.copyWith(
-        enable: patchConfig.tun.enable && authorized,
+    return _phoneInbound(
+      patchConfig.copyWith(
+        tun: patchConfig.tun.copyWith(
+          enable: patchConfig.tun.enable && authorized,
+        ),
+        mixedPort: secure ? 0 : patchConfig.mixedPort,
+        port: secure ? 0 : patchConfig.port,
+        socksPort: secure ? 0 : patchConfig.socksPort,
+        redirPort: secure ? 0 : patchConfig.redirPort,
+        tproxyPort: secure ? 0 : patchConfig.tproxyPort,
       ),
-      mixedPort: secure ? 0 : patchConfig.mixedPort,
-      port: secure ? 0 : patchConfig.port,
-      socksPort: secure ? 0 : patchConfig.socksPort,
-      redirPort: secure ? 0 : patchConfig.redirPort,
-      tproxyPort: secure ? 0 : patchConfig.tproxyPort,
     );
   }
+
+  // vnxMATRIX: a phone listens only on itself, whatever the subscription or
+  // the settings ask for; see phoneInbound.
+  PatchClashConfig _phoneInbound(PatchClashConfig config) =>
+      system.isAndroid ? phoneInbound(config) : config;
 
   /// The event may describe a push a later one replaced.
   @protected

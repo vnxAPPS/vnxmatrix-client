@@ -462,12 +462,14 @@ class GeneralView extends ConsumerWidget {
   }) {
     return [
       if (!androidSecure) const PortItem(),
-      _clashToggle(
-        title: (l) => l.allowLan,
-        managedKey: 'clash.allow-lan',
-        select: (state) => state.allowLan,
-        update: (state, value) => state.copyWith(allowLan: value),
-      ),
+      // vnxMATRIX: a phone never shares its proxy with the network.
+      if (!system.isAndroid)
+        _clashToggle(
+          title: (l) => l.allowLan,
+          managedKey: 'clash.allow-lan',
+          select: (state) => state.allowLan,
+          update: (state, value) => state.copyWith(allowLan: value),
+        ),
       _clashToggle(
         title: (l) => l.externalController,
         managedKey: 'clash.external-controller',

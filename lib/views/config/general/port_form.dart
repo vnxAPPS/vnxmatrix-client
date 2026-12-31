@@ -63,30 +63,33 @@ class _PortFormState extends ConsumerState<_PortForm> {
         label: (appLocalizations) => appLocalizations.mixedPort,
         allowDisabled: false,
       ),
-      _PortField(
-        controller: _portController,
-        settingKey: 'clash.port',
-        select: (config) => config.port,
-        label: (appLocalizations) => appLocalizations.port,
-      ),
-      _PortField(
-        controller: _socksPortController,
-        settingKey: 'clash.socks-port',
-        select: (config) => config.socksPort,
-        label: (appLocalizations) => appLocalizations.socksPort,
-      ),
-      _PortField(
-        controller: _redirPortController,
-        settingKey: 'clash.redir-port',
-        select: (config) => config.redirPort,
-        label: (appLocalizations) => appLocalizations.redirPort,
-      ),
-      _PortField(
-        controller: _tProxyPortController,
-        settingKey: 'clash.tproxy-port',
-        select: (config) => config.tproxyPort,
-        label: (appLocalizations) => appLocalizations.tproxyPort,
-      ),
+      // vnxMATRIX: a phone runs only the mixed port; see phoneInbound.
+      if (!system.isAndroid) ...[
+        _PortField(
+          controller: _portController,
+          settingKey: 'clash.port',
+          select: (config) => config.port,
+          label: (appLocalizations) => appLocalizations.port,
+        ),
+        _PortField(
+          controller: _socksPortController,
+          settingKey: 'clash.socks-port',
+          select: (config) => config.socksPort,
+          label: (appLocalizations) => appLocalizations.socksPort,
+        ),
+        _PortField(
+          controller: _redirPortController,
+          settingKey: 'clash.redir-port',
+          select: (config) => config.redirPort,
+          label: (appLocalizations) => appLocalizations.redirPort,
+        ),
+        _PortField(
+          controller: _tProxyPortController,
+          settingKey: 'clash.tproxy-port',
+          select: (config) => config.tproxyPort,
+          label: (appLocalizations) => appLocalizations.tproxyPort,
+        ),
+      ],
     ];
   }
 
@@ -142,16 +145,19 @@ class _PortFormState extends ConsumerState<_PortForm> {
     if (_issues(context.appLocalizations).isNotEmpty) {
       return;
     }
-    final ports = [for (final field in _fields) int.parse(_textOf(field))];
+    // vnxMATRIX: by key, since a phone shows the mixed port alone.
+    final ports = {
+      for (final field in _fields) field.settingKey: int.parse(_textOf(field)),
+    };
     ref
         .read(patchClashConfigProvider.notifier)
         .update(
           (state) => state.copyWith(
-            mixedPort: ports[0],
-            port: ports[1],
-            socksPort: ports[2],
-            redirPort: ports[3],
-            tproxyPort: ports[4],
+            mixedPort: ports['clash.mixed-port'] ?? state.mixedPort,
+            port: ports['clash.port'] ?? state.port,
+            socksPort: ports['clash.socks-port'] ?? state.socksPort,
+            redirPort: ports['clash.redir-port'] ?? state.redirPort,
+            tproxyPort: ports['clash.tproxy-port'] ?? state.tproxyPort,
           ),
         );
     Navigator.of(context).pop();
